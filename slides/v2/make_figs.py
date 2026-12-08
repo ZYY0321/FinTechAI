@@ -15,7 +15,7 @@ MUTED = "#6B6B6B"
 
 plt.rcParams.update({
     "font.family": "Calibri",
-    "font.size": 15,
+    "font.size": 17,
     "axes.edgecolor": MUTED,
     "axes.labelcolor": INK,
     "xtick.color": INK,
@@ -38,7 +38,7 @@ def fig_main():
     conf = [0.030, 0.022, 0.116]
     conf_ci = [(0.000, 0.071), (0.000, 0.055), (0.043, 0.203)]
 
-    fig, ax = plt.subplots(figsize=(6.6, 4.6))
+    fig, ax = plt.subplots(figsize=(6.0, 5.0))
     w = 0.36
     xs = range(len(names))
     for i in xs:
@@ -48,13 +48,13 @@ def fig_main():
             ax.errorbar(i + off, val, yerr=[[val - ci[0]], [ci[1] - val]], fmt="none",
                         ecolor=INK, elinewidth=1.1, capsize=4, zorder=3)
     ax.set_xticks(list(xs))
-    ax.set_xticklabels([f"{n}\nanswer acc. {a:.3f}" for n, a in zip(names, acc)], fontsize=13.5)
-    ax.set_ylabel("Share of answer-correct paragraphs\nwith a wrong number", fontsize=14)
+    ax.set_xticklabels([f"{n}\nanswer acc. {a:.3f}" for n, a in zip(names, acc)], fontsize=14)
+    ax.set_ylabel("Share of answer-correct paragraphs\nwith a wrong number", fontsize=16)
     ax.set_ylim(0, 0.33)
     ax.set_yticks([0, 0.1, 0.2, 0.3])
     ax.set_yticklabels(["0%", "10%", "20%", "30%"])
     ax.yaxis.grid(True, color="#E3E3E3", linewidth=0.8, zorder=0)
-    ax.legend(frameon=False, loc="upper left", fontsize=13.5)
+    ax.legend(frameon=False, loc="upper left", fontsize=15)
     fig.savefig(os.path.join(OUT, "main_result.png"))
     plt.close(fig)
 
@@ -63,20 +63,20 @@ def fig_inject():
     types = ["Arithmetic", "Scale or unit", "Period", "Line item", "Unsupported"]
     vtool = [91.7, 91.7, 100, 80.0, 100]
     rules = [0, 0, 0, 0, 0]
-    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    fig, ax = plt.subplots(figsize=(7.0, 5.0))
     w = 0.36
     for i, (r, v) in enumerate(zip(rules, vtool)):
         ax.bar(i - w / 2, max(r, 0.6), w, color=RED, zorder=2, label="Deterministic rules" if i == 0 else None)
         ax.bar(i + w / 2, v, w, color=NAVY, zorder=2, label="Enforced recomputation" if i == 0 else None)
-        ax.text(i - w / 2, 2.5, "0", ha="center", va="bottom", fontsize=13, color=RED)
-        ax.text(i + w / 2, v + 2, f"{v:g}", ha="center", va="bottom", fontsize=13, color=INK)
+        ax.text(i - w / 2, 2.5, "0", ha="center", va="bottom", fontsize=15, color=RED)
+        ax.text(i + w / 2, v + 2, f"{v:g}", ha="center", va="bottom", fontsize=15, color=INK)
     ax.set_xticks(range(len(types)))
-    ax.set_xticklabels(types, fontsize=13.5)
-    ax.set_ylabel("Injected errors detected (%)", fontsize=14)
+    ax.set_xticklabels(types, fontsize=15)
+    ax.set_ylabel("Injected errors detected (%)", fontsize=16)
     ax.set_ylim(0, 115)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.yaxis.grid(True, color="#E3E3E3", linewidth=0.8, zorder=0)
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=2, fontsize=13.5)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=2, fontsize=15)
     fig.savefig(os.path.join(OUT, "inject_recall.png"))
     plt.close(fig)
 
@@ -86,14 +86,14 @@ def fig_census():
     right = [9, 11, 12, 3, 1]
     n = [62, 13, 13, 3, 1]
     acc = [r / k * 100 for r, k in zip(right, n)]
-    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    fig, ax = plt.subplots(figsize=(7.0, 5.0))
     cols = [RED] + [NAVY] * 4
     ax.bar(range(5), acc, 0.58, color=cols, zorder=2)
     for i, (a, r, k) in enumerate(zip(acc, right, n)):
-        ax.text(i, a + 2, f"{r} / {k}", ha="center", va="bottom", fontsize=13.5, color=INK)
+        ax.text(i, a + 2, f"{r} / {k}", ha="center", va="bottom", fontsize=15, color=INK)
     ax.set_xticks(range(5))
-    ax.set_xticklabels(labels, fontsize=13.5)
-    ax.set_ylabel("Flags confirmed as real errors (%)", fontsize=14)
+    ax.set_xticklabels(labels, fontsize=15)
+    ax.set_ylabel("Flags confirmed as real errors (%)", fontsize=16)
     ax.set_ylim(0, 112)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.yaxis.grid(True, color="#E3E3E3", linewidth=0.8, zorder=0)
@@ -109,15 +109,15 @@ def fig_arith():
             "Aggregation statement"]
     vals = [23, 14, 8, 4, 4]
     no_comp = [False, False, True, True, True]
-    fig, ax = plt.subplots(figsize=(6.8, 4.4))
+    fig, ax = plt.subplots(figsize=(7.4, 5.0))
     ys = list(range(len(cats)))[::-1]
     for y, v, nc in zip(ys, vals, no_comp):
         ax.barh(y, v, 0.6, color=RED if nc else PALE, zorder=2)
-        ax.text(v + 0.5, y, str(v), va="center", fontsize=14, color=INK)
+        ax.text(v + 0.5, y, str(v), va="center", fontsize=16, color=INK)
     ax.set_yticks(ys)
-    ax.set_yticklabels(cats, fontsize=13)
+    ax.set_yticklabels(cats, fontsize=15)
     ax.set_xlim(0, 27)
-    ax.set_xlabel("Incorrect arithmetic flags (n = 53)", fontsize=14)
+    ax.set_xlabel("Incorrect arithmetic flags (n = 53)", fontsize=16)
     ax.xaxis.grid(True, color="#E3E3E3", linewidth=0.8, zorder=0)
     fig.savefig(os.path.join(OUT, "arith_false_flags.png"))
     plt.close(fig)
