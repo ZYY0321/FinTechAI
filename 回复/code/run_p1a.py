@@ -22,7 +22,11 @@ MODELS = [
     {"name": "opus-5-5", "channel": "fableo", "model": "claude-opus-5-5/anthropic_L/sfo"},
     {"name": "gpt-6-sol", "channel": "gpt", "model": "gpt-6-sol/azure_L/qwb"},
 ]
+# Default; overwritten after coverage check via EXTRACTOR.json if present
 EXTRACT = {"channel": "fableo", "model": "claude-fable-5-2/anthropic_L/sfo"}
+_EXTRACTOR_FILE = ROOT / "results" / "p1a" / "EXTRACTOR.json"
+if _EXTRACTOR_FILE.exists():
+    EXTRACT = json.loads(_EXTRACTOR_FILE.read_text())
 
 
 def out_path(model_name: str) -> Path:
@@ -83,25 +87,47 @@ def main():
                         claims, table, ex.get("pre_text"), ex.get("post_text")
                     )
                     ans = answer_correct(g["commentary"], ex.get("qa") or {})
+                    if any(c.get("extract_failed") or c.get("label") == "extract_failed" for c in verified):
+                        row.update(
+                            {
+                                "commentary": g["commentary"],
+                                "extract_failed": True,
+                                "claims": verified,
+                                **ans,
+                            }
+                        )
+                        print("  extract_failed", flush=True)
+                        fout.write(json.dumps(row, ensure_ascii=False) + "\n")
+                        fout.flush()
+                        done.add(sid)
+                        continue
+                    exclude = {
+                        "supported",
+                        "unverifiable_extract",
+                        "entity_unchecked",
+                        "extract_failed",
+                    }
                     n = len(verified)
-                    n_un = sum(1 for c in verified if c.get("label") == "unverifiable_extract")
+                    n_excl = sum(1 for c in verified if c.get("label") in exclude and c.get("label") != "supported")
                     n_sup = sum(1 for c in verified if c.get("label") == "supported")
                     err_labels = [
                         c.get("label")
                         for c in verified
-                        if c.get("label") not in {"supported", "unverifiable_extract"}
+                        if c.get("label") not in exclude
                     ]
                     para_has_error = len(err_labels) > 0
                     words = len(g["commentary"].split())
+                    denom = max(1, n - n_excl)
                     row.update(
                         {
                             "commentary": g["commentary"],
                             "words": words,
                             "claims": verified,
                             "n_claims": n,
-                            "claim_precision": n_sup / max(1, n - n_un),
+                            "claim_precision": n_sup / denom,
                             "para_has_error": para_has_error,
                             "error_labels": err_labels,
+                            "extract_failed": False,
                             **ans,
                         }
                     )

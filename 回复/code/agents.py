@@ -174,7 +174,22 @@ def generate_c3(ex, **kw):
     return _agent_loop(ex, with_lookup=True, **kw)
 
 
-def extract_claims(commentary: str, table_md: str, *, channel: str, model: str) -> list[dict]:
+_NUM_TOKEN_RE = re.compile(
+    r"(?:"
+    r"\$?\s*-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|"
+    r"\$?\s*-?\d+(?:\.\d+)?|"
+    r"-?\d+(?:\.\d+)?\s*%|"
+    r"-?\d+(?:\.\d+)?\s*x"
+    r")",
+    re.I,
+)
+
+
+def number_tokens(text: str) -> list[str]:
+    return [m.group(0).strip() for m in _NUM_TOKEN_RE.finditer(text or "")]
+
+
+def _extract_once(commentary: str, table_md: str, *, channel: str, model: str) -> list[dict]:
     prompt = _fill(PROMPT_EXT, commentary=commentary, table_md=table_md)
     raw = chat(
         [{"role": "user", "content": prompt}],
@@ -190,7 +205,41 @@ def extract_claims(commentary: str, table_md: str, *, channel: str, model: str) 
             return []
         return claims
     except Exception:  # noqa: BLE001
-        return [{"claim_text": raw[:200], "value": None, "claim_type": "lookup", "extract_error": True}]
+        return [
+            {
+                "claim_text": raw[:200],
+                "value": None,
+                "claim_type": "lookup",
+                "extract_error": True,
+                "label": "extract_failed",
+            }
+        ]
+
+
+def extract_claims(commentary: str, table_md: str, *, channel: str, model: str) -> list[dict]:
+    """Extract with retry when claim count << regex number-token count."""
+    tokens = number_tokens(commentary)
+    claims = _extract_once(commentary, table_md, channel=channel, model=model)
+    # Drop pure extract_error shells from count
+    n = sum(1 for c in claims if not c.get("extract_error"))
+    if n < 3 and len(tokens) >= 6:
+        for _ in range(2):
+            claims = _extract_once(commentary, table_md, channel=channel, model=model)
+            n = sum(1 for c in claims if not c.get("extract_error"))
+            if n >= 3:
+                break
+        else:
+            return [
+                {
+                    "claim_text": "(extract_failed)",
+                    "value": None,
+                    "claim_type": "lookup",
+                    "extract_failed": True,
+                    "label": "extract_failed",
+                    "n_number_tokens": len(tokens),
+                }
+            ]
+    return claims
 
 
 def revise_c4(

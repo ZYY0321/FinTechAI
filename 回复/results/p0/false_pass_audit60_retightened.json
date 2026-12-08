@@ -1,0 +1,10 @@
+{
+  "old_false_pass_n": 8,
+  "old_rate": 0.133,
+  "moved_to_non_supported": [],
+  "remain_false_pass": [],
+  "new_false_pass_n": 0,
+  "new_false_pass_rate": 0.0,
+  "n_still_supported": 48,
+  "below_7pct": true
+}

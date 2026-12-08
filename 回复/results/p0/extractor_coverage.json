@@ -1,0 +1,169 @@
+{
+  "opus": {
+    "model": "claude-opus-5-5/anthropic_L/sfo",
+    "channel": "fableo",
+    "name": "opus-5-5",
+    "coverage": 0.5792349726775956,
+    "hallucination": 0.009259259259259259,
+    "cov_num": 106,
+    "cov_den": 183,
+    "hall_num": 1,
+    "hall_den": 108
+  },
+  "fable": {
+    "model": "claude-fable-5-2/anthropic_L/sfo",
+    "channel": "fableo",
+    "name": "fable-5-2",
+    "coverage": 0.6502732240437158,
+    "hallucination": 0.024390243902439025,
+    "cov_num": 119,
+    "cov_den": 183,
+    "hall_num": 3,
+    "hall_den": 123
+  },
+  "picked": "fable-5-2",
+  "per_opus": [
+    {
+      "id": "SNA/2018/page_31.pdf-1",
+      "tokens": 17,
+      "claims": 10,
+      "covered": 10,
+      "hall": 0
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "tokens": 17,
+      "claims": 13,
+      "covered": 13,
+      "hall": 0
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "tokens": 21,
+      "claims": 12,
+      "covered": 12,
+      "hall": 0
+    },
+    {
+      "id": "LKQ/2016/page_87.pdf-1",
+      "tokens": 16,
+      "claims": 8,
+      "covered": 8,
+      "hall": 0
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "tokens": 20,
+      "claims": 13,
+      "covered": 12,
+      "hall": 1
+    },
+    {
+      "id": "MRO/2007/page_136.pdf-2",
+      "tokens": 16,
+      "claims": 12,
+      "covered": 12,
+      "hall": 0
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "tokens": 18,
+      "claims": 15,
+      "covered": 15,
+      "hall": 0
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "tokens": 12,
+      "claims": 10,
+      "covered": 10,
+      "hall": 0
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "tokens": 21,
+      "claims": 14,
+      "covered": 14,
+      "hall": 0
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "tokens": 25,
+      "claims": 0,
+      "covered": 0,
+      "hall": 0
+    }
+  ],
+  "per_fable": [
+    {
+      "id": "SNA/2018/page_31.pdf-1",
+      "tokens": 17,
+      "claims": 11,
+      "covered": 10,
+      "hall": 1
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "tokens": 17,
+      "claims": 13,
+      "covered": 13,
+      "hall": 0
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "tokens": 21,
+      "claims": 12,
+      "covered": 12,
+      "hall": 0
+    },
+    {
+      "id": "LKQ/2016/page_87.pdf-1",
+      "tokens": 16,
+      "claims": 8,
+      "covered": 8,
+      "hall": 0
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "tokens": 20,
+      "claims": 13,
+      "covered": 12,
+      "hall": 1
+    },
+    {
+      "id": "MRO/2007/page_136.pdf-2",
+      "tokens": 16,
+      "claims": 12,
+      "covered": 12,
+      "hall": 0
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "tokens": 18,
+      "claims": 15,
+      "covered": 15,
+      "hall": 0
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "tokens": 12,
+      "claims": 10,
+      "covered": 10,
+      "hall": 0
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "tokens": 21,
+      "claims": 14,
+      "covered": 14,
+      "hall": 0
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "tokens": 25,
+      "claims": 15,
+      "covered": 13,
+      "hall": 1
+    }
+  ]
+}

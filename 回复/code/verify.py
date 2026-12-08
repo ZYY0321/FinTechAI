@@ -109,28 +109,37 @@ def _match_lookup(claim: dict, table_cells: list[dict], text_nums: list[dict]) -
             return False
         return True
 
-    def entity_ok(cell):
+    def entity_overlap(cell) -> float:
         if not line:
-            return True
-        blob = f"{cell.get('row_name','')}".lower()
+            return 1.0
+        blob = re.sub(r"[^a-z0-9]+", " ", f"{cell.get('row_name','')}".lower())
         tokens = [t for t in re.split(r"[^a-z0-9]+", line) if len(t) > 2]
+        stop = {"the", "and", "for", "of", "in", "to", "a", "an", "on", "by", "with"}
+        tokens = [t for t in tokens if t not in stop]
         if not tokens:
-            return True
+            return 1.0
         hit = sum(1 for t in tokens if t in blob)
-        return hit >= max(1, len(tokens) // 2)
+        return hit / len(tokens)
+
+    def entity_ok(cell):
+        return entity_overlap(cell) >= 0.5
 
     if raw_hits:
-        good = [c for c in raw_hits if period_ok(c) and entity_ok(c)]
+        period_hits = [c for c in raw_hits if period_ok(c)]
+        good = [c for c in period_hits if entity_ok(c)]
         if good:
             return "supported"
-        # Unique table number: don't force entity match (line_item extraction is noisy)
-        if len({round(float(c["value"]), 6) for c in raw_hits}) == 1 and any(
-            period_ok(c) for c in raw_hits
-        ):
-            return "supported"
-        if any(not period_ok(c) for c in raw_hits) and not any(period_ok(c) for c in raw_hits):
+        if not period_hits:
             return "period_error"
-        if line and any(not entity_ok(c) for c in raw_hits):
+        # Value matches but line_item fuzzy-fail
+        uniq_vals = {round(float(c["value"]), 6) for c in period_hits}
+        # Count how often this value appears in the whole table (not just hits)
+        all_cells = table_cells
+        v0 = round(float(period_hits[0]["value"]), 6)
+        n_same = sum(1 for c in all_cells if round(float(c["value"]), 6) == v0)
+        if line and not any(entity_ok(c) for c in period_hits):
+            if n_same <= 1:
+                return "entity_unchecked"
             return "entity_error"
         return "supported"
 
