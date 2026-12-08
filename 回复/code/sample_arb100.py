@@ -92,9 +92,12 @@ def main():
     from collections import Counter
 
     meta["by_label"] = dict(Counter(x.get("program_label") for x in chosen))
-    meta["by_type_label"] = dict(
-        Counter((x.get("claim_type"), x.get("program_label")) for x in chosen)
-    )
+    meta["by_type_label"] = {
+        f"{a}|{b}": n
+        for (a, b), n in Counter(
+            (x.get("claim_type"), x.get("program_label")) for x in chosen
+        ).items()
+    }
     OUT.write_text(json.dumps({"meta": meta, "items": chosen}, ensure_ascii=False, indent=2))
     print(json.dumps(meta, indent=2))
 
