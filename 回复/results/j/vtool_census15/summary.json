@@ -1,0 +1,22 @@
+{
+  "hard_error_census": {
+    "n": 12,
+    "program_right": 2,
+    "rate": 0.16666666666666666,
+    "who": {
+      "judge_right": 10,
+      "program_right": 2
+    }
+  },
+  "false_pass80": {
+    "n": 80,
+    "false_pass": 0,
+    "rate": 0.0,
+    "pass_leq_7pct": true,
+    "who": {
+      "judge_right": 79,
+      "program_right": 1
+    }
+  },
+  "arbiter": "gpt-6-sol/azure_L/qwb"
+}
