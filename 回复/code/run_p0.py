@@ -16,12 +16,13 @@ DATA = ROOT / "data" / "sample10.json"
 OUT_DIR = ROOT / "results" / "p0"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# P0 model: GPT channel, mid-size
+# P0 evaluated model: strongest available GPT on channel2
 CHANNEL = "gpt"
-MODEL = "gpt-4.1/azure_L/qwb"
-# extractor: different model when possible — use Claude for extract
-EXTRACT_CHANNEL = "claude55"
-EXTRACT_MODEL = "claude-sonnet-5/anthropic_L/sfa"  # awsb sonnet 503 at P0 time
+MODEL = "gpt-6-astra/azure_L/qwb"
+# extractor: different family — Opus 5.5 via fableo (omit temperature in client)
+EXTRACT_CHANNEL = "fableo"
+EXTRACT_MODEL = "claude-opus-5-5/anthropic_L/sfo"
+# note: gpt-6.2-astra not listed on this TokenHub GPT key (2026-12-08)
 
 
 def main():
