@@ -1,3 +1,5 @@
+> **Superseded (2026-12-08).** The current deck is `slides/FinTechAI_slides_v2.pptx`, built by `slides/v2/build_deck.py`; the speaker script is `slides/v2/notes.py`. This file is kept for history only.
+
 # Presentation: slide content + speaker script
 
 15 minutes. Academic format: numbered neutral section titles, three-line tables, no slogan titles, no decorative diagrams.

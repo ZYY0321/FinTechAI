@@ -52,7 +52,7 @@ Our contributions are as follows.
 \begin{itemize}
   \item We show that answer-level accuracy hides a substantial share of numerical errors: across three writers, 2--12\% of answer-correct paragraphs contain at least one adjudication-confirmed wrong number, and the ranking by this measure is not the ranking by answer accuracy.
   \item We document two opposite failures of automatic verification on this task. A deterministic verifier was wrong on 100 of 100 adjudicated disputes and, once repaired, detected none of 300 injected errors. Enforced recomputation detects 92.7\% of injected errors, but its arithmetic flags are correct only 14.5\% of the time, against 90\% for its other labels.
-  \item We show that the decisive judgement is not arithmetic but classification: of the incorrect arithmetic flags, 16 of 53 concern sentences containing no computation at all, and a further 23 differ from the verifier only in convention. We also measure a blind spot shared by both verifiers --- substituting an adjacent row's value is detected 25\% of the time against 80\% for an arbitrary value --- so our reported rates are lower bounds.
+  \item We show that the decisive judgement is not arithmetic but classification: of the incorrect arithmetic flags, 16 of 53 concern sentences containing no computation at all, and a further 23 differ from the verifier only in convention. We also measure a blind spot shared by both verifiers --- swapping one operand for the adjacent row's value is detected 25\% of the time, against 80\% when the stated value itself is replaced --- so our reported rates are lower bounds.
 \end{itemize}
 
 \section{Related Work}
@@ -153,7 +153,7 @@ Part of the gap is explained by how much each writer commits to: claude-opus-5-5
 
 Restricting the measurement to paragraphs whose extraction coverage is at least $0.8$ changes every estimate by at most $0.003$, so the result is not an artefact of incomplete extraction.
 
-The comparison between the two rightmost columns is itself a finding. For gpt-6-astra, two thirds of the paragraphs that the verifier called faulty were not; for claude-opus-5-5, somewhat under half. Had we reported $P_{\text{raw}}$ --- which is what a verifier of this kind returns if its output is taken at face value --- we would have overstated the problem by a factor of between two and four, and the error would have been invisible in any internal consistency check.
+The comparison between the two rightmost columns is itself a finding. For gpt-6-astra, 8 of the 11 paragraphs that the verifier called faulty were not; for claude-opus-5-5, 6 of 14. Had we reported $P_{\text{raw}}$ --- which is what a verifier of this kind returns if its output is taken at face value --- we would have overstated the rate by a factor of about 3.7 for gpt-6-astra and of 1.5 to 1.8 for the other two writers, and the error would have been invisible in any internal consistency check.
 \subsection{How deterministic verification fails}
 \label{sec:failure}
 
@@ -212,7 +212,7 @@ The last group is the instructive one. Asked to verify a claim, the model is dis
 
 \textsc{V-tool} inherits one weakness from its own design. Because the model is asked to locate the cells a claim refers to, and the claim describes them, a writer that has quoted the wrong row supplies the verifier with the same wrong row; the recomputation is then internally consistent and the claim passes.
 
-We measured this directly. Taking 40 supported derived claims and replacing one operand with the value from an adjacent row of the same column --- a substitution that leaves the magnitude plausible --- \textsc{V-tool} detected only \textbf{10 of 40}, a recall of 25\%. This is far below the 80\% it achieves when a line-item error is created by substituting an arbitrary value (Table~\ref{tab:inject}), and the difference is instructive: what the verifier detects is implausibility, not misattribution.
+We measured this directly. Taking 40 supported derived claims and replacing one operand with the value from an adjacent row of the same column --- a substitution that leaves the magnitude plausible --- \textsc{V-tool} detected only \textbf{10 of 40}, a recall of 25\%. This is far below the 80\% it achieves on injected line-item errors, where the stated value itself is replaced (Table~\ref{tab:inject}), and the difference is instructive: what the verifier detects is implausibility, not misattribution.
 
 This bounds the interpretation of Section~\ref{sec:answer} in a specific way. Errors of line item that are subtle enough to matter are largely invisible to us, so the rates we report are lower bounds, and they are loosest exactly where financial writing is most likely to go wrong quietly.
 
