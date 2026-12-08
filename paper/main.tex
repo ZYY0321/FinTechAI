@@ -137,7 +137,9 @@ Three features of the table are worth noting. First, answer accuracy and numeric
 
 Restricting the measurement to paragraphs whose extraction coverage is at least $0.8$ changes every estimate by at most $0.003$, so the result is not an artefact of incomplete claim extraction. We report the unrestricted version throughout.
 
-Within answer-correct paragraphs the errors are overwhelmingly arithmetic: 23 of the 35 claim-level errors across the three writers, against 8 unsupported values and 4 errors of period. We found no scale or unit errors and no line-item errors in this condition, which is a departure from what the injection experiment of Section~\ref{sec:failure} would lead one to expect and which we return to in the limitations. \todo{Fig. 1.}
+Within answer-correct paragraphs the errors are overwhelmingly arithmetic: 23 of the 35 claim-level errors across the three writers, against 8 unsupported values and 4 errors of period. We found no scale or unit errors and no line-item errors in this condition. That absence should not be read as evidence that writers do not make them: Section~\ref{sec:blind} shows that our verifier detects only a quarter of line-item errors of the kind that are easy to make. \todo{Fig. 1.}
+
+We audited the verifier in the direction that matters for this claim. Of 80 claims labelled supported, stratified towards the two riskiest kinds --- derived claims drawing on several cells, and lookups matched against prose rather than the table --- an independent adjudicator found one to be wrong, a false-pass rate of $1.25\%$. The rates in Table~\ref{tab:main} should therefore be read as measurements under a verifier with roughly 1\% false passes, 92.7\% recall on injected errors, and a 9.5\% abstention rate, and not as a claim that the remaining paragraphs are clean.
 \subsection{How deterministic verification fails}
 \label{sec:failure}
 
@@ -167,6 +169,15 @@ All             & \textbf{0.0\%} & \textbf{92.7\%} \\
 \end{table}
 
 Taken together, these two observations are the practical lesson of this section. A deterministic verifier of this kind is not merely imprecise: it is capable of reporting a false error rate of 100\% while detecting no real errors at all, and neither failure is visible without an audit in both directions. Reporting precision alone --- the natural thing to do --- would have concealed both.
+
+\subsection{What enforced recomputation still cannot see}
+\label{sec:blind}
+
+\textsc{V-tool} inherits one weakness from its own design. Because the model is asked to locate the cells a claim refers to, and the claim describes them, a writer that has quoted the wrong row supplies the verifier with the same wrong row; the recomputation is then internally consistent and the claim passes.
+
+We measured this directly. Taking 40 supported derived claims and replacing one operand with the value from an adjacent row of the same column --- a substitution that leaves the magnitude plausible --- \textsc{V-tool} detected only \textbf{10 of 40}, a recall of 25\%. This is far below the 80\% it achieves when a line-item error is created by substituting an arbitrary value (Table~\ref{tab:inject}), and the difference is instructive: what the verifier detects is implausibility, not misattribution.
+
+This bounds the interpretation of Section~\ref{sec:answer} in a specific way. Errors of line item that are subtle enough to matter are largely invisible to us, so the rates we report are lower bounds, and they are loosest exactly where financial writing is most likely to go wrong quietly.
 
 \subsection{Answer errors and claim errors are different failures}
 \label{sec:disjoint}
