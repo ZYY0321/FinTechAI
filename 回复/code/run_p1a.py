@@ -27,7 +27,7 @@ MODELS = [
     {"name": "gpt-6-sol", "channel": "gpt", "model": "gpt-6-sol/azure_L/qwb"},
 ]
 
-# Extractor: rotate fableo/fableg (fablen listed in /v1/models but chat → 500 模型不可用)
+# Extractor: prefer fableo; fableg is backup (fablen chat → 500 不可用)
 EXTRACT_POOL = [
     {"channel": "fableo", "model": "claude-fable-5-2/anthropic_L/sfo"},
     {"channel": "fableg", "model": "claude-fable-5-2/anthropic_L/sfg"},
@@ -45,10 +45,14 @@ _extract_lock = threading.Lock()
 _extract_i = 0
 
 
-def next_extract() -> dict:
+def next_extract(prefer_primary: bool = False) -> dict:
+    """Round-robin, but bias toward fableo (index 0) under load."""
     global _extract_i
     with _extract_lock:
-        cfg = EXTRACT_POOL[_extract_i % len(EXTRACT_POOL)]
+        if prefer_primary:
+            return EXTRACT_POOL[0]
+        # 2/3 primary, 1/3 backup
+        cfg = EXTRACT_POOL[0] if (_extract_i % 3) != 2 else EXTRACT_POOL[min(1, len(EXTRACT_POOL) - 1)]
         _extract_i += 1
         return cfg
 
@@ -84,8 +88,17 @@ def process_one(ex: dict, m: dict) -> dict:
     last_err: Exception | None = None
     claims = None
     ext = EXTRACT_POOL[0]
-    for _try in range(len(EXTRACT_POOL)):
-        ext = next_extract()
+    # up to 4 attempts: primary → backup → primary+sleep → primary
+    attempts = [
+        {"prefer": True, "sleep": 0},
+        {"prefer": False, "sleep": 0},
+        {"prefer": True, "sleep": 2},
+        {"prefer": True, "sleep": 5},
+    ]
+    for att in attempts:
+        if att["sleep"]:
+            time.sleep(att["sleep"])
+        ext = next_extract(prefer_primary=att["prefer"])
         try:
             claims = extract_claims(
                 g["commentary"],
