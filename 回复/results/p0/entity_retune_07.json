@@ -1,0 +1,43 @@
+{
+  "before_0.5": {
+    "threshold": 0.5,
+    "label_counts": {
+      "supported": 49,
+      "entity_unchecked": 8,
+      "entity_error": 3
+    },
+    "n_supported": 49,
+    "false_pass_n": 1,
+    "false_pass_rate": 0.02040816326530612,
+    "abstention_n": 8,
+    "abstention_rate": 0.13333333333333333,
+    "remain_fp": [
+      {
+        "id": "IP/2009/page_45.pdf-3",
+        "reason": "arith_ok_but_wrong_operand_cells",
+        "text": "total contractual obligations reduction of $461 million"
+      }
+    ]
+  },
+  "after_0.3": {
+    "threshold": 0.3,
+    "label_counts": {
+      "supported": 49,
+      "entity_unchecked": 8,
+      "entity_error": 3
+    },
+    "n_supported": 49,
+    "false_pass_n": 1,
+    "false_pass_rate": 0.02040816326530612,
+    "abstention_n": 8,
+    "abstention_rate": 0.13333333333333333,
+    "remain_fp": [
+      {
+        "id": "IP/2009/page_45.pdf-3",
+        "reason": "arith_ok_but_wrong_operand_cells",
+        "text": "total contractual obligations reduction of $461 million"
+      }
+    ]
+  },
+  "adopt": true
+}

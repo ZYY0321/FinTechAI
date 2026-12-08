@@ -28,6 +28,69 @@ def _nums_in_text(text: str) -> list[dict]:
     return out
 
 
+# 07: one-shot retune candidate; flip after false-pass safety net.
+ENTITY_OVERLAP_THRESHOLD = 0.3
+
+_ENTITY_STOP = {
+    "the",
+    "and",
+    "for",
+    "of",
+    "in",
+    "to",
+    "a",
+    "an",
+    "on",
+    "by",
+    "with",
+    "total",
+    "totals",
+    "amount",
+    "amounts",
+    "year",
+    "years",
+    "fiscal",
+    "fy",
+    "million",
+    "billion",
+    "thousand",
+    "usd",
+    "dollars",
+}
+
+_ENTITY_SYNONYMS = [
+    ("selling general and administrative", "sga"),
+    ("selling general administrative", "sga"),
+    ("sg&a", "sga"),
+    ("property plant and equipment", "ppe"),
+    ("pp&e", "ppe"),
+    ("cost of goods sold", "cogs"),
+    ("cost of sales", "cogs"),
+    ("net revenues", "revenue"),
+    ("net revenue", "revenue"),
+    ("net sales", "revenue"),
+    ("total revenues", "revenue"),
+    ("total revenue", "revenue"),
+    ("revenues", "revenue"),
+    ("fiscal year", "fy"),
+]
+
+
+def _norm_entity_text(s: str) -> str:
+    t = (s or "").lower()
+    t = t.replace("&", " and ")
+    for src, dst in _ENTITY_SYNONYMS:
+        t = t.replace(src, f" {dst} ")
+    t = re.sub(r"[^a-z0-9]+", " ", t)
+    return t
+
+
+def _entity_tokens(s: str) -> list[str]:
+    toks = [t for t in _norm_entity_text(s).split() if len(t) > 2 and t not in _ENTITY_STOP]
+    # drop pure years
+    return [t for t in toks if not re.fullmatch(r"(?:19|20)\d{2}", t)]
+
+
 def _unit_family(unit: str | None, scale: str | None) -> str:
     u = (unit or "").lower()
     sc = (scale or "").lower() if scale else ""
@@ -112,17 +175,16 @@ def _match_lookup(claim: dict, table_cells: list[dict], text_nums: list[dict]) -
     def entity_overlap(cell) -> float:
         if not line:
             return 1.0
-        blob = re.sub(r"[^a-z0-9]+", " ", f"{cell.get('row_name','')}".lower())
-        tokens = [t for t in re.split(r"[^a-z0-9]+", line) if len(t) > 2]
-        stop = {"the", "and", "for", "of", "in", "to", "a", "an", "on", "by", "with"}
-        tokens = [t for t in tokens if t not in stop]
+        tokens = _entity_tokens(line)
+        blob = _norm_entity_text(f"{cell.get('row_name','')}")
+        blob_toks = set(_entity_tokens(cell.get("row_name", "") or ""))
         if not tokens:
             return 1.0
-        hit = sum(1 for t in tokens if t in blob)
+        hit = sum(1 for t in tokens if t in blob or t in blob_toks)
         return hit / len(tokens)
 
     def entity_ok(cell):
-        return entity_overlap(cell) >= 0.5
+        return entity_overlap(cell) >= ENTITY_OVERLAP_THRESHOLD
 
     if raw_hits:
         period_hits = [c for c in raw_hits if period_ok(c)]
