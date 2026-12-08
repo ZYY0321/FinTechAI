@@ -112,7 +112,7 @@
   "n": 200,
   "workers_per_model": 8,
   "parallel_models": true,
-  "started": "2026-12-08 11:46:32",
+  "started": "2026-12-08 12:11:51",
   "roles": {
     "writers": [
       "gpt-6-astra/azure_L/qwb",

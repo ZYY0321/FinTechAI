@@ -73,3 +73,11 @@ P0 10 段重抽弃权率 **18.8%**（13/69）< 20% → 采用 `extract_v2`（要
 - `gpt-6-sol`: n=86 ef=16 low_cov_frac=0.24 | P(err|ans) all=0.5333333333333333 (n_ans=30) / cov≥0.8=0.5357142857142857 (n_ans=28) | primary=either_ok
 
 明细：`/Users/zhangyingying/FinTechAI/回复/results/p1a/summary.json`
+
+## 09/10 sol 满 200（12:18）
+
+- `gpt-6-sol`：**n=200**，ef=0（0.0%），low_cov_frac=0.04
+- P(err|ans) all=0.516（n_ans=91） / cov≥0.8=0.517（n_ans=89）
+- abstention=0.227；precision=0.821；primary=either_ok
+- 其余仍在跑：见 summary.json
+
