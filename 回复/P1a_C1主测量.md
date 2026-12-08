@@ -57,3 +57,12 @@ P0 10 段重抽弃权率 **18.8%**（13/69）< 20% → 采用 `extract_v2`（要
 - 改动：`/Users/zhangyingying/FinTechAI/回复/code/agents.py` — 重试后若仍有 ≥1 条可用主张则保留，不再整段作废；仅零主张才标 `extract_failed`。
 - 当前 v2 进度（`/Users/zhangyingying/FinTechAI/回复/results/p1a/c1_gpt-6-astra.jsonl`）：**n=9**，行级 ef=2；主张标签约 `supported=58, entity_unchecked=13, arith_error=3, scale_unit_error=2, unverifiable_extract=2`（n 小，不作结论）。
 - 实验仍在跑；里程碑再推完整指标。
+
+
+## 09 并发 + 段落覆盖率门槛
+
+- runner：三模型同时跑，每模型线程池 workers=8–12；抽取在 fableo/fableg/fablen 轮转。
+- 每段记 `n_claims` / `n_tokens`(06 refined) / `para_coverage`；主结论用 **coverage≥0.8**，并排全部段落版与低覆盖占比。
+- 软化 extract_failed **保留**；偏差用覆盖率门槛分离，不改回硬作废。
+- 每模型满 200 即推一次。
+

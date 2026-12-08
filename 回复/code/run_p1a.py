@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""P1a: C1 × 3 models × 200 samples. Writes checkpointed JSONL + summary."""
+"""P1a: C1 × 3 models × 200 samples — parallel models + threaded samples (09)."""
 from __future__ import annotations
 
 import json
+import os
+import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from agents import extract_claims, generate_c1
 from answer import answer_correct
+from coverage import paragraph_coverage
 from table_utils import table_to_markdown
 from verify import verify_claims
 
@@ -22,15 +26,40 @@ MODELS = [
     {"name": "opus-5-5", "channel": "fableo", "model": "claude-opus-5-5/anthropic_L/sfo"},
     {"name": "gpt-6-sol", "channel": "gpt", "model": "gpt-6-sol/azure_L/qwb"},
 ]
-# Default; overwritten after coverage check via EXTRACTOR.json if present
-EXTRACT = {"channel": "fableo", "model": "claude-fable-5-2/anthropic_L/sfo"}
+
+# Extractor: rotate across fable channels so 3 writers + extract don't serialize on one key
+EXTRACT_POOL = [
+    {"channel": "fableo", "model": "claude-fable-5-2/anthropic_L/sfo"},
+    {"channel": "fableg", "model": "claude-fable-5-2/anthropic_L/sfg"},
+    {"channel": "fablen", "model": "claude-fable-5-2/awsb_L/sfn"},
+]
 _EXTRACTOR_FILE = ROOT / "results" / "p1a" / "EXTRACTOR.json"
 if _EXTRACTOR_FILE.exists():
-    EXTRACT = json.loads(_EXTRACTOR_FILE.read_text())
+    base = json.loads(_EXTRACTOR_FILE.read_text())
+    # keep prompt meta; pool overrides channel/model at call time
+    EXTRACT_META = base
+else:
+    EXTRACT_META = {"name": "fable-5-2", "extract_prompt": "extract_v2.txt", **EXTRACT_POOL[0]}
+
+WORKERS = int(os.environ.get("P1A_WORKERS", "12"))  # 8–16 per 09; default 12
+_extract_lock = threading.Lock()
+_extract_i = 0
+
+
+def next_extract() -> dict:
+    global _extract_i
+    with _extract_lock:
+        cfg = EXTRACT_POOL[_extract_i % len(EXTRACT_POOL)]
+        _extract_i += 1
+        return cfg
 
 
 def out_path(model_name: str) -> Path:
     return OUT_DIR / f"c1_{model_name}.jsonl"
+
+
+def fail_path(model_name: str) -> Path:
+    return OUT_DIR / f"c1_{model_name}_failures.jsonl"
 
 
 def load_done(path: Path) -> set[str]:
@@ -47,102 +76,152 @@ def load_done(path: Path) -> set[str]:
     return done
 
 
+def process_one(ex: dict, m: dict) -> dict:
+    sid = ex["id"]
+    row: dict = {"id": sid, "index": ex.get("index"), "model": m["name"]}
+    g = generate_c1(ex, channel=m["channel"], model=m["model"])
+    table = ex.get("table") or ex.get("table_ori")
+    table_md = table_to_markdown(table)
+    ext = next_extract()
+    claims = extract_claims(
+        g["commentary"],
+        table_md,
+        channel=ext["channel"],
+        model=ext["model"],
+    )
+    verified = verify_claims(claims, table, ex.get("pre_text"), ex.get("post_text"))
+    ans = answer_correct(g["commentary"], ex.get("qa") or {})
+    cov = paragraph_coverage(g["commentary"], verified)
+    row["extract_channel"] = ext["channel"]
+    row["extract_model"] = ext["model"]
+
+    if any(c.get("extract_failed") or c.get("label") == "extract_failed" for c in verified):
+        row.update(
+            {
+                "commentary": g["commentary"],
+                "extract_failed": True,
+                "claims": verified,
+                **cov,
+                **ans,
+            }
+        )
+        return row
+
+    exclude = {
+        "supported",
+        "unverifiable_extract",
+        "entity_unchecked",
+        "extract_failed",
+    }
+    n = len(verified)
+    n_excl = sum(
+        1 for c in verified if c.get("label") in exclude and c.get("label") != "supported"
+    )
+    n_sup = sum(1 for c in verified if c.get("label") == "supported")
+    err_labels = [c.get("label") for c in verified if c.get("label") not in exclude]
+    para_has_error = len(err_labels) > 0
+    words = len(g["commentary"].split())
+    denom = max(1, n - n_excl)
+    row.update(
+        {
+            "commentary": g["commentary"],
+            "words": words,
+            "claims": verified,
+            "claim_precision": n_sup / denom,
+            "para_has_error": para_has_error,
+            "error_labels": err_labels,
+            "extract_failed": False,
+            **cov,
+            **ans,
+        }
+    )
+    return row
+
+
+def run_model(m: dict, samples: list[dict], workers: int) -> None:
+    path = out_path(m["name"])
+    fpath = fail_path(m["name"])
+    done = load_done(path)
+    pending = [ex for ex in samples if ex["id"] not in done]
+    print(
+        f"=== {m['name']} done={len(done)}/{len(samples)} pending={len(pending)} "
+        f"workers={workers} ===",
+        flush=True,
+    )
+    if not pending:
+        return
+
+    write_lock = threading.Lock()
+    finished = {"n": 0}
+
+    def _one(ex: dict) -> None:
+        sid = ex["id"]
+        idx = ex.get("index", "?")
+        try:
+            row = process_one(ex, m)
+            tag = (
+                "extract_failed"
+                if row.get("extract_failed")
+                else f"ans={row.get('answer_correct')} para_err={row.get('para_has_error')} "
+                f"cov={row.get('para_coverage', 0):.2f} claims={row.get('n_claims')}"
+            )
+        except Exception as e:  # noqa: BLE001
+            row = {
+                "id": sid,
+                "index": ex.get("index"),
+                "model": m["name"],
+                "error": str(e),
+                "traceback": traceback.format_exc(),
+            }
+            tag = f"FAIL {e}"
+            with write_lock:
+                with fpath.open("a") as ff:
+                    ff.write(json.dumps(row, ensure_ascii=False) + "\n")
+        with write_lock:
+            with path.open("a") as fout:
+                fout.write(json.dumps(row, ensure_ascii=False) + "\n")
+            finished["n"] += 1
+            n = finished["n"]
+        print(f"[{m['name']}] +{n}/{len(pending)} (idx={idx}) {sid}  {tag}", flush=True)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = [pool.submit(_one, ex) for ex in pending]
+        for f in as_completed(futs):
+            f.result()  # surface unexpected
+
+    print(f"=== {m['name']} COMPLETE {len(load_done(path))}/{len(samples)} ===", flush=True)
+
+
 def main():
     samples = json.loads(DATA.read_text())
+    workers = max(8, min(16, WORKERS))
     meta = {
         "models": MODELS,
-        "extract": EXTRACT,
+        "extract_pool": EXTRACT_POOL,
+        "extract_meta": EXTRACT_META,
         "n": len(samples),
+        "workers_per_model": workers,
+        "parallel_models": True,
         "started": time.strftime("%Y-%m-%d %H:%M:%S"),
         "roles": {
             "writers": [m["model"] for m in MODELS],
-            "extractor": EXTRACT["model"],
-            "note": "extractor is not one of the three writers (03)",
+            "extractor": "fable-5-2 (rotated fableo/fableg/fablen)",
+            "note": "extractor is not one of the three writers (03); 09 parallel",
         },
+        "coverage_gate": 0.8,
     }
     (OUT_DIR / "meta.json").write_text(json.dumps(meta, indent=2))
 
-    for m in MODELS:
-        path = out_path(m["name"])
-        done = load_done(path)
-        print(f"=== {m['name']} done={len(done)}/{len(samples)} ===", flush=True)
-        with path.open("a") as fout:
-            for i, ex in enumerate(samples):
-                sid = ex["id"]
-                if sid in done:
-                    continue
-                print(f"[{m['name']}] {i+1}/{len(samples)} {sid}", flush=True)
-                row = {"id": sid, "index": ex.get("index"), "model": m["name"]}
-                try:
-                    g = generate_c1(ex, channel=m["channel"], model=m["model"])
-                    table = ex.get("table") or ex.get("table_ori")
-                    table_md = table_to_markdown(table)
-                    claims = extract_claims(
-                        g["commentary"],
-                        table_md,
-                        channel=EXTRACT["channel"],
-                        model=EXTRACT["model"],
-                    )
-                    verified = verify_claims(
-                        claims, table, ex.get("pre_text"), ex.get("post_text")
-                    )
-                    ans = answer_correct(g["commentary"], ex.get("qa") or {})
-                    if any(c.get("extract_failed") or c.get("label") == "extract_failed" for c in verified):
-                        row.update(
-                            {
-                                "commentary": g["commentary"],
-                                "extract_failed": True,
-                                "claims": verified,
-                                **ans,
-                            }
-                        )
-                        print("  extract_failed", flush=True)
-                        fout.write(json.dumps(row, ensure_ascii=False) + "\n")
-                        fout.flush()
-                        done.add(sid)
-                        continue
-                    exclude = {
-                        "supported",
-                        "unverifiable_extract",
-                        "entity_unchecked",
-                        "extract_failed",
-                    }
-                    n = len(verified)
-                    n_excl = sum(1 for c in verified if c.get("label") in exclude and c.get("label") != "supported")
-                    n_sup = sum(1 for c in verified if c.get("label") == "supported")
-                    err_labels = [
-                        c.get("label")
-                        for c in verified
-                        if c.get("label") not in exclude
-                    ]
-                    para_has_error = len(err_labels) > 0
-                    words = len(g["commentary"].split())
-                    denom = max(1, n - n_excl)
-                    row.update(
-                        {
-                            "commentary": g["commentary"],
-                            "words": words,
-                            "claims": verified,
-                            "n_claims": n,
-                            "claim_precision": n_sup / denom,
-                            "para_has_error": para_has_error,
-                            "error_labels": err_labels,
-                            "extract_failed": False,
-                            **ans,
-                        }
-                    )
-                    print(
-                        f"  ans={ans['answer_correct']} para_err={para_has_error} "
-                        f"prec={row['claim_precision']:.2f} claims={n}",
-                        flush=True,
-                    )
-                except Exception as e:  # noqa: BLE001
-                    row["error"] = str(e)
-                    row["traceback"] = traceback.format_exc()
-                    print("  FAIL", e, flush=True)
-                fout.write(json.dumps(row, ensure_ascii=False) + "\n")
-                fout.flush()
-                done.add(sid)
+    # Three models at once (09)
+    with ThreadPoolExecutor(max_workers=len(MODELS)) as pool:
+        futs = {pool.submit(run_model, m, samples, workers): m["name"] for m in MODELS}
+        for f in as_completed(futs):
+            name = futs[f]
+            try:
+                f.result()
+            except Exception as e:  # noqa: BLE001
+                print(f"MODEL FAIL {name}: {e}", flush=True)
+                traceback.print_exc()
 
     meta["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
     (OUT_DIR / "meta.json").write_text(json.dumps(meta, indent=2))
