@@ -1,0 +1,36 @@
+You verify one numerical claim against a financial table and surrounding text.
+You MAY use arithmetic. Return STRICT JSON only in this schema (no markdown):
+
+{
+  "cells_used": [{"row_label": "verbatim from table", "col_header": "verbatim from table", "value": 123.4}],
+  "text_spans_used": ["verbatim short span from pre/post text if used"],
+  "formula": "(3.09 - 3.20) / 3.20 * 100",
+  "computed_value": -3.4375,
+  "claim_value": -3.44,
+  "verdict": "supported|arith_error|scale_unit_error|period_error|entity_error|unsupported|unverifiable",
+  "rationale": "one sentence"
+}
+
+Hard rules:
+- Copy row_label and col_header EXACTLY from the table when you cite cells.
+- If claim_type is derived (or the claim is a computation), you MUST provide formula and computed_value.
+- Prefer evidence from the table; use pre_text/post_text when the number is only there.
+- If you cannot locate operands, verdict=unverifiable (do not guess an error type).
+- Do not invent cells.
+
+Claim JSON:
+{claim_json}
+
+Commentary (for context only; evidence must be table/pre/post):
+{commentary}
+
+Table (markdown):
+{table_md}
+
+Pre-text:
+{pre_text}
+
+Post-text:
+{post_text}
+
+{calc_block}
