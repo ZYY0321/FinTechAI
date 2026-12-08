@@ -192,47 +192,124 @@ def number_tokens(text: str) -> list[str]:
     return [m.group(0).strip() for m in _NUM_TOKEN_RE.finditer(text or "")]
 
 
-def _extract_once(commentary: str, table_md: str, *, channel: str, model: str) -> list[dict]:
-    prompt = _fill(PROMPT_EXT, commentary=commentary, table_md=table_md)
-    raw = chat(
-        [{"role": "user", "content": prompt}],
-        channel=channel,
-        model=model,
-        temperature=0.0,
-        max_tokens=2500,
-    )
+EXTRACT_MAX_TOKENS = 8192
+
+
+def _salvage_claims_from_raw(raw: str) -> list[dict]:
+    """Pull complete {...} claim objects out of truncated JSON."""
+    if not raw:
+        return []
+    out: list[dict] = []
+    for m in re.finditer(r"\{[^{}]*\}", raw, flags=re.S):
+        frag = m.group(0)
+        if "claim_text" not in frag:
+            continue
+        try:
+            obj = json.loads(frag)
+        except Exception:  # noqa: BLE001
+            continue
+        if isinstance(obj, dict) and obj.get("claim_text"):
+            out.append(obj)
+    return out
+
+
+def _parse_claims_raw(raw: str) -> list[dict]:
+    if not (raw or "").strip():
+        return []
     try:
         obj = _parse_json_obj(raw)
         claims = obj.get("claims", [])
-        if not isinstance(claims, list):
-            return []
-        return claims
+        if isinstance(claims, list) and claims:
+            return claims
     except Exception:  # noqa: BLE001
-        return [
-            {
-                "claim_text": raw[:200],
-                "value": None,
-                "claim_type": "lookup",
-                "extract_error": True,
-                "label": "extract_failed",
-            }
-        ]
+        pass
+    salvaged = _salvage_claims_from_raw(raw)
+    if salvaged:
+        return salvaged
+    return [
+        {
+            "claim_text": (raw or "")[:200],
+            "value": None,
+            "claim_type": "lookup",
+            "extract_error": True,
+            "label": "extract_failed",
+        }
+    ]
+
+
+def _split_commentary(commentary: str) -> tuple[str, str]:
+    """Split on sentence boundary near midpoint for two-pass extract (10)."""
+    text = commentary or ""
+    mid = len(text) // 2
+    # prefer break after period/newline near mid
+    window = text[max(0, mid - 120) : mid + 120]
+    br = None
+    for sep in [". ", ".\n", "; ", "\n\n"]:
+        i = window.find(sep)
+        if i >= 0:
+            br = max(0, mid - 120) + i + len(sep)
+            break
+    if br is None:
+        br = mid
+    return text[:br].strip(), text[br:].strip()
+
+
+def _extract_once(commentary: str, table_md: str, *, channel: str, model: str) -> list[dict]:
+    prompt = _fill(PROMPT_EXT, commentary=commentary, table_md=table_md)
+    raw = ""
+    for _ in range(2):  # empty-content retry
+        raw = chat(
+            [{"role": "user", "content": prompt}],
+            channel=channel,
+            model=model,
+            temperature=0.0,
+            max_tokens=EXTRACT_MAX_TOKENS,
+        )
+        if (raw or "").strip():
+            break
+    return _parse_claims_raw(raw)
+
+
+def _merge_claims(parts: list[list[dict]]) -> list[dict]:
+    seen: set[str] = set()
+    out: list[dict] = []
+    for claims in parts:
+        for c in claims:
+            if c.get("extract_error"):
+                continue
+            key = (c.get("claim_text") or "").strip().lower()
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            out.append(c)
+    return out
 
 
 def extract_claims(commentary: str, table_md: str, *, channel: str, model: str) -> list[dict]:
-    """Extract with retry when claim count << regex number-token count.
-
-    Only mark extract_failed when retries yield *zero* usable claims.
-    Partial extractions are kept (still counted via low recall / abstention).
-    """
+    """Extract with retry; soft-fail keeps ≥1 claim (08b). Truncation fix (10): 8k + split."""
     tokens = number_tokens(commentary)
-    claims = _extract_once(commentary, table_md, channel=channel, model=model)
+    words = len((commentary or "").split())
+    use_split = len(tokens) >= 12 or words >= 120
+
+    def _run(text: str) -> list[dict]:
+        return _extract_once(text, table_md, channel=channel, model=model)
+
+    if use_split:
+        a, b = _split_commentary(commentary)
+        claims = _merge_claims([_run(a), _run(b)] if b else [_run(a)])
+    else:
+        claims = _run(commentary)
+
     n = sum(1 for c in claims if not c.get("extract_error"))
     if n < 3 and len(tokens) >= 6:
         best = claims
         best_n = n
         for _ in range(2):
-            claims = _extract_once(commentary, table_md, channel=channel, model=model)
+            if use_split:
+                a, b = _split_commentary(commentary)
+                claims = _merge_claims([_run(a), _run(b)] if b else [_run(a)])
+            else:
+                claims = _run(commentary)
             n = sum(1 for c in claims if not c.get("extract_error"))
             if n > best_n:
                 best, best_n = claims, n
