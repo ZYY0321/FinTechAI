@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-08 12:29:22",
+  "judges": [
+    {
+      "name": "opus-5-5",
+      "channel": "fableo",
+      "model": "claude-opus-5-5/anthropic_L/sfo"
+    },
+    {
+      "name": "gpt-6-sol",
+      "channel": "gpt",
+      "model": "gpt-6-sol/azure_L/qwb"
+    }
+  ],
+  "writers": [
+    "gpt-6-astra",
+    "gpt-6-sol"
+  ],
+  "extractor": "claude-fable-5-2 (from P1a)",
+  "note": "judges \u2260 extractor; 11 start J without waiting for opus",
+  "workers": 10
+}
