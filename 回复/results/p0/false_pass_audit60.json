@@ -1,0 +1,2564 @@
+{
+  "summary": {
+    "pool_supported": 87,
+    "pool_by_type": {
+      "derived": 17,
+      "lookup": 70
+    },
+    "sampled": 60,
+    "sampled_by_type": {
+      "lookup": 47,
+      "derived": 13
+    },
+    "seed": 42,
+    "false_pass_n": 8,
+    "false_pass_rate": 0.13333333333333333,
+    "false_pass_by_type": {
+      "derived": {
+        "n_fp": 1,
+        "n": 13,
+        "rate": 0.07692307692307693
+      },
+      "lookup": {
+        "n_fp": 7,
+        "n": 47,
+        "rate": 0.14893617021276595
+      }
+    },
+    "false_pass_reasons": {
+      "entity_mismatch_only": 1,
+      "unique_value_but_entity_mismatch": 5,
+      "value_matches_wrong_cell_semantic_disagrees": 1,
+      "arith_ok_but_wrong_operand_cells": 1
+    },
+    "existing_false_error_rate_pct": 3.6
+  },
+  "results": [
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "sample_i": 1,
+      "claim_i": 8,
+      "claim_type": "lookup",
+      "claim_text": "Nonperforming TDRs were $1,141 million a year earlier (2011)",
+      "value": 1141,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011",
+      "line_item": "nonperforming TDRs",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "nonperforming",
+          "col_name": "dec . 312011",
+          "value": 1141.0,
+          "raw": "$ 1141",
+          "how": "raw",
+          "entity_score": 0.5,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "sample_i": 7,
+      "claim_i": 7,
+      "claim_type": "lookup",
+      "claim_text": "the MISO deferral ... lowered it by ... $35 million",
+      "value": 35,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2015",
+      "line_item": "miso deferral",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "miso deferral",
+          "col_name": "amount ( in millions )",
+          "value": -35.0,
+          "raw": "-35 ( 35 )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 0.4,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "sample_i": 7,
+      "claim_i": 5,
+      "claim_type": "lookup",
+      "claim_text": "Volume and weather contributed another $95 million",
+      "value": 95,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2015",
+      "line_item": "volume/weather",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "volume/weather",
+          "col_name": "amount ( in millions )",
+          "value": 95.0,
+          "raw": "95",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 0.4,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "sample_i": 4,
+      "claim_i": 8,
+      "claim_type": "lookup",
+      "claim_text": "weighted average expected volatility of 54.30% in 2005",
+      "value": 54.3,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2005",
+      "line_item": "weighted average expected volatility of underlying stock price",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average expected volatility of underlying stock price",
+          "col_name": "2005",
+          "value": -54.3,
+          "raw": "54.30% ( 54.30 % )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "sample_i": 4,
+      "claim_i": 11,
+      "claim_type": "lookup",
+      "claim_text": "Expected life remained six months",
+      "value": 6,
+      "unit": "months",
+      "scale": "none",
+      "period": "2006",
+      "line_item": "expected life of the shares",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "expected life of the shares",
+          "col_name": "2006",
+          "value": 6.0,
+          "raw": "6 months",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 4
+      }
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "sample_i": 7,
+      "claim_i": 8,
+      "claim_type": "lookup",
+      "claim_text": "Waterford replacement steam generator provision lowered it by ... $32 million",
+      "value": 32,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2015",
+      "line_item": "waterford 3 replacement steam generator provision",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "waterford 3 replacement steam generator provision",
+          "col_name": "amount ( in millions )",
+          "value": -32.0,
+          "raw": "-32 ( 32 )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 0.4,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "sample_i": 2,
+      "claim_i": 8,
+      "claim_type": "lookup",
+      "claim_text": "extensions, discoveries and improved recovery, less related costs, contributed $618 million in 2003",
+      "value": 618,
+      "unit": "million USD",
+      "scale": "million",
+      "period": "2003",
+      "line_item": "extensions discoveries and improved recovery less related costs",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "extensions discoveries and improved recovery less related costs",
+          "col_name": "2003",
+          "value": 618.0,
+          "raw": "618",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "LKQ/2016/page_87.pdf-1",
+      "sample_i": 3,
+      "claim_i": 4,
+      "claim_type": "lookup",
+      "claim_text": "Future minimum lease payments totaled approximately $1.185 billion at December 31, 2016",
+      "value": 1.185,
+      "unit": "USD",
+      "scale": "billion",
+      "period": "2016-12-31",
+      "line_item": "future minimum lease payments",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "text_value",
+        "binding": {
+          "row_name": "future minimum lease payments",
+          "col_name": "$ 200450",
+          "value": 1184594.0,
+          "raw": "$ 1184594",
+          "how": "magnitude_million",
+          "entity_score": 1.0,
+          "period_score": 0.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 5,
+      "claim_type": "lookup",
+      "claim_text": "scheduled maturities of long-term debt of $199 million in 2012",
+      "value": 199,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2012",
+      "line_item": "maturities of long-term debt",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "maturities of long-term debt ( a )",
+          "col_name": "2012",
+          "value": 199.0,
+          "raw": "$ 199",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "LKQ/2016/page_87.pdf-1",
+      "sample_i": 3,
+      "claim_i": 1,
+      "claim_type": "lookup",
+      "claim_text": "Operating-lease rental expense in 2014 was $148.5 million",
+      "value": 148.5,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2014",
+      "line_item": "Operating-lease rental expense",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": false,
+        "verdict": "false_pass",
+        "reason": "entity_mismatch_only",
+        "binding": {
+          "row_name": "(text)",
+          "col_name": "148.5",
+          "value": 148.5,
+          "raw": "148.5",
+          "how": "raw",
+          "entity_score": 0.0,
+          "period_score": 0.4,
+          "from": "text"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 1,
+      "claim_type": "lookup",
+      "claim_text": "rising from 0.78%",
+      "value": 0.78,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2016",
+      "line_item": "weighted average interest rates computed on daily basis",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average interest rates computed on daily basis",
+          "col_name": "2016",
+          "value": -0.78,
+          "raw": "0.78% ( 0.78 % )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 8
+      }
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "sample_i": 2,
+      "claim_i": 2,
+      "claim_type": "lookup",
+      "claim_text": "ending balance of $6,001 million in 2003",
+      "value": 6001,
+      "unit": "million USD",
+      "scale": "million",
+      "period": "2003",
+      "line_item": "end of year",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "end of year",
+          "col_name": "2003",
+          "value": 6001.0,
+          "raw": "$ 6001",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "sample_i": 4,
+      "claim_i": 10,
+      "claim_type": "lookup",
+      "claim_text": "weighted average risk-free interest rate increased from 3.72%",
+      "value": 3.72,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2005",
+      "line_item": "weighted average risk-free interest rate",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average risk-free interest rate",
+          "col_name": "2005",
+          "value": -3.72,
+          "raw": "3.72% ( 3.72 % )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "sample_i": 9,
+      "claim_i": 7,
+      "claim_type": "derived",
+      "claim_text": "basic share reduction of 6.9 million",
+      "value": 6.9,
+      "unit": "shares",
+      "scale": "million",
+      "period": "2012-2014",
+      "line_item": "weighted average common shares outstanding for basic computations",
+      "operation": "diff",
+      "operands": [
+        "323.7",
+        "316.8"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 6.899999999999977
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "diff(323.7, 316.8) = 6.899999999999977",
+        "operand_binds": [
+          {
+            "operand": "323.7",
+            "ok": true,
+            "parsed": 323.7,
+            "bind": {
+              "row_name": "weighted average common shares outstanding for basic computations",
+              "col_name": "2013",
+              "value": 320.9,
+              "raw": "320.9",
+              "r": 1,
+              "c": 2,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": true,
+            "n_cand": 5
+          },
+          {
+            "operand": "316.8",
+            "ok": true,
+            "parsed": 316.8,
+            "bind": {
+              "row_name": "weighted average common shares outstanding for basic computations",
+              "col_name": "2014",
+              "value": 316.8,
+              "raw": "316.8",
+              "r": 1,
+              "c": 1,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": true,
+            "n_cand": 3
+          }
+        ],
+        "expected": 6.899999999999977
+      }
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "sample_i": 9,
+      "claim_i": 3,
+      "claim_type": "lookup",
+      "claim_text": "322.4 million in 2014 (diluted weighted average shares)",
+      "value": 322.4,
+      "unit": "shares",
+      "scale": "million",
+      "period": "2014",
+      "line_item": "weighted average common shares outstanding for diluted computations",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average common shares outstanding for diluted computations",
+          "col_name": "2014",
+          "value": 322.4,
+          "raw": "322.4",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 6
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 3,
+      "claim_type": "derived",
+      "claim_text": "This represents a 0.46 percentage-point increase",
+      "value": 0.46,
+      "unit": "percentage points",
+      "scale": "none",
+      "period": "2016 to 2017",
+      "line_item": "weighted average interest rates computed on daily basis",
+      "operation": "diff",
+      "operands": [
+        "1.24%",
+        "0.78%"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 0.45999999999999996
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "diff(1.24, 0.78) = 0.45999999999999996",
+        "operand_binds": [
+          {
+            "operand": "1.24%",
+            "ok": true,
+            "parsed": 1.24,
+            "bind": {
+              "row_name": "weighted average interest rates computed on daily basis",
+              "col_name": "2017",
+              "value": -1.24,
+              "raw": "1.24% ( 1.24 % )",
+              "r": 3,
+              "c": 1,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": true,
+            "n_cand": 7
+          },
+          {
+            "operand": "0.78%",
+            "ok": true,
+            "parsed": 0.78,
+            "bind": {
+              "row_name": "weighted average interest rates computed on daily basis",
+              "col_name": "2017",
+              "value": -1.24,
+              "raw": "1.24% ( 1.24 % )",
+              "r": 3,
+              "c": 1,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": true,
+            "n_cand": 8
+          }
+        ],
+        "expected": 0.45999999999999996
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 4,
+      "claim_type": "lookup",
+      "claim_text": "scheduled maturities of long-term debt of $574 million in 2011",
+      "value": 574,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011",
+      "line_item": "maturities of long-term debt",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "maturities of long-term debt ( a )",
+          "col_name": "2011",
+          "value": 574.0,
+          "raw": "$ 574",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 4
+      }
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "sample_i": 2,
+      "claim_i": 1,
+      "claim_type": "lookup",
+      "claim_text": "ending balance of $6,469 million in 2004",
+      "value": 6469,
+      "unit": "million USD",
+      "scale": "million",
+      "period": "2004",
+      "line_item": "end of year",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "end of year",
+          "col_name": "2004",
+          "value": 6469.0,
+          "raw": "$ 6469",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 0,
+      "claim_type": "lookup",
+      "claim_text": "lease obligations of $148 million in 2011",
+      "value": 148,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011",
+      "line_item": "lease obligations",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "lease obligations",
+          "col_name": "2011",
+          "value": 148.0,
+          "raw": "148",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 3
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 10,
+      "claim_type": "lookup",
+      "claim_text": "total contractual obligations of $1,407 million in 2011",
+      "value": 1407,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011",
+      "line_item": "total contractual obligations",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": false,
+        "verdict": "false_pass",
+        "reason": "unique_value_but_entity_mismatch",
+        "binding": {
+          "row_name": "total ( d )",
+          "col_name": "2011",
+          "value": 1407.0,
+          "raw": "$ 1407",
+          "how": "raw",
+          "entity_score": 0.3333333333333333,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "sample_i": 9,
+      "claim_i": 10,
+      "claim_type": "lookup",
+      "claim_text": "dilution remained unchanged at 5.6 million in 2013",
+      "value": 5.6,
+      "unit": "shares",
+      "scale": "million",
+      "period": "2013",
+      "line_item": "weighted average dilutive effect of equity awards",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average dilutive effect of equity awards",
+          "col_name": "2013",
+          "value": 5.6,
+          "raw": "5.6",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "sample_i": 1,
+      "claim_i": 1,
+      "claim_type": "lookup",
+      "claim_text": "$587 million of specific reserves at December 31, 2012",
+      "value": 587,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2012-12-31",
+      "line_item": "specific reserves",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "text_value",
+        "binding": {
+          "row_name": "(text)",
+          "col_name": "587",
+          "value": 587.0,
+          "raw": "587",
+          "how": "raw",
+          "entity_score": 0.0,
+          "period_score": 0.4,
+          "from": "text"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "LKQ/2016/page_87.pdf-1",
+      "sample_i": 3,
+      "claim_i": 3,
+      "claim_type": "lookup",
+      "claim_text": "Operating-lease rental expense in 2016 reached $211.5 million",
+      "value": 211.5,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "Operating-lease rental expense",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "text_value",
+        "binding": {
+          "row_name": "(text)",
+          "col_name": "211.5",
+          "value": 211.5,
+          "raw": "211.5",
+          "how": "raw",
+          "entity_score": 0.0,
+          "period_score": 0.4,
+          "from": "text"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 6,
+      "claim_type": "derived",
+      "claim_text": "debt maturities reduction of $375 million",
+      "value": 375,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011 to 2012",
+      "line_item": "maturities of long-term debt",
+      "operation": "diff",
+      "operands": [
+        "574",
+        "199"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 375.0
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "diff(574.0, 199.0) = 375.0",
+        "operand_binds": [
+          {
+            "operand": "574",
+            "ok": true,
+            "parsed": 574.0,
+            "bind": {
+              "row_name": "maturities of long-term debt ( a )",
+              "col_name": "2011",
+              "value": 574.0,
+              "raw": "$ 574",
+              "r": 1,
+              "c": 2,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 4
+          },
+          {
+            "operand": "199",
+            "ok": true,
+            "parsed": 199.0,
+            "bind": {
+              "row_name": "maturities of long-term debt ( a )",
+              "col_name": "2012",
+              "value": 199.0,
+              "raw": "$ 199",
+              "r": 1,
+              "c": 3,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          }
+        ],
+        "expected": 375.0
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 2,
+      "claim_type": "derived",
+      "claim_text": "lease obligations reduction of $24 million",
+      "value": 24,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011 to 2012",
+      "line_item": "lease obligations",
+      "operation": "diff",
+      "operands": [
+        "148",
+        "124"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 24.0
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "diff(148.0, 124.0) = 24.0",
+        "operand_binds": [
+          {
+            "operand": "148",
+            "ok": true,
+            "parsed": 148.0,
+            "bind": {
+              "row_name": "lease obligations",
+              "col_name": "2011",
+              "value": 148.0,
+              "raw": "148",
+              "r": 3,
+              "c": 2,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 3
+          },
+          {
+            "operand": "124",
+            "ok": true,
+            "parsed": 124.0,
+            "bind": {
+              "row_name": "lease obligations",
+              "col_name": "2012",
+              "value": 124.0,
+              "raw": "124",
+              "r": 3,
+              "c": 3,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 1
+          }
+        ],
+        "expected": 24.0
+      }
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "sample_i": 4,
+      "claim_i": 9,
+      "claim_type": "lookup",
+      "claim_text": "weighted average risk-free interest rate increased to 5.08%",
+      "value": 5.08,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2006",
+      "line_item": "weighted average risk-free interest rate",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average risk-free interest rate",
+          "col_name": "2006",
+          "value": -5.08,
+          "raw": "5.08% ( 5.08 % )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 5
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 12,
+      "claim_type": "derived",
+      "claim_text": "an increase of 0.63 percentage points",
+      "value": 0.63,
+      "unit": "percentage points",
+      "scale": "none",
+      "period": "2016 to 2017",
+      "line_item": "weighted average interest rates as of december 31",
+      "operation": "diff",
+      "operands": [
+        "1.61%",
+        "0.98%"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 0.6300000000000001
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "diff(1.61, 0.98) = 0.6300000000000001",
+        "operand_binds": [
+          {
+            "operand": "1.61%",
+            "ok": true,
+            "parsed": 1.61,
+            "bind": {
+              "row_name": "weighted average interest rates as of december 31",
+              "col_name": "2017",
+              "value": -1.61,
+              "raw": "1.61% ( 1.61 % )",
+              "r": 4,
+              "c": 1,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 1
+          },
+          {
+            "operand": "0.98%",
+            "ok": true,
+            "parsed": 0.98,
+            "bind": {
+              "row_name": "weighted average interest rates as of december 31",
+              "col_name": "2016",
+              "value": -0.98,
+              "raw": "0.98% ( 0.98 % )",
+              "r": 4,
+              "c": 2,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": true,
+            "n_cand": 9
+          }
+        ],
+        "expected": 0.6300000000000001
+      }
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "sample_i": 4,
+      "claim_i": 0,
+      "claim_type": "derived",
+      "claim_text": "American Tower’s employee stock purchase plan recorded a 63.1% increase in the weighted average purchase price from 2005 to 2006",
+      "value": 63.1,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2005-2006",
+      "line_item": "weighted average purchase price",
+      "operation": "pct_change",
+      "operands": [
+        "$24.98",
+        "$15.32"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 63.054830287206265
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "pct_change(24.98, 15.32) = 63.054830287206265",
+        "operand_binds": [
+          {
+            "operand": "$24.98",
+            "ok": true,
+            "parsed": 24.98,
+            "bind": {
+              "row_name": "(text)",
+              "col_name": "25000",
+              "value": 25000.0,
+              "raw": "25000",
+              "r": null,
+              "c": null,
+              "how": "magnitude_thousand",
+              "score": 3.0
+            },
+            "ambiguous": true,
+            "n_cand": 2
+          },
+          {
+            "operand": "$15.32",
+            "ok": true,
+            "parsed": 15.32,
+            "bind": {
+              "row_name": "(text)",
+              "col_name": "15%",
+              "value": 15.0,
+              "raw": "15%",
+              "r": null,
+              "c": null,
+              "how": "raw",
+              "score": 3.0
+            },
+            "ambiguous": true,
+            "n_cand": 3
+          }
+        ],
+        "expected": 63.054830287206265
+      }
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "sample_i": 4,
+      "claim_i": 1,
+      "claim_type": "lookup",
+      "claim_text": "weighted average purchase price in 2006 of $24.98",
+      "value": 24.98,
+      "unit": "USD",
+      "scale": "none",
+      "period": "2006",
+      "line_item": "weighted average purchase price",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": false,
+        "verdict": "false_pass",
+        "reason": "value_matches_wrong_cell_semantic_disagrees",
+        "binding": {
+          "row_name": "(text)",
+          "col_name": "25000",
+          "value": 25000.0,
+          "raw": "25000",
+          "how": "magnitude_thousand",
+          "entity_score": 0.0,
+          "period_score": 0.4,
+          "from": "text"
+        },
+        "semantic_cell": {
+          "row_name": "weighted average expected volatility of underlying stock price",
+          "col_name": "2006",
+          "value": -29.6
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 8,
+      "claim_type": "lookup",
+      "claim_text": "to 1,135",
+      "value": 1135,
+      "unit": "$",
+      "scale": null,
+      "period": "2017",
+      "line_item": "maximum borrowings outstanding",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "maximum borrowings outstanding",
+          "col_name": "2017",
+          "value": 1135.0,
+          "raw": "1135",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "SNA/2018/page_31.pdf-1",
+      "sample_i": 0,
+      "claim_i": 1,
+      "claim_type": "lookup",
+      "claim_text": "205,000 shares purchased during the final reporting period",
+      "value": 205000,
+      "unit": "shares",
+      "scale": "thousand",
+      "period": "11/25/18 to 12/29/18",
+      "line_item": "shares purchased",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": false,
+        "verdict": "false_pass",
+        "reason": "unique_value_but_entity_mismatch",
+        "binding": {
+          "row_name": "11/25/18 to 12/29/18",
+          "col_name": "sharespurchased",
+          "value": 205000.0,
+          "raw": "205000",
+          "how": "raw",
+          "entity_score": 0.0,
+          "period_score": 0.5,
+          "from": "table"
+        },
+        "n_value_hits": 31
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 12,
+      "claim_type": "derived",
+      "claim_text": "total contractual obligations reduction of $461 million",
+      "value": 461,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011 to 2012",
+      "line_item": "total contractual obligations",
+      "operation": "diff",
+      "operands": [
+        "1407",
+        "946"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 461.0
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": false,
+        "verdict": "false_pass",
+        "reason": "arith_ok_but_wrong_operand_cells",
+        "formula": "diff(1407.0, 946.0) = 461.0",
+        "operand_binds": [
+          {
+            "operand": "1407",
+            "ok": true,
+            "parsed": 1407.0,
+            "bind": {
+              "row_name": "total ( d )",
+              "col_name": "2011",
+              "value": 1407.0,
+              "raw": "$ 1407",
+              "r": 5,
+              "c": 2,
+              "how": "raw",
+              "score": 2.6666666666666665
+            },
+            "ambiguous": true,
+            "n_cand": 2
+          },
+          {
+            "operand": "946",
+            "ok": true,
+            "parsed": 946.0,
+            "bind": {
+              "row_name": "total ( d )",
+              "col_name": "2012",
+              "value": 946.0,
+              "raw": "$ 946",
+              "r": 5,
+              "c": 3,
+              "how": "raw",
+              "score": 2.6666666666666665
+            },
+            "ambiguous": false,
+            "n_cand": 1
+          }
+        ],
+        "expected": 461.0
+      }
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "sample_i": 1,
+      "claim_i": 5,
+      "claim_type": "derived",
+      "claim_text": "total TDRs increase of 29.8% from 2011 to 2012",
+      "value": 29.8,
+      "unit": null,
+      "scale": "percent",
+      "period": "2011-2012",
+      "line_item": "total TDRs",
+      "operation": "pct_change",
+      "operands": [
+        "2859",
+        "2203"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 29.777576032682706
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "pct_change(2859.0, 2203.0) = 29.777576032682706",
+        "operand_binds": [
+          {
+            "operand": "2859",
+            "ok": true,
+            "parsed": 2859.0,
+            "bind": {
+              "row_name": "total tdrs",
+              "col_name": "dec . 312012",
+              "value": 2859.0,
+              "raw": "$ 2859",
+              "r": 3,
+              "c": 1,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          },
+          {
+            "operand": "2203",
+            "ok": true,
+            "parsed": 2203.0,
+            "bind": {
+              "row_name": "total tdrs",
+              "col_name": "dec . 312011",
+              "value": 2203.0,
+              "raw": "$ 2203",
+              "r": 3,
+              "c": 2,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          }
+        ],
+        "expected": 29.777576032682706
+      }
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "sample_i": 2,
+      "claim_i": 5,
+      "claim_type": "lookup",
+      "claim_text": "annual net increase of $560 million in 2003",
+      "value": 560,
+      "unit": "million USD",
+      "scale": "million",
+      "period": "2003",
+      "line_item": "net change for the year",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "net change for the year",
+          "col_name": "2003",
+          "value": 560.0,
+          "raw": "560",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "sample_i": 2,
+      "claim_i": 0,
+      "claim_type": "derived",
+      "claim_text": "The average year-end balance of the standardized measure of discounted future net cash flows relating to proved oil and gas reserves was $5,970.3 million over the reported period",
+      "value": 5970.3,
+      "unit": "million USD",
+      "scale": "million",
+      "period": "2002-2004",
+      "line_item": "end of year standardized measure of discounted future net cash flows",
+      "operation": "avg",
+      "operands": [
+        "6469 (2004 end of year)",
+        "6001 (2003 end of year)",
+        "5441 (2002 end of year)"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": -5970.333333333333
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "avg(6469.0, 6001.0, 5441.0) = 5970.333333333333",
+        "operand_binds": [
+          {
+            "operand": "6469 (2004 end of year)",
+            "ok": true,
+            "parsed": 6469.0,
+            "bind": {
+              "row_name": "end of year",
+              "col_name": "2004",
+              "value": 6469.0,
+              "raw": "$ 6469",
+              "r": 14,
+              "c": 1,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          },
+          {
+            "operand": "6001 (2003 end of year)",
+            "ok": true,
+            "parsed": 6001.0,
+            "bind": {
+              "row_name": "end of year",
+              "col_name": "2003",
+              "value": 6001.0,
+              "raw": "$ 6001",
+              "r": 14,
+              "c": 2,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          },
+          {
+            "operand": "5441 (2002 end of year)",
+            "ok": true,
+            "parsed": 5441.0,
+            "bind": {
+              "row_name": "end of year",
+              "col_name": "2002",
+              "value": 5441.0,
+              "raw": "$ 5441",
+              "r": 14,
+              "c": 3,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          }
+        ],
+        "expected": 5970.333333333333
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 5,
+      "claim_type": "lookup",
+      "claim_text": "to 779",
+      "value": 779,
+      "unit": "$",
+      "scale": null,
+      "period": "2017",
+      "line_item": "average borrowings",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "average borrowings",
+          "col_name": "2017",
+          "value": 779.0,
+          "raw": "$ 779",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 4,
+      "claim_type": "lookup",
+      "claim_text": "Average borrowings declined from 850 in the table's reported units",
+      "value": 850,
+      "unit": "$",
+      "scale": null,
+      "period": "2016",
+      "line_item": "average borrowings",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "average borrowings",
+          "col_name": "2016",
+          "value": 850.0,
+          "raw": "$ 850",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "sample_i": 1,
+      "claim_i": 0,
+      "claim_type": "derived",
+      "claim_text": "Specific reserves in the ALLL represented approximately 20.5% of the TDR portfolio at December 31, 2012",
+      "value": 20.5,
+      "unit": null,
+      "scale": "percent",
+      "period": "2012-12-31",
+      "line_item": "specific reserves as % of total TDRs",
+      "operation": "ratio",
+      "operands": [
+        "587",
+        "2859"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 0.20531654424623993
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "ratio(587.0, 2859.0) = 0.20531654424623993",
+        "operand_binds": [
+          {
+            "operand": "587",
+            "ok": true,
+            "parsed": 587.0,
+            "bind": {
+              "row_name": "(text)",
+              "col_name": "587",
+              "value": 587.0,
+              "raw": "587",
+              "r": null,
+              "c": null,
+              "how": "raw",
+              "score": 2.0
+            },
+            "ambiguous": true,
+            "n_cand": 2
+          },
+          {
+            "operand": "2859",
+            "ok": true,
+            "parsed": 2859.0,
+            "bind": {
+              "row_name": "total tdrs",
+              "col_name": "dec . 312012",
+              "value": 2859.0,
+              "raw": "$ 2859",
+              "r": 3,
+              "c": 1,
+              "how": "raw",
+              "score": 3.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          }
+        ],
+        "expected": 0.20531654424623993
+      }
+    },
+    {
+      "id": "LKQ/2016/page_87.pdf-1",
+      "sample_i": 3,
+      "claim_i": 5,
+      "claim_type": "lookup",
+      "claim_text": "Payments due in 2017 were $200.45 million",
+      "value": 200.45,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2017",
+      "line_item": "2017",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "text_value",
+        "binding": {
+          "row_name": "(text)",
+          "col_name": "2",
+          "value": 2.0,
+          "raw": "2",
+          "how": "percent_x100",
+          "entity_score": 0.0,
+          "period_score": 0.4,
+          "from": "text"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 8,
+      "claim_type": "lookup",
+      "claim_text": "purchase obligations of $623 million in 2012",
+      "value": 623,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2012",
+      "line_item": "purchase obligations",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "purchase obligations ( c )",
+          "col_name": "2012",
+          "value": 623.0,
+          "raw": "623",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "SNA/2018/page_31.pdf-1",
+      "sample_i": 0,
+      "claim_i": 2,
+      "claim_type": "lookup",
+      "claim_text": "quarterly total of 630,000 shares repurchased",
+      "value": 630000,
+      "unit": "shares",
+      "scale": "thousand",
+      "period": "quarter ended 12/29/18",
+      "line_item": "shares purchased (total)",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": false,
+        "verdict": "false_pass",
+        "reason": "unique_value_but_entity_mismatch",
+        "binding": {
+          "row_name": "total/average",
+          "col_name": "sharespurchased",
+          "value": 630000.0,
+          "raw": "630000",
+          "how": "raw",
+          "entity_score": 0.3333333333333333,
+          "period_score": 0.5,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "sample_i": 1,
+      "claim_i": 9,
+      "claim_type": "lookup",
+      "claim_text": "Regulatory guidance added $366 million of bankruptcy-related TDRs to consumer lending, net of charge-offs",
+      "value": 366,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "bankruptcy-related TDRs, consumer lending",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "text_value",
+        "binding": {
+          "row_name": "(text)",
+          "col_name": "366",
+          "value": 366.0,
+          "raw": "366",
+          "how": "raw",
+          "entity_score": 0.0,
+          "period_score": 0.5,
+          "from": "text"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "sample_i": 4,
+      "claim_i": 7,
+      "claim_type": "lookup",
+      "claim_text": "weighted average expected volatility declined to 29.6% in 2006",
+      "value": 29.6,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2006",
+      "line_item": "weighted average expected volatility of underlying stock price",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average expected volatility of underlying stock price",
+          "col_name": "2006",
+          "value": -29.6,
+          "raw": "29.6% ( 29.6 % )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 4
+      }
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "sample_i": 7,
+      "claim_i": 3,
+      "claim_type": "derived",
+      "claim_text": "The $94 million increase",
+      "value": 94,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2015",
+      "line_item": "net revenue",
+      "operation": "diff",
+      "operands": [
+        "$5,829 million (2015 net revenue)",
+        "$5,735 million (2014 net revenue)"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": -94.0
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "diff(5829.0, 5735.0) = 94.0",
+        "operand_binds": [
+          {
+            "operand": "$5,829 million (2015 net revenue)",
+            "ok": true,
+            "parsed": 5829.0,
+            "bind": {
+              "row_name": "2015 net revenue",
+              "col_name": "amount ( in millions )",
+              "value": 5829.0,
+              "raw": "$ 5829",
+              "r": 8,
+              "c": 1,
+              "how": "raw",
+              "score": 5.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          },
+          {
+            "operand": "$5,735 million (2014 net revenue)",
+            "ok": true,
+            "parsed": 5735.0,
+            "bind": {
+              "row_name": "2014 net revenue",
+              "col_name": "amount ( in millions )",
+              "value": 5735.0,
+              "raw": "$ 5735",
+              "r": 1,
+              "c": 1,
+              "how": "raw",
+              "score": 5.0
+            },
+            "ambiguous": false,
+            "n_cand": 2
+          }
+        ],
+        "expected": 94.0
+      }
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "sample_i": 2,
+      "claim_i": 4,
+      "claim_type": "lookup",
+      "claim_text": "annual net increase moderated to $468 million in 2004",
+      "value": 468,
+      "unit": "million USD",
+      "scale": "million",
+      "period": "2004",
+      "line_item": "net change for the year",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "net change for the year",
+          "col_name": "2004",
+          "value": 468.0,
+          "raw": "468",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 10,
+      "claim_type": "lookup",
+      "claim_text": "The weighted average interest rate at December 31 also rose, from 0.98%",
+      "value": 0.98,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2016",
+      "line_item": "weighted average interest rates as of december 31",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average interest rates as of december 31",
+          "col_name": "2016",
+          "value": -0.98,
+          "raw": "0.98% ( 0.98 % )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 9
+      }
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "sample_i": 2,
+      "claim_i": 6,
+      "claim_type": "lookup",
+      "claim_text": "annual net increase of $2,225 million in 2002",
+      "value": 2225,
+      "unit": "million USD",
+      "scale": "million",
+      "period": "2002",
+      "line_item": "net change for the year",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "net change for the year",
+          "col_name": "2002",
+          "value": 2225.0,
+          "raw": "2225",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 1
+      }
+    },
+    {
+      "id": "SNA/2018/page_31.pdf-1",
+      "sample_i": 0,
+      "claim_i": 5,
+      "claim_type": "lookup",
+      "claim_text": "90,000 shares purchased in the opening period",
+      "value": 90000,
+      "unit": "shares",
+      "scale": "thousand",
+      "period": "09/30/18 to 10/27/18",
+      "line_item": "shares purchased",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": false,
+        "verdict": "false_pass",
+        "reason": "unique_value_but_entity_mismatch",
+        "binding": {
+          "row_name": "09/30/18 to 10/27/18",
+          "col_name": "sharespurchased",
+          "value": 90000.0,
+          "raw": "90000",
+          "how": "raw",
+          "entity_score": 0.0,
+          "period_score": 0.5,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "SNA/2018/page_31.pdf-1",
+      "sample_i": 0,
+      "claim_i": 10,
+      "claim_type": "lookup",
+      "claim_text": "approximately $215.7 million remained available for repurchases at quarter-end",
+      "value": 215.7,
+      "unit": "USD",
+      "scale": "million",
+      "period": "quarter ended 12/29/18",
+      "line_item": "approximate value of shares that may yet be purchased under publicly announced plans or programs",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": false,
+        "verdict": "false_pass",
+        "reason": "unique_value_but_entity_mismatch",
+        "binding": {
+          "row_name": "11/25/18 to 12/29/18",
+          "col_name": "approximatevalue of sharesthat may yet bepurchased underpubliclyannounced plansor programs*",
+          "value": 215.7,
+          "raw": "$ 215.7 million",
+          "how": "raw",
+          "entity_score": 0.0,
+          "period_score": 0.5,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "sample_i": 9,
+      "claim_i": 1,
+      "claim_type": "lookup",
+      "claim_text": "328.4 million in 2012 (diluted weighted average shares)",
+      "value": 328.4,
+      "unit": "shares",
+      "scale": "million",
+      "period": "2012",
+      "line_item": "weighted average common shares outstanding for diluted computations",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average common shares outstanding for diluted computations",
+          "col_name": "2012",
+          "value": 328.4,
+          "raw": "328.4",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 4
+      }
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "sample_i": 7,
+      "claim_i": 6,
+      "claim_type": "lookup",
+      "claim_text": "Louisiana business combination customer credits reduced net revenue by $107 million",
+      "value": 107,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2015",
+      "line_item": "louisiana business combination customer credits",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "louisiana business combination customer credits",
+          "col_name": "amount ( in millions )",
+          "value": -107.0,
+          "raw": "-107 ( 107 )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 0.4,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "sample_i": 9,
+      "claim_i": 4,
+      "claim_type": "derived",
+      "claim_text": "diluted share count declined by 6.0 million over the period",
+      "value": 6.0,
+      "unit": "shares",
+      "scale": "million",
+      "period": "2012-2014",
+      "line_item": "weighted average common shares outstanding for diluted computations",
+      "operation": "diff",
+      "operands": [
+        "328.4",
+        "322.4"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 6.0
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "diff(328.4, 322.4) = 6.0",
+        "operand_binds": [
+          {
+            "operand": "328.4",
+            "ok": true,
+            "parsed": 328.4,
+            "bind": {
+              "row_name": "weighted average common shares outstanding for diluted computations",
+              "col_name": "2014",
+              "value": 322.4,
+              "raw": "322.4",
+              "r": 3,
+              "c": 1,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": true,
+            "n_cand": 4
+          },
+          {
+            "operand": "322.4",
+            "ok": true,
+            "parsed": 322.4,
+            "bind": {
+              "row_name": "weighted average common shares outstanding for diluted computations",
+              "col_name": "2014",
+              "value": 322.4,
+              "raw": "322.4",
+              "r": 3,
+              "c": 1,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": true,
+            "n_cand": 6
+          }
+        ],
+        "expected": 6.0
+      }
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "sample_i": 1,
+      "claim_i": 2,
+      "claim_type": "lookup",
+      "claim_text": "$2,859 million of total troubled debt restructurings at December 31, 2012",
+      "value": 2859,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2012-12-31",
+      "line_item": "total TDRs",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "total tdrs",
+          "col_name": "dec . 312012",
+          "value": 2859.0,
+          "raw": "$ 2859",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "sample_i": 9,
+      "claim_i": 5,
+      "claim_type": "lookup",
+      "claim_text": "basic weighted average shares of 323.7 million in 2012",
+      "value": 323.7,
+      "unit": "shares",
+      "scale": "million",
+      "period": "2012",
+      "line_item": "weighted average common shares outstanding for basic computations",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average common shares outstanding for basic computations",
+          "col_name": "2012",
+          "value": 323.7,
+          "raw": "323.7",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 5
+      }
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "sample_i": 2,
+      "claim_i": 3,
+      "claim_type": "lookup",
+      "claim_text": "ending balance of $5,441 million in 2002",
+      "value": 5441,
+      "unit": "million USD",
+      "scale": "million",
+      "period": "2002",
+      "line_item": "end of year",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "end of year",
+          "col_name": "2002",
+          "value": 5441.0,
+          "raw": "$ 5441",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "sample_i": 8,
+      "claim_i": 9,
+      "claim_type": "derived",
+      "claim_text": "purchase obligations decrease of $34 million",
+      "value": 34,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011 to 2012",
+      "line_item": "purchase obligations",
+      "operation": "diff",
+      "operands": [
+        "657",
+        "623"
+      ],
+      "verifier": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 34.0
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "formula_ok_operands_ok",
+        "formula": "diff(657.0, 623.0) = 34.0",
+        "operand_binds": [
+          {
+            "operand": "657",
+            "ok": true,
+            "parsed": 657.0,
+            "bind": {
+              "row_name": "purchase obligations ( c )",
+              "col_name": "2011",
+              "value": 657.0,
+              "raw": "657",
+              "r": 4,
+              "c": 2,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 1
+          },
+          {
+            "operand": "623",
+            "ok": true,
+            "parsed": 623.0,
+            "bind": {
+              "row_name": "purchase obligations ( c )",
+              "col_name": "2012",
+              "value": 623.0,
+              "raw": "623",
+              "r": 4,
+              "c": 3,
+              "how": "raw",
+              "score": 4.0
+            },
+            "ambiguous": false,
+            "n_cand": 1
+          }
+        ],
+        "expected": 34.0
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 2,
+      "claim_type": "lookup",
+      "claim_text": "to 1.24%",
+      "value": 1.24,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2017",
+      "line_item": "weighted average interest rates computed on daily basis",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "weighted average interest rates computed on daily basis",
+          "col_name": "2017",
+          "value": -1.24,
+          "raw": "1.24% ( 1.24 % )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 7
+      }
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "sample_i": 1,
+      "claim_i": 3,
+      "claim_type": "lookup",
+      "claim_text": "total TDRs of $2,203 million in 2011",
+      "value": 2203,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011",
+      "line_item": "total TDRs",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "total tdrs",
+          "col_name": "dec . 312011",
+          "value": 2203.0,
+          "raw": "$ 2203",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 2
+      }
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "sample_i": 7,
+      "claim_i": 9,
+      "claim_type": "lookup",
+      "claim_text": "Other factors detracted $14 million",
+      "value": 14,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2015",
+      "line_item": "other",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": "million",
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "other",
+          "col_name": "amount ( in millions )",
+          "value": -14.0,
+          "raw": "-14 ( 14 )",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 0.4,
+          "from": "table"
+        },
+        "n_value_hits": 3
+      }
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "sample_i": 6,
+      "claim_i": 7,
+      "claim_type": "lookup",
+      "claim_text": "maximum borrowings outstanding increased from 1,016",
+      "value": 1016,
+      "unit": "$",
+      "scale": null,
+      "period": "2016",
+      "line_item": "maximum borrowings outstanding",
+      "operation": null,
+      "operands": [],
+      "verifier": {
+        "label": "supported",
+        "mode": "lookup"
+      },
+      "table_scale": null,
+      "audit": {
+        "human_ok": true,
+        "verdict": "true_supported",
+        "reason": "value+entity+period",
+        "binding": {
+          "row_name": "maximum borrowings outstanding",
+          "col_name": "2016",
+          "value": 1016.0,
+          "raw": "1016",
+          "how": "raw",
+          "entity_score": 1.0,
+          "period_score": 1.0,
+          "from": "table"
+        },
+        "n_value_hits": 3
+      }
+    }
+  ]
+}
