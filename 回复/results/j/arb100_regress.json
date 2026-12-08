@@ -1,0 +1,1326 @@
+{
+  "summary": {
+    "n": 100,
+    "new_label_counts": {
+      "supported": 48,
+      "unverifiable_extract": 51,
+      "entity_unchecked": 1
+    },
+    "n_hard_error": 0,
+    "pass_criterion": "n_hard_error <= 5",
+    "passed": true,
+    "hard_errors": []
+  },
+  "rows": [
+    {
+      "uid": "gpt-6-sol|AMT/2007/page_29.pdf-3|5",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|PNC/2007/page_92.pdf-1|2",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|BKNG/2016/page_33.pdf-1|3",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "table",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|BKNG/2016/page_33.pdf-1|5",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "table",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AAL/2013/page_18.pdf-2|2",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": -3.4375000000000098,
+        "pct_order": "new_old"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|UNP/2009/page_35.pdf-2|0",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 74.35
+      }
+    },
+    {
+      "uid": "gpt-6-astra|MSI/2007/page_70.pdf-2|8",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|APD/2016/page_40.pdf-2|0",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 822.0666666666666
+      }
+    },
+    {
+      "uid": "gpt-6-astra|BLL/2006/page_67.pdf-2|3",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 0.26816636996277715
+      }
+    },
+    {
+      "uid": "gpt-6-astra|CME/2017/page_89.pdf-3|7",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|FIS/2016/page_9.pdf-4|9",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_arith_uncertain",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_arith_uncertain",
+        "expected": 0.4599069364787361
+      }
+    },
+    {
+      "uid": "gpt-6-astra|HOLX/2006/page_100.pdf-1|4",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|BLK/2012/page_145.pdf-3|10",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|CME/2010/page_123.pdf-5|0",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|CDNS/2015/page_30.pdf-3|3",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|AMT/2007/page_29.pdf-3|4",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|BLL/2006/page_67.pdf-2|5",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 0.3995668651867894
+      }
+    },
+    {
+      "uid": "gpt-6-sol|ILMN/2003/page_58.pdf-2|8",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ILMN/2008/page_82.pdf-2|0",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|GS/2014/page_51.pdf-2|5",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_pct_mismatch",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_pct_mismatch",
+        "expected": -93.93674431463499,
+        "expected_alt": 1549.2789548917076
+      }
+    },
+    {
+      "uid": "gpt-6-astra|FIS/2017/page_64.pdf-3|0",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_operands_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_operands_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|ETR/2016/page_374.pdf-3|10",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_operands_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_operands_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|JKHY/2017/page_26.pdf-3|1",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|CB/2008/page_229.pdf-3|6",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 851.0
+      }
+    },
+    {
+      "uid": "gpt-6-sol|MSI/2007/page_70.pdf-2|6",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|AMT/2007/page_29.pdf-3|2",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AES/2001/page_33.pdf-3|2",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": "text",
+        "soft": "scale_uncertain",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|FIS/2017/page_64.pdf-3|4",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|BKNG/2016/page_33.pdf-2|12",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 37.69878391019644,
+        "pct_order": "swapped_also_ok"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|GPN/2010/page_89.pdf-4|9",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": "table",
+        "soft": "scale_uncertain",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|ILMN/2008/page_82.pdf-2|2",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|JPM/2008/page_117.pdf-2|7",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AAL/2010/page_72.pdf-1|7",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "table",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|GPN/2010/page_89.pdf-4|4",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AES/2010/page_227.pdf-4|2",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|MRO/2013/page_39.pdf-1|1",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|PNC/2007/page_92.pdf-1|8",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|SNA/2013/page_83.pdf-1|5",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": -4.200000000000017
+      }
+    },
+    {
+      "uid": "gpt-6-sol|GPN/2010/page_89.pdf-4|1",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|JPM/2008/page_117.pdf-2|6",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_suspicious_expected",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_suspicious_expected",
+        "expected": 0.0
+      }
+    },
+    {
+      "uid": "gpt-6-sol|BLK/2012/page_145.pdf-3|12",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2007/page_29.pdf-3|4",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|FIS/2016/page_31.pdf-1|7",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_operands_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_operands_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AAL/2013/page_18.pdf-4|0",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ECL/2017/page_94.pdf-2|4",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|AON/2007/page_175.pdf-1|0",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_suspicious_expected",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_suspicious_expected",
+        "expected": 0.0
+      }
+    },
+    {
+      "uid": "gpt-6-astra|CDW/2015/page_70.pdf-1|4",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 10.3
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ADI/2011/page_61.pdf-1|5",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ECL/2017/page_94.pdf-2|3",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2008/page_94.pdf-2|5",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "unverifiable",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|MRK/2013/page_125.pdf-1|0",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_pct_mismatch",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_pct_mismatch",
+        "expected": -96.53963058218378,
+        "expected_alt": 2789.864864864865
+      }
+    },
+    {
+      "uid": "gpt-6-sol|SLG/2001/page_48.pdf-2|8",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|APD/2018/page_30.pdf-2|7",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|AES/2010/page_227.pdf-4|2",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2008/page_94.pdf-2|7",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "unverifiable",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|UNP/2011/page_33.pdf-4|10",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_operands_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_operands_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ETFC/2007/page_18.pdf-2|1",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|GS/2012/page_189.pdf-4|13",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|BKNG/2016/page_33.pdf-1|4",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "table",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|DXC/2018/page_56.pdf-1|6",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|HUM/2014/page_44.pdf-1|12",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 242.0,
+        "pct_order": "new_old"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|APD/2018/page_30.pdf-2|9",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 15.789473684210542,
+        "pct_order": "swapped_also_ok"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|GS/2014/page_51.pdf-2|7",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 52745.0,
+        "diff_order": "swapped"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AES/2001/page_33.pdf-3|1",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|CB/2008/page_229.pdf-3|7",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_pct_mismatch",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_pct_mismatch",
+        "expected": -44.56026058631922,
+        "expected_alt": 80.37602820211515
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AAL/2013/page_172.pdf-4|3",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ADI/2011/page_61.pdf-1|3",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|ADI/2011/page_61.pdf-1|0",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ZBH/2007/page_67.pdf-1|0",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": -88.63636363636364,
+        "pct_order": "new_old"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|C/2009/page_243.pdf-2|1",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|ABMD/2012/page_41.pdf-4|5",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": -36.88,
+        "pct_order": "swapped_also_ok"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|AES/2010/page_227.pdf-4|5",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AAL/2010/page_72.pdf-1|6",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 36.7595818815331,
+        "pct_order": "swapped_also_ok"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|BLL/2011/page_32.pdf-1|3",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_suspicious_expected",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_suspicious_expected",
+        "expected": 0.0
+      }
+    },
+    {
+      "uid": "gpt-6-astra|STT/2014/page_54.pdf-2|13",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": -23.026315789473685,
+        "pct_order": "swapped_also_ok"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ILMN/2003/page_58.pdf-2|4",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|GS/2013/page_149.pdf-4|6",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_suspicious_expected",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_suspicious_expected",
+        "expected": 0.0
+      }
+    },
+    {
+      "uid": "gpt-6-sol|CME/2010/page_123.pdf-5|0",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|AWK/2014/page_121.pdf-1|5",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_arith_uncertain",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_arith_uncertain",
+        "expected": -57504.0
+      }
+    },
+    {
+      "uid": "gpt-6-astra|GS/2012/page_189.pdf-4|13",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|MRO/2003/page_45.pdf-1|2",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": "table",
+        "soft": "scale_uncertain",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|GPN/2014/page_92.pdf-2|4",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|PNC/2007/page_92.pdf-1|8",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_operands_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_operands_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|GPN/2010/page_89.pdf-4|4",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|IPG/2006/page_77.pdf-3|6",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2008/page_107.pdf-4|3",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "unverifiable",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|CME/2010/page_69.pdf-4|7",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|AAL/2013/page_172.pdf-4|6",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|JPM/2008/page_117.pdf-2|4",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|MRO/2003/page_45.pdf-1|0",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 227000.0
+      }
+    },
+    {
+      "uid": "gpt-6-sol|SNA/2007/page_29.pdf-2|7",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "derived",
+      "verify": {
+        "label": "supported",
+        "mode": "derived",
+        "expected": 22.157648630594533,
+        "pct_order": "swapped_also_ok"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|ILMN/2008/page_82.pdf-2|7",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|BKNG/2016/page_33.pdf-2|13",
+      "claim_type": "lookup",
+      "old_program_label": "entity_error",
+      "arb_who": "judge_right",
+      "new_label": "entity_unchecked",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "entity_unchecked",
+        "matched_in": "table",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|GPN/2010/page_89.pdf-4|3",
+      "claim_type": "derived",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_op_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_op_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|ADBE/1999/page_64.pdf-1|11",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": null,
+        "soft": "no_source_match",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|GPN/2010/page_89.pdf-4|8",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "unverifiable_extract",
+        "matched_in": "table",
+        "soft": "scale_uncertain",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-sol|FIS/2016/page_31.pdf-1|8",
+      "claim_type": "derived",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_operands_unresolved",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_operands_unresolved"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ETR/2011/page_17.pdf-3|3",
+      "claim_type": "derived",
+      "old_program_label": "arith_error",
+      "arb_who": "judge_right",
+      "new_label": "unverifiable_extract",
+      "new_mode": "derived_suspicious_expected",
+      "verify": {
+        "label": "unverifiable_extract",
+        "mode": "derived_suspicious_expected",
+        "expected": 0.0
+      }
+    },
+    {
+      "uid": "gpt-6-astra|UNP/2011/page_33.pdf-4|14",
+      "claim_type": "lookup",
+      "old_program_label": "unsupported",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    },
+    {
+      "uid": "gpt-6-astra|ILMN/2008/page_82.pdf-2|4",
+      "claim_type": "lookup",
+      "old_program_label": "scale_unit_error",
+      "arb_who": "judge_right",
+      "new_label": "supported",
+      "new_mode": "lookup",
+      "verify": {
+        "label": "supported",
+        "matched_in": "text",
+        "mode": "lookup"
+      }
+    }
+  ]
+}

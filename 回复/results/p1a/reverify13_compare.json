@@ -1,0 +1,123 @@
+{
+  "gpt-6-astra": {
+    "before": {
+      "n": 200,
+      "acc": 0.495,
+      "n_ans": 99,
+      "P": 0.6060606060606061,
+      "ci": [
+        0.5050505050505051,
+        0.696969696969697
+      ],
+      "prec": 0.8231638418079096,
+      "ab": 0.21612046058458814,
+      "labels": {
+        "supported": 1457,
+        "arith_error": 112,
+        "entity_unchecked": 487,
+        "scale_unit_error": 101,
+        "unsupported": 92,
+        "entity_error": 8,
+        "unverifiable_extract": 1
+      }
+    },
+    "after": {
+      "n": 200,
+      "acc": 0.495,
+      "n_ans": 99,
+      "P": 0.010101010101010102,
+      "ci": [
+        0.0,
+        0.030303030303030304
+      ],
+      "prec": 0.9990243902439024,
+      "ab": 0.09211691762621789,
+      "labels": {
+        "supported": 2048,
+        "unverifiable_extract": 208,
+        "period_error": 2
+      }
+    }
+  },
+  "gpt-6-sol": {
+    "before": {
+      "n": 200,
+      "acc": 0.455,
+      "n_ans": 91,
+      "P": 0.5164835164835165,
+      "ci": [
+        0.4175824175824176,
+        0.6153846153846154
+      ],
+      "prec": 0.8210277613703485,
+      "ab": 0.22694063926940639,
+      "labels": {
+        "entity_error": 18,
+        "supported": 1390,
+        "entity_unchecked": 497,
+        "arith_error": 111,
+        "scale_unit_error": 100,
+        "unsupported": 74
+      }
+    },
+    "after": {
+      "n": 200,
+      "acc": 0.455,
+      "n_ans": 91,
+      "P": 0.02197802197802198,
+      "ci": [
+        0.0,
+        0.06593406593406594
+      ],
+      "prec": 0.9975173783515392,
+      "ab": 0.08036529680365297,
+      "labels": {
+        "supported": 2009,
+        "unverifiable_extract": 172,
+        "period_error": 5,
+        "entity_unchecked": 4
+      }
+    }
+  },
+  "opus-5-5": {
+    "before": {
+      "n": 200,
+      "acc": 0.345,
+      "n_ans": 69,
+      "P": 0.7536231884057971,
+      "ci": [
+        0.6376811594202898,
+        0.855072463768116
+      ],
+      "prec": 0.80322265625,
+      "ab": 0.20650910499806277,
+      "labels": {
+        "arith_error": 177,
+        "supported": 1645,
+        "entity_unchecked": 519,
+        "unsupported": 99,
+        "scale_unit_error": 104,
+        "unverifiable_extract": 14,
+        "entity_error": 11,
+        "period_error": 12
+      }
+    },
+    "after": {
+      "n": 200,
+      "acc": 0.345,
+      "n_ans": 69,
+      "P": 0.057971014492753624,
+      "ci": [
+        0.014492753623188406,
+        0.11594202898550725
+      ],
+      "prec": 0.9952545297670405,
+      "ab": 0.1018984889577683,
+      "labels": {
+        "supported": 2307,
+        "unverifiable_extract": 263,
+        "period_error": 11
+      }
+    }
+  }
+}
