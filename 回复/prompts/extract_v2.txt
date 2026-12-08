@@ -1,0 +1,17 @@
+Extract atomic numerical claims from the analyst commentary below. Return STRICT JSON only:
+{"claims":[{"claim_text":str,"value":number|str,"unit":str|null,"scale":str|null,"period":str|null,"line_item":str|null,"row_label_verbatim":bool,"source":"table"|"text","claim_type":"lookup"|"derived","operation":"diff"|"pct_change"|"ratio"|"sum"|"avg"|"other"|null,"operands":[str,...]}]}
+
+Rules:
+- One claim per asserted number (including percentages and ratios).
+- claim_type=lookup if the number is stated as appearing in the source; derived if computed.
+- If derived, set operation and operands as best you can from the sentence.
+- Do not verify correctness; only extract what the text asserts.
+- scale examples: thousand, million, billion, percent, bps, none.
+- HARD: If the number comes from the table, `line_item` MUST be a verbatim copy of the table row label and `period` MUST be a verbatim copy of the column header. Do not paraphrase, abbreviate, or shorten to one word. Set `row_label_verbatim`=true and `source`="table".
+- If the number comes from the prose (not a table cell), set `line_item` to the noun phrase from the commentary that hosts the number, `row_label_verbatim`=false, `source`="text".
+
+Commentary:
+{commentary}
+
+Source table (copy row/column labels verbatim when source=table):
+{table_md}

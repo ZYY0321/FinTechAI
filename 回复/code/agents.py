@@ -11,7 +11,10 @@ from table_utils import parse_number, table_to_markdown, texts_join
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPT_GEN = (ROOT / "prompts" / "gen_v1.txt").read_text()
-PROMPT_EXT = (ROOT / "prompts" / "extract_v1.txt").read_text()
+_EXT_PATH = ROOT / "prompts" / "extract_v2.txt"
+if not _EXT_PATH.exists():
+    _EXT_PATH = ROOT / "prompts" / "extract_v1.txt"
+PROMPT_EXT = _EXT_PATH.read_text()
 
 
 def _fill(tmpl: str, **kw) -> str:
