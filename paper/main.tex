@@ -76,8 +76,9 @@ Each example consists of a table $T$, the surrounding text $D$ and a question $q
 \subsection{Claim extraction}
 An extractor model, distinct from the writers, decomposes the paragraph into atomic numerical claims. Each claim records the stated value, unit, scale, period and line item, and whether it is a \emph{lookup} (a value copied from the source) or a \emph{derived} quantity (a difference, percentage change, ratio, sum or average); for derived claims it also records the operation and the operands.
 
-\subsection{Programmatic verification}
-Values are first normalised for scale (thousand, million, billion) and unit (percent, basis points). A lookup claim is matched against all numeric cells of $T$ and numbers in $D$, with a relative tolerance of 1\% or agreement after rounding to the stated precision. For a derived claim the verifier locates the operands in $T$, recomputes the operation and compares the result with the stated value. Each claim receives exactly one label:
+\subsection{Verification, first attempt: deterministic rules}
+\label{sec:rule}
+Our first verifier is deterministic, in the spirit of recent work that argues for programmatic rather than model-based checking of financial claims~\cite{guan2026finverify}. Values are first normalised for scale (thousand, million, billion) and unit (percent, basis points). A lookup claim is matched against all numeric cells of $T$ and numbers in $D$, with a relative tolerance of 1\% or agreement after rounding to the stated precision. For a derived claim the verifier locates the operands in $T$, recomputes the operation and compares the result with the stated value. Each claim receives exactly one label:
 \begin{itemize}
   \item \textbf{supported}: the value matches the source, or the recomputation matches;
   \item \textbf{arithmetic error}: the operands are correct but the result is not;
@@ -87,6 +88,14 @@ Values are first normalised for scale (thousand, million, billion) and unit (per
   \item \textbf{unsupported}: no value or combination of values in the source supports the claim.
 \end{itemize}
 Claims that the extractor could not parse are labelled \emph{unverifiable} and excluded from precision.
+
+Section~\ref{sec:failure} shows that this verifier does not work, in a way that is not visible from its own output: it reports errors confidently where none exist, and when its rules are tightened enough to remove those false reports it stops detecting anything at all. We describe it here because the comparison with the verifier we ended up using is one of our results, and because its failure mode is easy to mistake for a finding about the writers.
+
+\subsection{Verification, second attempt: enforced recomputation}
+\label{sec:vtool}
+Our second verifier splits the task between a model and deterministic code along a different line. For each claim a model receives the claim, the full table and the surrounding text, together with a Python interpreter, and must return a structured record: the cells it used, quoted verbatim as row label and column header; any spans of text it relied on; an explicit formula; and the value that formula evaluates to. The model is not asked for a verdict. Instead, the program checks that the quoted labels occur in the table, evaluates the comparison between the computed value and the claimed value under the same tolerance as before, and assigns the label. A derived claim with no formula, or a record whose cell labels cannot be found, is retried once and otherwise abstains.
+
+The division of labour is the point. Locating which cells a sentence refers to is a language problem, at which models are good and regular expressions are not; deciding whether two numbers agree is arithmetic, which should not be delegated to a model that may simply assert agreement. We refer to this verifier as \textsc{V-tool}.
 
 \subsection{LLM judges as a comparison point}
 To measure what model-based evaluation misses, we run two judges on the same claims without tool access. The per-claim judge (J1) receives one claim with the source table and text and decides whether the claim is supported and, if it is not, which error type applies. The paragraph-level judge (J2) receives the whole paragraph and lists every number it considers wrong; we map the listed numbers back to the extracted claims. We use a strong judge and a judge of the same capability tier as the writers. Where the verifier and a judge disagree, we adjudicate a random sample by explicit recomputation, which also gives an estimate of the verifier's own error rate.
@@ -105,6 +114,7 @@ Closed-book generation (C1) is the main setting for the measurements above. We t
 
 \section{Results}
 \subsection{Correct answers, wrong paragraphs}
+\label{sec:answer}
 
 \todo{WITHDRAWN PENDING REVISION. A 100-case adjudication of claims where the verifier and an independent judge disagreed found the verifier wrong in every case, caused by three implementation faults: a reversed base year in percentage change, a fallback path that reported unlocatable operands as definite errors instead of abstaining, and lookup matching that searched only the table and not the surrounding text. The numbers below are therefore inflated and must be replaced by the re-verified run. The pre-fix numbers are retained here only so that the two can be reported side by side.}
 
@@ -130,6 +140,45 @@ Two features of the table are worth noting. First, answer accuracy and numerical
 Restricting the measurement to paragraphs whose extraction coverage is at least $0.8$ changes the estimates by less than one point in every case (for example, $0.606 \rightarrow 0.612$ for gpt-6-astra and $0.754 \rightarrow 0.750$ for claude-opus-5-5), which indicates that the result is not an artefact of incomplete claim extraction. We report the unrestricted version throughout.
 
 Within answer-correct paragraphs, the errors are dominated by arithmetic mistakes and scale or unit confusions, followed by values with no support in the source; errors of line item are rare. Across the three writers, arithmetic accounts for 163 of the 383 claim-level errors found inside answer-correct paragraphs, scale or unit for 106, and unsupported values for 102, while line-item and period errors together account for 14. \todo{Fig. 1.}
+\subsection{How deterministic verification fails}
+\label{sec:failure}
+
+The rule-based verifier of Section~\ref{sec:rule} produced the error rates we initially believed. Auditing it in both directions showed that almost none of them were real.
+
+We sampled 100 claims on which the verifier reported an error and an independent judge disagreed, and had each one adjudicated by a model with a Python interpreter that was required to write out the arithmetic. The verifier was correct in \textbf{0 of 100} cases. Three faults accounted for the result: percentage changes were computed against the wrong base and with the sign reversed; claims whose operands could not be located fell through to a lookup path that emitted a definite error label rather than abstaining, so a failure to verify was recorded as a failure of the writer; and lookup matching searched only the table, so figures stated in the surrounding prose were marked unsupported. The first two faults are specific to our implementation; the third reflects an assumption, that financial claims are grounded in tables, which the data does not support.
+
+Repairing all three moved the verifier to the opposite extreme. Hard errors fell to zero across all three writers, abstention replaced them, and claim precision rose to $0.999$ --- not because the writing was clean, but because the verifier no longer committed to anything. Table~\ref{tab:inject} makes the failure quantitative: on 300 claims into which we injected errors of five known types, the deterministic verifier recovered \textbf{none} of them.
+
+\begin{table}[h]
+\caption{Recall on 300 claims with injected errors, 60 per type. The deterministic verifier detects none of them; enforced recomputation detects most.}
+\label{tab:inject}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Injected error & Deterministic rules & \textsc{V-tool} \\
+\midrule
+Arithmetic      & 0.0\% & 91.7\% \\
+Scale or unit   & 0.0\% & 91.7\% \\
+Period          & 0.0\% & 100.0\% \\
+Line item       & 0.0\% & 80.0\% \\
+Unsupported     & 0.0\% & 100.0\% \\
+\midrule
+All             & \textbf{0.0\%} & \textbf{92.7\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Taken together, these two observations are the practical lesson of this section. A deterministic verifier of this kind is not merely imprecise: it is capable of reporting a false error rate of 100\% while detecting no real errors at all, and neither failure is visible without an audit in both directions. Reporting precision alone --- the natural thing to do --- would have concealed both.
+
+\subsection{Answer errors and claim errors are different failures}
+\label{sec:disjoint}
+
+A second observation came from an attempt to measure recall without annotation. Because FinQA supplies a gold answer, we took the claim stating the final answer in every paragraph whose answer was wrong, expecting these to be known-false claims. \textsc{V-tool} labelled 80.9\% of them supported, which would suggest a serious failure to detect errors.
+
+Adjudicating 60 of those cases showed the opposite: in \textbf{57 of 60} the sentence was true of the source but answered a different quantity than the question asked, and in none was the claim itself false. A model that computes the previous year's growth rate correctly and offers it as the answer produces a wrong answer and a true sentence. Our premise, not the verifier, was mistaken.
+
+This is the converse of Section~\ref{sec:answer}: answer correctness does not imply numerical faithfulness, and answer errors are largely not numerical errors either. The two properties are close to independent, which is precisely why reporting one in place of the other is misleading.
+
 \subsection{What LLM judges miss}
 \todo{J1/J2 recall by error type and lookup vs derived, Fig. 4; adjudication and verifier error rate.}
 \subsection{Do tools and revision help?}
