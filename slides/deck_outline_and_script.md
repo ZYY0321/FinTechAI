@@ -21,16 +21,13 @@ Good afternoon. Our project looks at what happens when a language model is asked
 
 ## Slide 2 — 1. Motivation: one paragraph, many numbers
 
-Left: a short analyst paragraph with four figures circled.
-Right: the source table, with the matching cells marked, and one cell marked in a different shade to show the year the model actually used.
-
-Caption: Example from FinQA (`[ticker/year/page]`). The growth rate is correct; the base-year figure is taken from the wrong column.
+Worked example, confirmed by adjudication. Left: the paragraph written by claude-opus-5-5 for RSG 2012, with the faulty sentence marked. Right: four rows of the source table, with the correct cell marked.
+Bottom: the model answers 41.4%, which is correct and was scored correct; the paragraph around it states a figure that is not in the table for the period it names.
 
 **Script.**
-Here is the situation we care about. An analyst asks a model a question about a filing, and instead of a bare number the model writes a short commentary, which is much closer to how these systems are actually used. The paragraph on the left contains four figures, and only one of them is the answer to the question that was asked. In this particular example the growth rate is calculated correctly, so by the standard of a question-answering benchmark this output is completely correct, and yet the revenue figure beside it has been taken from the wrong year. A reader who trusts the paragraph has been misled, even though the system scored full marks.
+Here is the situation we are concerned with, and it is easier to show than to describe. An analyst asks a model about Republic Services' allowance for doubtful accounts, specifically how much the additions charged to expense changed between 2011 and 2012. The model answers forty-one point four per cent, which is correct, and on any question-answering benchmark this example scores full marks and we move on. But read the rest of what it wrote. Towards the end of the paragraph it says that the allowance balance was itself down from fifty point nine million at the beginning of 2010. If you look at the table on the right, the beginning balance for 2010 is fifty-five point two million. Fifty point nine is the beginning balance for 2011, one column across. Nothing about this is a hallucinated company or an invented figure — the number is real, it is simply attached to the wrong year, and it sits in a sentence that reads perfectly well. The question this paper asks is how often that happens in commentary we have already marked as correct, and whether we can measure it reliably.
 
 ---
-
 ## Slide 3 — 2. Two standard evaluations, and what each one misses
 
 Three-line table:
