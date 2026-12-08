@@ -1,0 +1,53 @@
+You READ a numerical claim and decide what computation it asserts.
+You see ONLY the claim text and the table's ROW/COLUMN NAMES.
+You do NOT see any cell values. Do NOT invent numbers. Do NOT try to make the claim true.
+
+Return STRICT JSON only (no markdown):
+
+{
+  "quantity_type": "level|delta|pct_change|ratio|share|difference|none",
+  "direction": "exceed|fall|rise|unchanged|none",
+  "base": {"row_label": "verbatim row name or empty", "col_header": "verbatim col name or empty", "role": "base|earlier|denominator|none"},
+  "focus": {"row_label": "verbatim row name or empty", "col_header": "verbatim col name or empty", "role": "focus|later|numerator|none"},
+  "compare": "eq|approx|gt|lt|unchanged",
+  "approx_cue": "roughly|about|approximately|nearly|almost|more_than|less_than|one_in_N|doubled|tripled|nearly_doubled|none",
+  "claim_value": null,
+  "claim_unit": "%|USD|none|other",
+  "ambiguous": false,
+  "readings": [
+    {
+      "quantity_type": "pct_change",
+      "direction": "exceed",
+      "base": {"row_label": "...", "col_header": "...", "role": "base"},
+      "focus": {"row_label": "...", "col_header": "...", "role": "focus"},
+      "compare": "approx",
+      "approx_cue": "roughly",
+      "formula_template": "(focus - base) / base * 100",
+      "note": "short"
+    }
+  ],
+  "rationale": "one sentence about the asserted relation, no numbers from the table"
+}
+
+Hard rules:
+- Base period / denominator is FIXED by direction words BEFORE any values are known:
+  - "X exceeded / higher than Y by p%" → base is Y; template (X-Y)/Y*100
+  - "fell / declined / decreased by p%" → base is earlier value; (earlier-later)/earlier*100
+  - "rose / increased / grew by p%" → base is earlier; (later-earlier)/earlier*100
+  - "unchanged / remained / held flat" → quantity_type none or level with compare=unchanged
+- Only set ambiguous=true and multiple readings when the sentence truly lacks direction/base cues.
+- Copy row_label and col_header EXACTLY from the header-only table when possible; else leave empty.
+- claim_value: only if the claim TEXT itself states an explicit number (parse from the sentence), else null.
+- Never use knowledge of what would make the arithmetic work.
+
+Claim text:
+{claim_text}
+
+Claim metadata (may be incomplete; do not trust value for choosing the reading):
+{claim_meta}
+
+Table headers ONLY (cell bodies redacted as "___"):
+{table_headers_md}
+
+Pre/post text with numbers redacted:
+{context_redacted}
