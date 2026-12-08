@@ -122,5 +122,6 @@
     "extractor": "fable-5-2 (rotated fableo/fableg/fablen)",
     "note": "extractor is not one of the three writers (03); 09 parallel"
   },
-  "coverage_gate": 0.8
+  "coverage_gate": 0.8,
+  "finished": "2026-12-08 12:26:57"
 }

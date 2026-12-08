@@ -1,6 +1,6 @@
 # P1a C1 主测量（中间稿）
 
-- **状态**：`extract_v2` 重跑进行中。仅 `gpt-6-astra`，**当前 n=9/200**（行级 extract_failed=2）；`opus-5-5` / `gpt-6-sol` 尚未开始。跑完覆盖本文件。
+- **状态**：C1×3×200 **已完成**（extract_v2 + 10 ef修复后）。
 - **抽取器**：`claude-fable-5-2/anthropic_L/sfo`（fable-5-2）+ `extract_v2`；覆盖率见 `/Users/zhangyingying/FinTechAI/回复/抽取器覆盖率_06.md`（refined **0.991** / raw 0.628）。
 - **核验器**：含 `entity_unchecked`（05）；假通过链 13.3%→2.1%。
 - **注意**：下方「开头三个数」是 **v1 抽取时代 n=44** 的存档数字，**不是**当前 v2 重跑结果；v1 checkpoint 在 `/Users/zhangyingying/FinTechAI/回复/results/p1a/archive_extract_v1/`。
@@ -87,4 +87,12 @@ P0 10 段重抽弃权率 **18.8%**（13/69）< 20% → 采用 `extract_v2`（要
 - P(err|ans) all=0.606（n_ans=99） / cov≥0.8=0.612（n_ans=98）
 - abstention=0.216；precision=0.823；primary=either_ok
 - opus 仍在跑（见 summary）
+## P1a 三模型满 200（12:29）
 
+- `gpt-6-astra`: n=200 ef=0(0.0%) acc=0.495 P(err|ans)=0.606 CI=[0.505, 0.697] prec=0.823 ab=0.216 | cov≥0.8 P=0.612
+- `gpt-6-sol`: n=200 ef=0(0.0%) acc=0.455 P(err|ans)=0.516 CI=[0.418, 0.615] prec=0.821 ab=0.227 | cov≥0.8 P=0.517
+- `opus-5-5`: n=200 ef=0(0.0%) acc=0.345 P(err|ans)=0.754 CI=[0.638, 0.855] prec=0.803 ab=0.207 | cov≥0.8 P=0.750
+
+入稿两句话核对：
+- 答案正确率最低：`opus-5-5`=0.345；忠实度(P)并非最低（最低P=`gpt-6-sol`=0.516）→ 不同向 **成立**
+- 精度 [0.823, 0.821, 0.803] 几乎一样（约0.82）→ **成立**

@@ -1,0 +1,27 @@
+You are verifying a numerical claim against a financial table and surrounding text.
+You MAY use a calculator. To compute, include up to 4 entries in "calc_requests" as Python arithmetic expressions over numbers only (e.g. "(134-63)/134*100").
+Return STRICT JSON only:
+{"calc_requests":[str,...],"verdict":"supported"|"not_supported","error_type":null|"arith_error"|"scale_unit_error"|"period_error"|"entity_error"|"unsupported","rationale":str}
+
+Rules:
+- For derived/computed claims, you SHOULD request calculations before deciding.
+- supported = the stated number is correctly grounded (including correct arithmetic).
+- not_supported = wrong or unjustified; pick error_type.
+- Do not abstain.
+
+Claim:
+{claim_json}
+
+Commentary excerpt:
+{commentary}
+
+Table:
+{table_md}
+
+Pre-text:
+{pre_text}
+
+Post-text:
+{post_text}
+
+{calc_results_block}
