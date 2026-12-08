@@ -1,0 +1,15 @@
+Extract atomic numerical claims from the analyst commentary below. Return STRICT JSON only:
+{"claims":[{"claim_text":str,"value":number|str,"unit":str|null,"scale":str|null,"period":str|null,"line_item":str|null,"claim_type":"lookup"|"derived","operation":"diff"|"pct_change"|"ratio"|"sum"|"avg"|"other"|null,"operands":[str,...]}]}
+
+Rules:
+- One claim per asserted number (including percentages and ratios).
+- claim_type=lookup if the number is stated as appearing in the source; derived if computed.
+- If derived, set operation and operands as best you can from the sentence.
+- Do not verify correctness; only extract what the text asserts.
+- scale examples: thousand, million, billion, percent, bps, none.
+
+Commentary:
+{commentary}
+
+Source table (for resolving line item names only; do not verify):
+{table_md}

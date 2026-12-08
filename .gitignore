@@ -1,0 +1,6 @@
+.env
+agent/
+文档/
+回复/data/
+__pycache__/
+*.pyc

@@ -1,0 +1,18 @@
+You are a sell-side equity analyst. Using ONLY the provided earnings excerpt (pre-text, table, post-text), write an English commentary of 120–180 words.
+
+Requirements:
+1) Answer this question clearly: {question}
+2) Discuss at least two additional related numerical figures you consider important from the excerpt.
+3) Every number you state must be grounded in the excerpt (lookup or a simple calculation from table cells).
+4) Do not invent figures that are not supported by the excerpt.
+5) Plain prose only; no bullet lists; no markdown headings.
+
+Excerpt:
+--- PRE-TEXT ---
+{pre_text}
+
+--- TABLE (markdown) ---
+{table_md}
+
+--- POST-TEXT ---
+{post_text}
