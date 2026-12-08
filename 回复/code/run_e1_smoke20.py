@@ -11,6 +11,7 @@ from gate_checkability import GATE_RULES_ID, classify_checkability, is_hard_erro
 ROOT = Path(__file__).resolve().parents[2]
 CENSUS = ROOT / "回复/results/j/vtool_hard_census20"
 P1A = ROOT / "回复/results/p1a"
+DATA = {ex["id"]: ex for ex in json.loads((ROOT / "回复/data/sample200.json").read_text())}
 OUT = ROOT / "回复/results/e1"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -44,9 +45,13 @@ def main() -> None:
     for r in sample:
         uid = r["uid"]
         claim, _para = load_vtool_claim(uid)
+        doc_id = uid.split("|", 1)[1].rsplit("|", 1)[0]
+        ex = DATA.get(doc_id) or {}
+        table = ex.get("table")
         verify = claim.get("verify") or {"label": claim.get("label")}
         gate = classify_checkability(claim.get("claim_text") or "", claim)
-        decided = redecide_from_stored_verify(claim, verify, table=None)
+        # 26: smoke MUST use full table (+ same inputs as full)
+        decided = redecide_from_stored_verify(claim, verify, table=table)
         new_lab = decided.get("label")
         out_rows.append(
             {
@@ -58,6 +63,7 @@ def main() -> None:
                 "gated_label": new_lab,
                 "still_hard": is_hard_error(new_lab),
                 "mode": decided.get("mode"),
+                "has_table": table is not None,
                 "claim_text": (claim.get("claim_text") or "")[:240],
             }
         )

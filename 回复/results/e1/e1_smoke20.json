@@ -1,5 +1,5 @@
 {
-  "rules_id": "e1_gate_v1f_2026-12-08",
+  "rules_id": "e1_gate_v2a_2026-12-08",
   "n": 20,
   "sample_who": {
     "claim_ok": 15,
@@ -11,14 +11,14 @@
     "exact": 6,
     "no_op": 1
   },
-  "still_hard_n": 18,
-  "precision_among_remaining_hard": 0.2777777777777778,
+  "still_hard_n": 16,
+  "precision_among_remaining_hard": 0.3125,
   "recall_true_errors_kept": 1.0,
   "true_errors_in_sample": 5,
   "true_errors_kept": 5,
-  "false_alarms_kept": 13,
-  "flipped_to_supported_n": 2,
-  "flip_correct_false_alarm": 2,
+  "false_alarms_kept": 11,
+  "flipped_to_supported_n": 4,
+  "flip_correct_false_alarm": 4,
   "flip_missed_true_error": 0,
   "rows": [
     {
@@ -29,9 +29,10 @@
       "gate_reasons": [
         "pct_ratio_or_derived"
       ],
-      "gated_label": "arith_error",
-      "still_hard": true,
-      "mode": "gate_convention_no_match_keep",
+      "gated_label": "supported",
+      "still_hard": false,
+      "mode": "gate_convention:a/e3",
+      "has_table": true,
       "claim_text": "a $2.593 million decline"
     },
     {
@@ -45,6 +46,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_approx_no_evidence_keep",
+      "has_table": true,
       "claim_text": "A meaningful but minority share of long-term debt maturities falls over the next 36 months from December 31, 2012"
     },
     {
@@ -57,7 +59,8 @@
       ],
       "gated_label": "arith_error",
       "still_hard": true,
-      "mode": "gate_exact_keep",
+      "mode": "vtool",
+      "has_table": true,
       "claim_text": "restricted-stock compensation expense recorded rebounded 13.3% to $17,365,401 in 2011"
     },
     {
@@ -70,7 +73,8 @@
       ],
       "gated_label": "arith_error",
       "still_hard": true,
-      "mode": "gate_exact_keep",
+      "mode": "vtool",
+      "has_table": true,
       "claim_text": "decreasing by $52,745 million to $210,641 million"
     },
     {
@@ -84,6 +88,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_approx_no_evidence_keep",
+      "has_table": true,
       "claim_text": "roughly one dollar in seven of operating cash flow was distributed to shareholders"
     },
     {
@@ -96,7 +101,8 @@
       ],
       "gated_label": "supported",
       "still_hard": false,
-      "mode": "gate_convention_ops:b/a*100",
+      "mode": "gate_convention_ops:free_b/a*100",
+      "has_table": true,
       "claim_text": "did not cause an 11.1% increase in debt"
     },
     {
@@ -109,7 +115,8 @@
       ],
       "gated_label": "arith_error",
       "still_hard": true,
-      "mode": "gate_exact_keep",
+      "mode": "vtool",
+      "has_table": true,
       "claim_text": "the earlier restructuring accrual falling from $8"
     },
     {
@@ -123,6 +130,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_approx_no_evidence_keep",
+      "has_table": true,
       "claim_text": "Masco's 2017 gain was roughly three times the S&P 500's advance that year"
     },
     {
@@ -135,7 +143,8 @@
       ],
       "gated_label": "arith_error",
       "still_hard": true,
-      "mode": "gate_exact_keep",
+      "mode": "vtool",
+      "has_table": true,
       "claim_text": "Shares outstanding were 42,000 at 30 September 2018"
     },
     {
@@ -149,6 +158,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_approx_no_evidence_keep",
+      "has_table": true,
       "claim_text": "acquisitions accounted for roughly a quarter of the 2011-to-2012 increase"
     },
     {
@@ -162,6 +172,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_convention_no_match_keep",
+      "has_table": true,
       "claim_text": "global core liquid assets and cash edged up by $889 million to $190,752 million"
     },
     {
@@ -175,6 +186,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_convention_no_match_keep",
+      "has_table": true,
       "claim_text": "calculated as the difference between $17.3 million and $16.8 million divided by $16.8 million"
     },
     {
@@ -187,7 +199,8 @@
       ],
       "gated_label": "arith_error",
       "still_hard": true,
-      "mode": "gate_exact_keep",
+      "mode": "vtool",
+      "has_table": true,
       "claim_text": "put options on the 110 shares issued"
     },
     {
@@ -200,7 +213,8 @@
       ],
       "gated_label": "arith_error",
       "still_hard": true,
-      "mode": "gate_exact_keep",
+      "mode": "vtool",
+      "has_table": true,
       "claim_text": "calculated by dividing $2,073 million by $13,208 million"
     },
     {
@@ -214,6 +228,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_convention_no_match_keep",
+      "has_table": true,
       "claim_text": "its balance grew $325 million to $6,265 million"
     },
     {
@@ -227,6 +242,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_approx_no_evidence_keep",
+      "has_table": true,
       "claim_text": "roughly seven-tenths of the consideration sits in goodwill and intangibles"
     },
     {
@@ -240,6 +256,7 @@
       "gated_label": "supported",
       "still_hard": false,
       "mode": "gate_no_op_skip_forced_arith",
+      "has_table": true,
       "claim_text": "Despite that contraction, Level 3 fair value remained unchanged at $1.3 billion."
     },
     {
@@ -253,6 +270,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_convention_no_match_keep",
+      "has_table": true,
       "claim_text": "Total net revenue fell 2% to $93,543 million from $95,112 million"
     },
     {
@@ -266,6 +284,7 @@
       "gated_label": "arith_error",
       "still_hard": true,
       "mode": "gate_convention_no_match_keep",
+      "has_table": true,
       "claim_text": "The ratio of the principal amounts of the 5.000% notes to the 6.200% notes was therefore 17:13"
     },
     {
@@ -276,9 +295,10 @@
       "gate_reasons": [
         "pct_ratio_or_derived"
       ],
-      "gated_label": "arith_error",
-      "still_hard": true,
-      "mode": "gate_convention_no_match_keep",
+      "gated_label": "supported",
+      "still_hard": false,
+      "mode": "gate_convention:a*e3",
+      "has_table": true,
       "claim_text": "MAP's total refined product sales rose from 1.304 million barrels per day in 2001"
     }
   ]

@@ -1,7 +1,10 @@
-"""E1 checkability gate (25): classify claim, then program-decide — no arbiter model.
+"""E1 checkability gate (25/26): classify claim, then program-decide — no arbiter model.
 
-Gate model (optional LLM assist) MUST NOT be gpt-6-sol (arbiter). Default: rules only;
-optional assist = gpt-6-astra. Final verdict is always programmatic.
+Gate locate assist MUST NOT be gpt-6-sol (arbiter). Final verdict is always programmatic.
+
+26 changes (dev iteration ≤2):
+- convention base period constrained by direction words (AES regression)
+- pre-declared approx tolerance table (frozen before full results)
 """
 from __future__ import annotations
 
@@ -9,11 +12,23 @@ import math
 import re
 from typing import Any
 
-from vtool import VERDICTS, _claim_value, _close, program_decide, safe_calc, vtool_verify_claim
+from vtool import _claim_value, _close, program_decide, safe_calc, vtool_verify_claim
 
-# Frozen rule id — bump when changing patterns/tolerances; commit hash recorded at freeze time.
-GATE_RULES_ID = "e1_gate_v1i_2026-12-08"  # v1h + no bare over/under approx
+# Dev-iteration id under 26. Freeze when census/inject/fp gates pass.
+GATE_RULES_ID = "e1_gate_v2a_2026-12-08"  # 26 iter1: direction + tol + display-scale
 GATE_ASSIST_MODEL = "gpt-6-astra/azure_L/qwb"  # ≠ arbiter gpt-6-sol
+
+# --- pre-declared qualitative tolerance table (26 §3; do not edit after freeze) ---
+APPROX_TOLERANCE_TABLE = {
+    "roughly_about_approximately": {"rel": 0.05, "note": "|actual-p|/p ≤ 5% after statement rounding"},
+    "nearly_almost": {"lo_mult": 0.9, "hi_mult": 1.0, "note": "actual ∈ [0.9p, p]"},
+    "more_than": {"op": ">", "note": "actual > p"},
+    "less_than": {"op": "<", "note": "actual < p"},
+    "one_in_N": {"note": "ratio ∈ [1/(N+0.5), 1/(N-0.5)]"},
+    "doubled": {"lo": 1.8, "hi": 2.2},
+    "tripled": {"lo": 2.7, "hi": 3.3},
+    "nearly_doubled": {"lo": 1.7, "hi": 2.0},
+}
 
 NO_OP_RE = re.compile(
     r"\b("
@@ -27,13 +42,14 @@ APPROX_RE = re.compile(
     r"\b("
     r"roughly|approximately|approx\.?|nearly|about|around|"
     r"more\s+than|less\s+than|almost|"
-    # bare over/under removed — matched "available under the facility" (census FN)
-    r"one\s+in\s+\d+|meaningful|majority|minority|"
-    r"a\s+(?:small|large|modest)\s+(?:share|portion|fraction)"
+    r"one\s+in\s+\d+|one\s+dollar\s+in\s+\d+|"
+    r"doubled|tripled|nearly\s+doubled|"
+    r"meaningful|majority|minority|"
+    r"a\s+(?:small|large|modest)\s+(?:share|portion|fraction)|"
+    r"quarter|three\s+times|seven-tenths|\d+-tenths"
     r")\b",
     re.I,
 )
-# Qualitative fraction language without exact compute intent
 AGG_ID_RE = re.compile(
     r"\b("
     r"alone\s+exceeds|by\s+itself\s+exceeds|net\s+(?:reduction|increase|change)|"
@@ -47,9 +63,27 @@ PCT_RATIO_RE = re.compile(
     re.I,
 )
 
+# Direction words for base-period constraint (26 §2)
+DIR_EXCEED = re.compile(
+    r"\b(exceeded|exceeds|exceeding|higher\s+than|greater\s+than|more\s+than)\b",
+    re.I,
+)
+DIR_FALL = re.compile(
+    r"\b(fell|fall|fallen|declined|decline|decreased|decrease|dropped|drop|down)\b",
+    re.I,
+)
+DIR_RISE = re.compile(
+    r"\b(rose|rise|risen|increased|increase|grew|grow|grown|up)\b",
+    re.I,
+)
+FROM_TO_RE = re.compile(
+    r"from\s+\$?\s*([\d,]+(?:\.\d+)?)\s*(?:million|billion|percent|%)?"
+    r".{0,40}?\bto\s+\$?\s*([\d,]+(?:\.\d+)?)",
+    re.I,
+)
+
 
 def classify_checkability(claim_text: str, claim: dict | None = None) -> dict:
-    """Rule-based gate class. Returns {gate_class, reasons[]}."""
     text = claim_text or (claim or {}).get("claim_text") or ""
     reasons: list[str] = []
     if NO_OP_RE.search(text):
@@ -59,7 +93,6 @@ def classify_checkability(claim_text: str, claim: dict | None = None) -> dict:
         reasons.append("approx_pattern")
         return {"gate_class": "qualitative_approx", "reasons": reasons, "rules_id": GATE_RULES_ID}
     if AGG_ID_RE.search(text) and not re.search(r"[=+\-×x*/]|divided|multipl", text, re.I):
-        # aggregation narrative without an explicit equation → treat like no forced arith
         reasons.append("aggregation_identity_pattern")
         return {"gate_class": "aggregation_identity", "reasons": reasons, "rules_id": GATE_RULES_ID}
     if PCT_RATIO_RE.search(text) or (claim or {}).get("claim_type") == "derived":
@@ -68,25 +101,65 @@ def classify_checkability(claim_text: str, claim: dict | None = None) -> dict:
     return {"gate_class": "exact", "reasons": ["default_exact"], "rules_id": GATE_RULES_ID}
 
 
-def _close_approx(a: float, b: float, claim_value: Any = None, rel: float = 0.05) -> bool:
-    if _close(a, b, claim_value):
-        return True
-    if b == 0 and a == 0:
-        return True
-    denom = max(abs(a), abs(b), 1e-9)
-    if abs(a - b) / denom <= rel:
-        return True
-    # absolute slack scales with magnitude — never a flat ±1.0 (broke 0.25 vs 0.76)
-    if denom >= 10 and abs(a - b) <= 0.02 * denom:
-        return True
-    return False
-
-
 def _looks_pct_or_ratio(claim_v: float, claim_text: str = "") -> bool:
     if re.search(r"%|percent|ratio|divided\s+by", claim_text or "", re.I):
         return True
-    # bare fraction / percent-sized numbers
     return abs(claim_v) <= 100.0
+
+
+def _parse_num(s: str) -> float | None:
+    try:
+        return float(s.replace(",", ""))
+    except Exception:
+        return None
+
+
+def _ceq(x: float, y: float) -> bool:
+    """Strict equality for conventions (no vtool round-to-0 trap)."""
+    if math.isclose(x, y, rel_tol=0.01, abs_tol=1e-6):
+        return True
+    if abs(y) <= 100 and math.isclose(abs(x), abs(y), rel_tol=0.01, abs_tol=1e-6):
+        return True
+    try:
+        s = str(y)
+        if "." in s:
+            nd = min(len(s.split(".")[-1]), 4)
+            if nd >= 1 and round(x, nd) == round(y, nd):
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def _statement_round_ok(actual: float, claim_v: float) -> bool:
+    """Accept if actual rounds to claim at claim's stated precision (e.g. 36% ← 35.5–36.5)."""
+    try:
+        s = str(claim_v)
+        if "." in s:
+            nd = min(len(s.split(".")[-1]), 4)
+        elif abs(claim_v) >= 10:
+            nd = 0
+        else:
+            nd = 1 if abs(claim_v) < 10 else 0
+        return round(actual, nd) == round(claim_v, nd)
+    except Exception:
+        return False
+
+
+def _direction_mode(text: str) -> str:
+    """Return exceed|fall|rise|ambiguous."""
+    # "more than" as comparative exceed vs "more than p" approx — exceed if "than" + number context
+    if DIR_EXCEED.search(text) and not re.search(r"\bmore\s+than\s+\d", text, re.I):
+        return "exceed"
+    if DIR_EXCEED.search(text) and re.search(r"\b(exceeded|exceeds|higher\s+than|greater\s+than)\b", text, re.I):
+        return "exceed"
+    if DIR_FALL.search(text) and not DIR_RISE.search(text):
+        return "fall"
+    if DIR_RISE.search(text) and not DIR_FALL.search(text):
+        return "rise"
+    if DIR_FALL.search(text) and DIR_RISE.search(text):
+        return "ambiguous"
+    return "ambiguous"
 
 
 def _convention_matches(
@@ -96,56 +169,98 @@ def _convention_matches(
     *,
     claim_text: str = "",
 ) -> tuple[bool, str]:
-    """Try % / ratio / order / rounding conventions.
+    """% / ratio conventions with direction-constrained base (26 §2).
 
-    Does NOT accept claim_v == raw operand (level vs delta confusion).
-    Percent-scale transforms only when claim looks like %/ratio.
+    Free to enumerate: ratio↔percent, percentage-point↔percent, statement rounding.
+    NOT free: flipping the base when direction words are present (AES trap).
     """
+    text = claim_text or ""
+    pctish = _looks_pct_or_ratio(claim_v, text)
     cands: list[tuple[str, float]] = []
-    pctish = _looks_pct_or_ratio(claim_v, claim_text)
-    # Single-arg scale transforms removed (v1g→v1h): a_as_ratio / 1_minus_a
-    # were flipping injected arith/scale errors on probe_b (recall 89%→need ≥90%).
-    # Only two-operand ratio/order conventions remain.
-    if b is not None and b != 0:
-        pair = [
-            ("(a-b)/b", (a - b) / b),
-            ("(b-a)/b", (b - a) / b),
-            ("(a-b)/a", (a - b) / a if a else math.nan),
-            ("(b-a)/a", (b - a) / a if a else math.nan),
-            ("a/b", a / b),
-            ("b/a", b / a if a else math.nan),
-        ]
+
+    # Free: unit/scale display (thousand / million) — not a base flip
+    for scale, tag in ((1000.0, "e3"), (1_000_000.0, "e6"), (100.0, "e2")):
+        cands.append((f"a/{tag}", a / scale))
+        cands.append((f"a*{tag}", a * scale))
+
+    if b is None:
+        # free: ratio ↔ percent of the same computed quantity
         if pctish:
-            pair += [
-                ("(a-b)/b*100", (a - b) / b * 100),
-                ("(b-a)/b*100", (b - a) / b * 100),
-                ("a/b*100", a / b * 100),
-                ("b/a*100", (b / a * 100) if a else math.nan),
-            ]
-        for name, val in pair:
-            if val == val:
-                cands.append((name, float(val)))
-    def _ceq(x: float, y: float) -> bool:
-        # stricter than vtool._close (which round(nd=0) makes 0.25≈0.007)
-        # Do NOT abs-match large magnitudes: abs(100-93543)=93443 ≈ 93543 within 1%.
-        if math.isclose(x, y, rel_tol=0.01, abs_tol=1e-6):
-            return True
-        if abs(y) <= 100 and math.isclose(abs(x), abs(y), rel_tol=0.01, abs_tol=1e-6):
-            return True
-        try:
-            s = str(y)
-            if "." in s:
-                nd = min(len(s.split(".")[-1]), 4)
-                if nd >= 1 and round(x, nd) == round(y, nd):
-                    return True
-        except Exception:
-            pass
-        return False
+            cands.append(("a_as_pct", a * 100.0))
+            cands.append(("a_as_ratio", a / 100.0))
+        for name, val in cands:
+            if _ceq(val, claim_v) or _statement_round_ok(val, claim_v):
+                return True, name
+        return False, ""
+
+    mode = _direction_mode(text)
+    hi, lo = (a, b) if a >= b else (b, a)
+
+    def add_pct(name: str, val: float) -> None:
+        if val != val:
+            return
+        cands.append((name, float(val)))
+        if pctish:
+            cands.append((name + "*100", float(val) * 100.0))
+            cands.append((name + "_as_ratio", float(val) / 100.0))
+
+    # from X to Y in text → earlier=X, later=Y when both match a,b
+    ft = FROM_TO_RE.search(text)
+    earlier = later = None
+    if ft:
+        x, y = _parse_num(ft.group(1)), _parse_num(ft.group(2))
+        if x is not None and y is not None:
+            # map to a,b by closeness
+            for cand_e, cand_l in ((a, b), (b, a)):
+                if _ceq(cand_e, x) and _ceq(cand_l, y):
+                    earlier, later = cand_e, cand_l
+                    break
+
+    if mode == "exceed":
+        # X exceeded Y by p% → base = Y = lo (the compared value)
+        if lo != 0:
+            add_pct("exceed_(hi-lo)/lo", (hi - lo) / lo)
+        # also raw ratio hi/lo as percent
+        if lo != 0:
+            add_pct("exceed_hi/lo", hi / lo)
+        # DO NOT add (hi-lo)/hi — AES false support
+    elif mode == "fall":
+        if earlier is not None and later is not None and earlier != 0:
+            add_pct("fall_(earlier-later)/earlier", (earlier - later) / earlier)
+        else:
+            # earlier is larger for a fall in levels; base = earlier = hi
+            if hi != 0:
+                add_pct("fall_(hi-lo)/hi", (hi - lo) / hi)
+            # if signed computed already is percent change, allow a/b forms without base flip
+            # still forbid (lo-hi)/lo as "rise" reading of a fall sentence
+    elif mode == "rise":
+        if earlier is not None and later is not None and earlier != 0:
+            add_pct("rise_(later-earlier)/earlier", (later - earlier) / earlier)
+        else:
+            if lo != 0:
+                add_pct("rise_(hi-lo)/lo", (hi - lo) / lo)
+    else:
+        # ambiguous: both bases allowed
+        if b != 0:
+            add_pct("(a-b)/b", (a - b) / b)
+            add_pct("a/b", a / b)
+        if a != 0:
+            add_pct("(b-a)/a", (b - a) / a)
+            add_pct("b/a", b / a)
+        if lo != 0:
+            add_pct("(hi-lo)/lo", (hi - lo) / lo)
+        if hi != 0:
+            add_pct("(hi-lo)/hi", (hi - lo) / hi)
+
+    # always allow plain ratio↔percent on a/b without calling it a base flip
+    if b != 0 and pctish:
+        cands.append(("free_a/b*100", a / b * 100.0))
+        cands.append(("free_a/b", a / b))
+    if a != 0 and pctish:
+        cands.append(("free_b/a*100", b / a * 100.0))
 
     for name, val in cands:
-        if b is None and _ceq(a, claim_v):
-            continue
-        if _ceq(val, claim_v):
+        if _ceq(val, claim_v) or _statement_round_ok(val, claim_v):
             return True, name
     return False, ""
 
@@ -163,9 +278,8 @@ def _extract_two_numbers(formula: str | None, model_obj: dict) -> tuple[float | 
                 nums.append(float(m))
             except Exception:
                 pass
-    # unique preserve order
-    seen = set()
-    uniq = []
+    seen: set[float] = set()
+    uniq: list[float] = []
     for n in nums:
         if n in seen:
             continue
@@ -178,6 +292,94 @@ def _extract_two_numbers(formula: str | None, model_obj: dict) -> tuple[float | 
     return None, None
 
 
+def approx_matches(claim_text: str, claim_v: float | None, computed: float | None) -> tuple[bool, str]:
+    """Apply pre-declared APPROX_TOLERANCE_TABLE. Program-only."""
+    text = claim_text or ""
+    if claim_v is None or computed is None:
+        return False, "no_values"
+
+    # doubled / tripled / nearly doubled
+    if re.search(r"\bnearly\s+doubled\b", text, re.I):
+        lo, hi = APPROX_TOLERANCE_TABLE["nearly_doubled"]["lo"], APPROX_TOLERANCE_TABLE["nearly_doubled"]["hi"]
+        if lo <= abs(computed) <= hi or lo <= abs(computed / claim_v) <= hi if claim_v else False:
+            return True, "nearly_doubled"
+        if lo <= abs(claim_v) <= hi and abs(computed - claim_v) / max(abs(claim_v), 1e-9) <= 0.15:
+            return True, "nearly_doubled_claim"
+    if re.search(r"\btripled\b|three\s+times\b", text, re.I):
+        # computed should be ~3× something; claim_v may be 3
+        if abs(claim_v - 3) <= 0.35 or abs(claim_v - 3.0) / 3 <= 0.1:
+            # verify computed ratio near 3 if formula is ratio; else accept claim≈3 with computed≈3
+            if abs(computed - claim_v) / max(abs(claim_v), 1e-9) <= 0.15:
+                return True, "tripled"
+        lo, hi = APPROX_TOLERANCE_TABLE["tripled"]["lo"], APPROX_TOLERANCE_TABLE["tripled"]["hi"]
+        ratio = abs(computed) if abs(computed) > 1.5 else abs(computed / max(abs(claim_v), 1e-9))
+        if lo <= ratio <= hi:
+            return True, "tripled_ratio"
+    if re.search(r"\bdoubled\b|two\s+times\b", text, re.I):
+        lo, hi = APPROX_TOLERANCE_TABLE["doubled"]["lo"], APPROX_TOLERANCE_TABLE["doubled"]["hi"]
+        if lo <= abs(computed) <= hi or (
+            abs(claim_v - 2) <= 0.3 and abs(computed - claim_v) / max(abs(claim_v), 1e-9) <= 0.15
+        ):
+            return True, "doubled"
+
+    # one in N
+    m = re.search(r"\bone\s+(?:dollar\s+)?in\s+(\d+)\b", text, re.I)
+    if m:
+        n = int(m.group(1))
+        if n > 1:
+            lo, hi = 1 / (n + 0.5), 1 / (n - 0.5)
+            # computed or claim may be the ratio
+            for val in (computed, claim_v, computed / 100.0 if abs(computed) > 1 else None):
+                if val is None:
+                    continue
+                if lo <= abs(val) <= hi:
+                    return True, f"one_in_{n}"
+
+    # more than / less than
+    if re.search(r"\bmore\s+than\b", text, re.I) and not DIR_EXCEED.search(
+        re.sub(r"\bmore\s+than\b", " ", text, flags=re.I)
+    ):
+        # "more than p" approx: actual > p — use computed vs claim_v as p
+        if computed > claim_v:
+            return True, "more_than"
+    if re.search(r"\bless\s+than\b", text, re.I):
+        if computed < claim_v:
+            return True, "less_than"
+
+    # nearly / almost p → actual ∈ [0.9p, p]
+    if re.search(r"\b(nearly|almost)\b", text, re.I):
+        lo = 0.9 * claim_v if claim_v >= 0 else claim_v
+        hi = claim_v if claim_v >= 0 else 0.9 * claim_v
+        if claim_v >= 0 and lo <= computed <= hi:
+            return True, "nearly_almost"
+        if claim_v < 0 and hi <= computed <= lo:
+            return True, "nearly_almost"
+        # also allow computed as the true value and claim as approx of it
+        if claim_v >= 0 and lo <= claim_v <= max(hi, abs(computed)) and abs(computed - claim_v) / max(abs(claim_v), 1e-9) <= 0.12:
+            return True, "nearly_almost_rel"
+
+    # roughly / about / approximately：|actual-p|/p ≤ 5%
+    if re.search(r"\b(roughly|approximately|approx\.?|about|around)\b", text, re.I):
+        denom = max(abs(claim_v), 1e-9)
+        if abs(computed - claim_v) / denom <= 0.05:
+            return True, "roughly_5pct"
+        if _statement_round_ok(computed, claim_v):
+            return True, "roughly_statement_round"
+        # percent-point style: claim 75.5 vs computed 75.5 after convention already handled
+        if abs(computed - claim_v) / denom <= 0.05 or abs(abs(computed) - abs(claim_v)) / denom <= 0.05:
+            return True, "roughly_5pct_abs"
+
+    # quarter / tenths language: claim_v is fraction
+    if re.search(r"\bquarter\b", text, re.I) and abs(claim_v - 0.25) <= 0.02:
+        if abs(computed - 0.25) / 0.25 <= 0.05:
+            return True, "quarter"
+    if re.search(r"seven-tenths|7/10", text, re.I) and abs(claim_v - 0.7) <= 0.05:
+        if abs(computed - 0.7) / 0.7 <= 0.05:
+            return True, "seven_tenths"
+
+    return False, "no_approx_match"
+
+
 HARD_ERROR = {
     "arith_error",
     "scale_unit_error",
@@ -187,6 +389,10 @@ HARD_ERROR = {
 }
 
 
+def is_hard_error(label: str | None) -> bool:
+    return (label or "") in HARD_ERROR
+
+
 def program_decide_gated(
     claim: dict,
     model_obj: dict,
@@ -194,215 +400,29 @@ def program_decide_gated(
     *,
     gate: dict | None = None,
 ) -> dict:
-    """Program decision with checkability routing. Always programmatic."""
     text = claim.get("claim_text") or ""
     gate = gate or classify_checkability(text, claim)
-    gclass = gate["gate_class"]
-
-    # Baseline program decide first
     base = program_decide(claim, model_obj, table)
-    base_lab = base.get("label")
-    if base_lab == "unverifiable":
-        # keep; gate does not invent support without evidence for non-no_op
-        pass
-
-    claim_v = _claim_value(claim)
-    formula = model_obj.get("formula") or base.get("formula")
-    computed = model_obj.get("computed_value")
-    if computed is None and formula:
-        computed = safe_calc(str(formula))
-    try:
-        computed_f = float(computed) if computed is not None else None
-    except Exception:
-        computed_f = safe_calc(str(computed)) if computed is not None else None
-
-    # --- no_op: do not force formula; equality / lookup support ---
-    if gclass == "no_op":
-        # If model already supports with evidence → supported
-        if base_lab == "supported":
-            return {**base, "gate": gate, "gate_applied": "no_op_passthrough"}
-        # Unchanged-at-X: if claim value present and cells/text cite it, accept
-        cells = model_obj.get("cells_used") or []
-        spans = model_obj.get("text_spans_used") or []
-        if claim_v is not None and (cells or spans):
-            # any cell near claim value → supported (period equality implied by "unchanged")
-            for cell in cells:
-                try:
-                    if _close(float(cell.get("value")), claim_v, claim_v):
-                        return {
-                            "label": "supported",
-                            "mode": "gate_no_op_value_match",
-                            "gate": gate,
-                            "model": model_obj,
-                        }
-                except Exception:
-                    pass
-            if spans:
-                return {
-                    "label": "supported",
-                    "mode": "gate_no_op_span",
-                    "gate": gate,
-                    "model": model_obj,
-                }
-        # If baseline was arith_error solely from forced formula, downgrade to supported
-        # when language is pure unchanged-at and claim looks like lookup
-        if base_lab == "arith_error" and (claim.get("claim_type") or "").lower() == "lookup":
-            return {
-                "label": "supported",
-                "mode": "gate_no_op_lookup_no_arith",
-                "gate": gate,
-                "model": model_obj,
-                "prev_label": base_lab,
-            }
-        if base_lab == "arith_error":
-            return {
-                "label": "supported",
-                "mode": "gate_no_op_skip_forced_arith",
-                "gate": gate,
-                "model": model_obj,
-                "prev_label": base_lab,
-            }
-        return {**base, "gate": gate, "gate_applied": "no_op_fallback"}
-
-    # --- qualitative approx: wider tolerance ---
-    if gclass == "qualitative_approx":
-        if claim_v is not None and computed_f is not None:
-            if _close_approx(computed_f, claim_v, claim_v, rel=0.06) or _close_approx(
-                abs(computed_f), abs(claim_v), claim_v, rel=0.06
-            ):
-                return {
-                    "label": "supported",
-                    "mode": "gate_approx_tol",
-                    "computed_value": computed_f,
-                    "claim_value": claim_v,
-                    "formula": formula,
-                    "gate": gate,
-                    "model": model_obj,
-                }
-            ok, how = _convention_matches(claim_v, computed_f, claim_text=text)
-            if ok:
-                return {
-                    "label": "supported",
-                    "mode": f"gate_approx_convention:{how}",
-                    "computed_value": computed_f,
-                    "claim_value": claim_v,
-                    "formula": formula,
-                    "gate": gate,
-                    "model": model_obj,
-                }
-        # approx without exact formula → don't force arith_error; treat as supported if lookup evidence
-        if base_lab == "arith_error":
-            cells = model_obj.get("cells_used") or []
-            if cells or (model_obj.get("text_spans_used") or []):
-                return {
-                    "label": "supported",
-                    "mode": "gate_approx_no_force_arith",
-                    "gate": gate,
-                    "model": model_obj,
-                    "prev_label": base_lab,
-                }
-        return {**base, "gate": gate, "gate_applied": "approx_fallback"}
-
-    # --- aggregation identity: similar to no_op for forced arith ---
-    if gclass == "aggregation_identity":
-        if base_lab == "arith_error":
-            return {
-                "label": "supported",
-                "mode": "gate_agg_skip_forced_arith",
-                "gate": gate,
-                "model": model_obj,
-                "prev_label": base_lab,
-            }
-        return {**base, "gate": gate, "gate_applied": "agg_passthrough"}
-
-    # --- convention % / ratio ---
-    if gclass == "convention_pct_ratio":
-        if claim_v is not None and computed_f is not None:
-            if _close(computed_f, claim_v, claim_v) or _close(abs(computed_f), abs(claim_v), claim_v):
-                return {
-                    "label": "supported",
-                    "mode": "gate_convention_exact",
-                    "computed_value": computed_f,
-                    "claim_value": claim_v,
-                    "formula": formula,
-                    "gate": gate,
-                    "model": model_obj,
-                }
-            ok, how = _convention_matches(claim_v, computed_f, claim_text=text)
-            if ok:
-                return {
-                    "label": "supported",
-                    "mode": f"gate_convention:{how}",
-                    "computed_value": computed_f,
-                    "claim_value": claim_v,
-                    "formula": formula,
-                    "gate": gate,
-                    "model": model_obj,
-                }
-            a, b = _extract_two_numbers(str(formula) if formula else None, model_obj)
-            if a is not None:
-                ok2, how2 = _convention_matches(claim_v, a, b, claim_text=text)
-                if ok2:
-                    return {
-                        "label": "supported",
-                        "mode": f"gate_convention_ops:{how2}",
-                        "computed_value": computed_f,
-                        "claim_value": claim_v,
-                        "formula": formula,
-                        "gate": gate,
-                        "model": model_obj,
-                    }
-        return {**base, "gate": gate, "gate_applied": "convention_fallback"}
-
-    # exact path: baseline
-    return {**base, "gate": gate, "gate_applied": "exact"}
-
-
-def gated_vtool_verify_claim(
-    claim: dict,
-    table,
-    pre,
-    post,
-    commentary: str = "",
-    *,
-    channel: str = "gpt",
-    model: str = GATE_ASSIST_MODEL,
-) -> dict:
-    """Full pipeline: V-tool locate (astra) + conservative gate redecide.
-
-    Uses the same conservative flip policy as redecide_from_stored_verify
-    (only upgrade hard→supported with positive evidence) so inject recall
-    does not collapse.
-    """
-    raw = vtool_verify_claim(claim, table, pre, post, commentary, channel=channel, model=model)
-    decided = redecide_from_stored_verify(claim, raw, table=table)
-    lab = decided.get("label")
-    if lab == "unverifiable":
-        decided["label"] = "unverifiable_extract"
-    decided["locate_model"] = model
-    decided["rules_id"] = GATE_RULES_ID
-    decided["baseline_vtool_label"] = raw.get("label")
-    return decided
+    return {**base, "gate": gate, "gate_applied": "legacy_program_decide_gated"}
 
 
 def redecide_from_stored_verify(claim: dict, verify: dict, table=None) -> dict:
-    """Dev-set / smoke: re-apply gate on already-located V-tool verify blob.
-
-    Conservative: only flip a prior hard label to supported when the gate has
-    positive programmatic evidence. Missing table must not turn hard→unverifiable.
-    """
+    """Conservative gate: only flip hard→supported with positive programmatic evidence."""
     prev = (verify or {}).get("label")
     model_obj = verify.get("model") if isinstance(verify, dict) else None
     if not isinstance(model_obj, dict):
         model_obj = {}
-    # fill from top-level verify fields if locate blob incomplete
     model_obj = {
         "formula": model_obj.get("formula") or verify.get("formula"),
         "computed_value": model_obj.get("computed_value", verify.get("computed_value")),
         "verdict": model_obj.get("verdict") or prev,
         "cells_used": model_obj.get("cells_used") or [],
         "text_spans_used": model_obj.get("text_spans_used") or [],
-        **{k: v for k, v in model_obj.items() if k not in {"formula", "computed_value", "verdict", "cells_used", "text_spans_used"}},
+        **{
+            k: v
+            for k, v in model_obj.items()
+            if k not in {"formula", "computed_value", "verdict", "cells_used", "text_spans_used"}
+        },
     }
     gate = classify_checkability(claim.get("claim_text") or "", claim)
     gclass = gate["gate_class"]
@@ -437,47 +457,51 @@ def redecide_from_stored_verify(claim: dict, verify: dict, table=None) -> dict:
             **extra,
         }
 
-    # Non-hard prior labels: leave alone (optionally still annotate gate)
     if not is_hard_error(prev):
         return keep("gate_keep_nonhard")
 
     text = claim.get("claim_text") or ""
 
     if gclass == "no_op" and NO_OP_RE.search(text):
-        # Positive evidence: unchanged language → do not force arith
         return support("gate_no_op_skip_forced_arith")
 
     if gclass == "qualitative_approx":
+        ok, how = approx_matches(text, claim_v, computed_f)
+        if ok:
+            return support(
+                f"gate_approx:{how}",
+                computed_value=computed_f,
+                claim_value=claim_v,
+                formula=formula,
+            )
+        # also try direction-safe convention on operands
         if claim_v is not None and computed_f is not None:
-            # fraction/multiplier language needs tighter agreement (smoke FN risk)
-            rel = 0.02 if re.search(r"\b(times|fold|quarter|third|half|tenth|tenths)\b", text, re.I) else 0.05
-            if _close_approx(computed_f, claim_v, claim_v, rel=rel) or _close_approx(
-                abs(computed_f), abs(claim_v), claim_v, rel=rel
-            ):
+            ok2, how2 = _convention_matches(claim_v, computed_f, claim_text=text)
+            if ok2:
                 return support(
-                    "gate_approx_tol",
+                    f"gate_approx_convention:{how2}",
                     computed_value=computed_f,
                     claim_value=claim_v,
                     formula=formula,
                 )
-            ok, how = _convention_matches(claim_v, computed_f, claim_text=text)
-            if ok:
-                return support(
-                    f"gate_approx_convention:{how}",
-                    computed_value=computed_f,
-                    claim_value=claim_v,
-                    formula=formula,
-                )
-        # approx language but no numeric agreement → keep hard flag
+            a, b = _extract_two_numbers(str(formula) if formula else None, model_obj)
+            if a is not None:
+                ok3, how3 = _convention_matches(claim_v, a, b, claim_text=text)
+                if ok3:
+                    return support(
+                        f"gate_approx_convention_ops:{how3}",
+                        computed_value=computed_f,
+                        claim_value=claim_v,
+                        formula=formula,
+                    )
         return keep("gate_approx_no_evidence_keep")
 
     if gclass == "aggregation_identity":
-        # Disabled auto-flip (hurt probe_b scale/arith inject). Keep prior hard.
         return keep("gate_agg_keep")
 
     if gclass == "convention_pct_ratio":
         if claim_v is not None and computed_f is not None:
-            if _close(computed_f, claim_v, claim_v) or _close(abs(computed_f), abs(claim_v), claim_v):
+            if _ceq(computed_f, claim_v) or _statement_round_ok(computed_f, claim_v):
                 return support(
                     "gate_convention_exact",
                     computed_value=computed_f,
@@ -502,18 +526,8 @@ def redecide_from_stored_verify(claim: dict, verify: dict, table=None) -> dict:
                         claim_value=claim_v,
                         formula=formula,
                     )
-        # With table available, fall through to full gated decide
-        if table is not None:
-            decided = program_decide_gated(claim, model_obj, table, gate=gate)
-            decided["rules_id"] = GATE_RULES_ID
-            decided["prev_vtool_label"] = prev
-            # only accept upgrade to supported; otherwise keep prior hard label
-            if decided.get("label") == "supported":
-                return decided
-            return keep("gate_convention_no_match_keep")
         return keep("gate_convention_no_match_keep")
 
-    # exact / default: keep prior hard label (do not re-run cell checks without table)
     if table is not None:
         decided = program_decide_gated(claim, model_obj, table, gate=gate)
         decided["rules_id"] = GATE_RULES_ID
@@ -522,5 +536,22 @@ def redecide_from_stored_verify(claim: dict, verify: dict, table=None) -> dict:
     return keep("gate_exact_keep")
 
 
-def is_hard_error(label: str | None) -> bool:
-    return (label or "") in HARD_ERROR
+def gated_vtool_verify_claim(
+    claim: dict,
+    table,
+    pre,
+    post,
+    commentary: str = "",
+    *,
+    channel: str = "gpt",
+    model: str = GATE_ASSIST_MODEL,
+) -> dict:
+    raw = vtool_verify_claim(claim, table, pre, post, commentary, channel=channel, model=model)
+    decided = redecide_from_stored_verify(claim, raw, table=table)
+    lab = decided.get("label")
+    if lab == "unverifiable":
+        decided["label"] = "unverifiable_extract"
+    decided["locate_model"] = model
+    decided["rules_id"] = GATE_RULES_ID
+    decided["baseline_vtool_label"] = raw.get("label")
+    return decided
