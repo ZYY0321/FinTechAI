@@ -98,6 +98,18 @@ Our second verifier splits the task between a model and deterministic code along
 
 The division of labour is the point. Locating which cells a sentence refers to is a language problem, at which models are good and regular expressions are not; deciding whether two numbers agree is arithmetic, which should not be delegated to a model that may simply assert agreement. We refer to this verifier as \textsc{V-tool}.
 
+\subsection{Verification, third attempt: deciding what is checkable}
+\label{sec:gate}
+
+Section~\ref{sec:overflag} shows that enforced recomputation fails in a particular way: asked to verify a sentence, it supplies a computation whether or not the sentence contains one. We therefore add a step before verification that decides what, if anything, the sentence asserts.
+
+A simple count bounds what this can achieve. Of the 53 incorrect arithmetic flags, 16 concern sentences with no computation at all; suppressing all of them would raise arithmetic precision from $14.5\%$ only to about $20\%$. The larger group is the 23 cases in which a computation is present but the verifier assumed a different convention. The decisive judgement is therefore not whether a sentence can be checked, but \emph{what claim it makes}.
+
+Our gate accordingly fixes the reading of a sentence before any value is consulted. It assigns the claim to one of five classes --- an assertion that a quantity did not change, an approximation, a ratio or percentage subject to convention, an aggregation statement, or an exact value --- and then fixes three things: the direction and base of any comparison, taken from the wording of the sentence rather than chosen to fit; the comparison relation, which for approximations is a tolerance declared in advance from the hedge used (``roughly'', ``nearly'', ``one in $N$'', ``doubled''); and the admissible conventions, namely ratio against percentage, rounding to the precision stated, and display scale. The program then retrieves the cells, computes, and compares; a claim is reported as an error only when no admissible reading agrees with the source.
+
+Fixing the base from the wording matters for soundness rather than coverage. In one confirmed error, a model wrote that a year-earlier high ``exceeded the fourth-quarter 2001 high by roughly 75.5\%'' where the true difference is about $309\%$; $75.5\%$ is the decline computed on the other base. A verifier free to try either base would find agreement and clear a genuine error, so our gate takes the base from \emph{exceeded} and retains the flag. We keep this case, and the other eight confirmed arithmetic errors, as regression tests.
+
+The rules were developed on the 92 flags of Section~\ref{sec:overflag} and frozen, with their revision recorded, before any new data was verified. We report their effect on that development set as an ablation in Section~\ref{sec:ablation}, and evaluate the gate on held-out data in Section~\ref{sec:heldout}; only the latter is evidence that the method works.
 \subsection{LLM judges as a comparison point}
 To measure what model-based evaluation misses, we run two judges on the same claims without tool access. The per-claim judge (J1) receives one claim with the source table and text and decides whether the claim is supported and, if it is not, which error type applies. The paragraph-level judge (J2) receives the whole paragraph and lists every number it considers wrong; we map the listed numbers back to the extracted claims. We use a strong judge and a judge of the same capability tier as the writers. Where the verifier and a judge disagree, we adjudicate a random sample by explicit recomputation, which also gives an estimate of the verifier's own error rate.
 
@@ -233,6 +245,13 @@ We had intended to compare these verifiers against LLM judges, in the manner of 
 We do not report those numbers as a finding, because the census described above established that 61\% of the flags they were measured against were not errors. A judge that declines to confirm a false flag is behaving correctly, so the apparent recall gap is in unknown proportion a measurement of our own verifier. Restricted to the 36 confirmed errors the sample is too small to support an estimate, and we prefer to say so.
 
 This is the third time in this study that an unvalidated artefact was nearly used as ground truth: the rule-based verifier's flags, the assumption that a wrong final answer implies a false claim, and the enforced-recomputation flags. Each was caught by auditing the reference itself rather than the system under test. We record the pattern because the first two produced headline numbers --- 52--75\% of answer-correct paragraphs faulty, and judge recall of 2--10\% --- that were entirely artefacts, and that nothing in the internal consistency of the pipeline would have exposed.
+\subsection{Does the gate help? Development-set ablation}
+\label{sec:ablation}
+\todo{PENDING E1: table of V-tool / +rule gate v1i / +v2a / v2a minus display-scale / +interpret-then-verify v2b, each with dev-set precision (arithmetic separately), confirmed-error retention, injected recall by type, false-pass rate. Note that v2a buys arithmetic precision partly by admitting display-scale conventions, at a cost in injected scale recall (91.7\% to 80.0\%).}
+
+\subsection{Held-out evaluation}
+\label{sec:heldout}
+\todo{PENDING E2: 400 further FinQA examples and 200 TAT-QA examples, rules frozen beforehand, every flag adjudicated. Main table recomputed; gate on versus off; whether the inversion between answer accuracy and faithfulness persists.}
 \subsection{Remedies not evaluated}
 We did not reach the tool and revision conditions described in Section~\ref{sec:remedies}. Establishing a verifier we were willing to trust consumed the available time, and we prefer to report that than to evaluate remedies with an instrument whose error rate we had not yet established. The conditions are implemented and the generation runs are complete; what is missing is verification we would stand behind.
 
