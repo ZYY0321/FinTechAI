@@ -1,0 +1,97 @@
+{
+  "ok": 15,
+  "total": 15,
+  "ef_rate": 0.0,
+  "rows": [
+    {
+      "model": "gpt-6-astra",
+      "id": "PPG/2012/page_29.pdf-3",
+      "ef": false,
+      "n_claims": 14
+    },
+    {
+      "model": "gpt-6-astra",
+      "id": "AON/2007/page_175.pdf-1",
+      "ef": false,
+      "n_claims": 13
+    },
+    {
+      "model": "gpt-6-astra",
+      "id": "JPM/2018/page_90.pdf-1",
+      "ef": false,
+      "n_claims": 15
+    },
+    {
+      "model": "gpt-6-astra",
+      "id": "GS/2014/page_40.pdf-2",
+      "ef": false,
+      "n_claims": 17
+    },
+    {
+      "model": "gpt-6-astra",
+      "id": "C/2009/page_243.pdf-2",
+      "ef": false,
+      "n_claims": 13
+    },
+    {
+      "model": "opus-5-5",
+      "id": "IPG/2008/page_72.pdf-4",
+      "ef": false,
+      "n_claims": 16
+    },
+    {
+      "model": "opus-5-5",
+      "id": "AES/2001/page_33.pdf-1",
+      "ef": false,
+      "n_claims": 8
+    },
+    {
+      "model": "opus-5-5",
+      "id": "ETFC/2007/page_18.pdf-2",
+      "ef": false,
+      "n_claims": 15
+    },
+    {
+      "model": "opus-5-5",
+      "id": "CB/2010/page_103.pdf-2",
+      "ef": false,
+      "n_claims": 22
+    },
+    {
+      "model": "opus-5-5",
+      "id": "PNC/2012/page_174.pdf-1",
+      "ef": false,
+      "n_claims": 17
+    },
+    {
+      "model": "gpt-6-sol",
+      "id": "UNP/2009/page_35.pdf-2",
+      "ef": false,
+      "n_claims": 15
+    },
+    {
+      "model": "gpt-6-sol",
+      "id": "MRO/2007/page_136.pdf-1",
+      "ef": false,
+      "n_claims": 12
+    },
+    {
+      "model": "gpt-6-sol",
+      "id": "APD/2018/page_121.pdf-2",
+      "ef": false,
+      "n_claims": 14
+    },
+    {
+      "model": "gpt-6-sol",
+      "id": "BLK/2012/page_145.pdf-3",
+      "ef": false,
+      "n_claims": 15
+    },
+    {
+      "model": "gpt-6-sol",
+      "id": "MRO/2007/page_136.pdf-2",
+      "ef": false,
+      "n_claims": 11
+    }
+  ]
+}

@@ -200,3 +200,9 @@ ease","row_label_verbatim":false,"source":"text","claim_type":"derived","operati
 3. 截断 JSON **salvage** 完整 claim 对象；空返回重试一次
 
 同批 15 条重测见 `回复/results/p1a/ef_retest_10.json`（跑完后补率）。
+
+## 同批重测（修复后）
+
+- 15/15 **全部成功**，ef_rate=**0%**（目标：三模型 <15% 且差距 <10pp；此探针已达标）。
+- 明细：`/Users/zhangyingying/FinTechAI/回复/results/p1a/ef_retest_10.json`
+- 下一步：删掉各模型 jsonl 中的 ef 行，用新抽取器重跑这些样本 + 跑满 200。
