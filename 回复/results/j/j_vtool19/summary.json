@@ -1,0 +1,148 @@
+{
+  "n_pool": 1774,
+  "n_inter_hard": 15,
+  "n_inter_supported": 1604,
+  "n_all_vtool_hard": 92,
+  "inter_hard_labels": {
+    "arith_error": 14,
+    "unsupported": 1
+  },
+  "all_hard_labels": {
+    "arith_error": 62,
+    "unsupported": 13,
+    "period_error": 13,
+    "scale_unit_error": 3,
+    "entity_error": 1
+  },
+  "arms": {
+    "J1/opus-5-5": {
+      "recall_all_hard": 0.358695652173913,
+      "n_hard": 92,
+      "n_caught": 33,
+      "by_type": {
+        "lookup": {
+          "n": 73,
+          "hit": 28,
+          "recall": 0.3835616438356164
+        },
+        "derived": {
+          "n": 19,
+          "hit": 5,
+          "recall": 0.2631578947368421
+        }
+      },
+      "false_alarm": {
+        "n_supported_scored": 1604,
+        "n_flagged": 50,
+        "rate": 0.03117206982543641
+      }
+    },
+    "J3/opus-5-5": {
+      "recall_all_hard": 0.30434782608695654,
+      "n_hard": 92,
+      "n_caught": 28,
+      "by_type": {
+        "lookup": {
+          "n": 73,
+          "hit": 23,
+          "recall": 0.3150684931506849
+        },
+        "derived": {
+          "n": 19,
+          "hit": 5,
+          "recall": 0.2631578947368421
+        }
+      },
+      "false_alarm": {
+        "n_supported_scored": 1604,
+        "n_flagged": 36,
+        "rate": 0.022443890274314215
+      }
+    },
+    "J2/opus-5-5": {
+      "recall_all_hard": 0.06521739130434782,
+      "n_hard": 92,
+      "n_caught": 6,
+      "by_type": {
+        "lookup": {
+          "n": 73,
+          "hit": 4,
+          "recall": 0.0547945205479452
+        },
+        "derived": {
+          "n": 19,
+          "hit": 2,
+          "recall": 0.10526315789473684
+        }
+      },
+      "note": "claim-level match via bad_numbers value/span; FA not comparable to claim arms"
+    },
+    "J1/gpt-6-sol": {
+      "recall_all_hard": 0.3804347826086957,
+      "n_hard": 92,
+      "n_caught": 35,
+      "by_type": {
+        "lookup": {
+          "n": 73,
+          "hit": 31,
+          "recall": 0.4246575342465753
+        },
+        "derived": {
+          "n": 19,
+          "hit": 4,
+          "recall": 0.21052631578947367
+        }
+      },
+      "false_alarm": {
+        "n_supported_scored": 1604,
+        "n_flagged": 42,
+        "rate": 0.026184538653366583
+      }
+    },
+    "J3/gpt-6-sol": {
+      "recall_all_hard": 0.41304347826086957,
+      "n_hard": 92,
+      "n_caught": 38,
+      "by_type": {
+        "lookup": {
+          "n": 73,
+          "hit": 34,
+          "recall": 0.4657534246575342
+        },
+        "derived": {
+          "n": 19,
+          "hit": 4,
+          "recall": 0.21052631578947367
+        }
+      },
+      "false_alarm": {
+        "n_supported_scored": 1604,
+        "n_flagged": 38,
+        "rate": 0.02369077306733167
+      }
+    },
+    "J2/gpt-6-sol": {
+      "recall_all_hard": 0.15217391304347827,
+      "n_hard": 92,
+      "n_caught": 14,
+      "by_type": {
+        "lookup": {
+          "n": 73,
+          "hit": 11,
+          "recall": 0.1506849315068493
+        },
+        "derived": {
+          "n": 19,
+          "hit": 3,
+          "recall": 0.15789473684210525
+        }
+      },
+      "note": "claim-level match via bad_numbers value/span; FA not comparable to claim arms"
+    }
+  },
+  "b_hypothesis": {
+    "statement": "judges miss derived numbers vs forced recalc",
+    "mean_J1_J3_recall": 0.36413043478260876,
+    "interpretation": "If J1/J3 recall is high and similar to V-tool detection on this set, (b) does not hold."
+  }
+}

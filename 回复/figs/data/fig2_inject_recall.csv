@@ -1,0 +1,6 @@
+error_type,vtool_recall,rule_recall
+arith,0.917,0.0
+scale_unit,0.917,0.0
+period,1.0,0.0
+entity,0.8,0.0
+unsupported,1.0,0.0
