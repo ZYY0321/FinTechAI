@@ -50,8 +50,8 @@ With this verifier as a reference, we ask three questions:
 Our contributions are as follows.
 \begin{itemize}
   \item We show that answer-level accuracy hides a substantial share of numerical errors: across three writers, 2--12\% of answer-correct paragraphs contain at least one adjudication-confirmed wrong number, and the ranking by this measure is not the ranking by answer accuracy.
-  \item We show that LLM judges systematically miss errors in derived quantities (\todo{recall Y\%} versus \todo{Z\%} for copied values), and we provide a programmatic verifier with a six-way error taxonomy whose own error rate, after adjudication, is \todo{W\%}.
-  \item Using this verifier, we find that calculator and lookup tools \todo{mainly fix arithmetic, while period, entity and scale errors persist}, and that verify-then-revise \todo{result, including how often revision introduces new errors}.
+  \item We document two opposite failures of automatic verification on this task. A deterministic verifier was wrong on 100 of 100 adjudicated disputes and, once repaired, detected none of 300 injected errors. Enforced recomputation detects 92.7\% of injected errors, but its arithmetic flags are correct only 14.5\% of the time, against 90\% for its other labels.
+  \item We show that the decisive judgement is not arithmetic but classification: of the incorrect arithmetic flags, 16 of 53 concern sentences containing no computation at all, and a further 23 differ from the verifier only in convention. We also measure a blind spot shared by both verifiers --- substituting an adjacent row's value is detected 25\% of the time against 80\% for an arbitrary value --- so our reported rates are lower bounds.
 \end{itemize}
 
 \section{Related Work}
@@ -101,6 +101,7 @@ The division of labour is the point. Locating which cells a sentence refers to i
 To measure what model-based evaluation misses, we run two judges on the same claims without tool access. The per-claim judge (J1) receives one claim with the source table and text and decides whether the claim is supported and, if it is not, which error type applies. The paragraph-level judge (J2) receives the whole paragraph and lists every number it considers wrong; we map the listed numbers back to the extracted claims. We use a strong judge and a judge of the same capability tier as the writers. Where the verifier and a judge disagree, we adjudicate a random sample by explicit recomputation, which also gives an estimate of the verifier's own error rate.
 
 \subsection{Remedies}
+\label{sec:remedies}
 Closed-book generation (C1) is the main setting for the measurements above. We then examine two common remedies.
 \begin{description}
   \item[C1 Closed-book.] The writer sees the serialised table and text and produces the paragraph in one pass.
@@ -133,6 +134,12 @@ claude-opus-5-5  & 0.345 & 0.116 & [0.043, 0.203] & 8 / 69 & 0.203 \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\textwidth]{figs/fig1_P_by_model}
+\caption{Probability that an answer-correct paragraph contains at least one incorrect numerical claim, before and after adjudication of every flagged error. Writers are ordered by answer accuracy, printed beneath each label; the ordering by faithfulness is not the ordering by accuracy. Bars give bootstrap 95\% confidence intervals over examples.}
+\label{fig:main}
+\end{figure}
 The confidence intervals permit only one separation: claude-opus-5-5 differs from the other two writers, which do not differ from each other on two and three faulty paragraphs respectively. That separation is the one that matters for our argument, because claude-opus-5-5 also has the \emph{lowest} answer accuracy of the three, at $0.345$ against $0.495$. A reader ranking these systems by their score on the question-answering task would place the writer whose prose carries the most confirmed numerical errors at the bottom, and would be wrong about the ordering rather than merely imprecise about the magnitude.
 
 Part of the gap is explained by how much each writer commits to: claude-opus-5-5 states $10.1$ numerical claims per 100 words against $7.4$ for gpt-6-astra, and produces $0.114$ confirmed errors per 100 words against $0.016$. Precision alone would not reveal this, which is why we report density alongside it.
@@ -148,6 +155,20 @@ The rule-based verifier of Section~\ref{sec:rule} produced the error rates we in
 We sampled 100 claims on which the verifier reported an error and an independent judge disagreed, and had each one adjudicated by a model with a Python interpreter that was required to write out the arithmetic. The verifier was correct in \textbf{0 of 100} cases. Three faults accounted for the result: percentage changes were computed against the wrong base and with the sign reversed; claims whose operands could not be located fell through to a lookup path that emitted a definite error label rather than abstaining, so a failure to verify was recorded as a failure of the writer; and lookup matching searched only the table, so figures stated in the surrounding prose were marked unsupported. The first two faults are specific to our implementation; the third reflects an assumption, that financial claims are grounded in tables, which the data does not support.
 
 Repairing all three moved the verifier to the opposite extreme. Hard errors fell to zero across all three writers, abstention replaced them, and claim precision rose to $0.999$ --- not because the writing was clean, but because the verifier no longer committed to anything. Table~\ref{tab:inject} makes the failure quantitative: on 300 claims into which we injected errors of five known types, the deterministic verifier recovered \textbf{none} of them.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.66\textwidth]{figs/fig3_label_accuracy}
+\caption{Accuracy of each verifier label under the census of all 92 flagged claims, with the number of flags per label. Arithmetic, the most frequently emitted label, is the least reliable.}
+\label{fig:labels}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.66\textwidth]{figs/fig4_arith_classes}
+\caption{The 53 incorrect arithmetic flags by cause. Sixteen involve no computation to check at all.}
+\label{fig:arith}
+\end{figure}
 
 \begin{table}[h]
 \caption{Recall on 300 claims with injected errors, 60 per type. The deterministic verifier detects none of them; enforced recomputation detects most.}
@@ -205,8 +226,8 @@ We had intended to compare these verifiers against LLM judges, in the manner of 
 We do not report those numbers as a finding, because the census described above established that 61\% of the flags they were measured against were not errors. A judge that declines to confirm a false flag is behaving correctly, so the apparent recall gap is in unknown proportion a measurement of our own verifier. Restricted to the 36 confirmed errors the sample is too small to support an estimate, and we prefer to say so.
 
 This is the third time in this study that an unvalidated artefact was nearly used as ground truth: the rule-based verifier's flags, the assumption that a wrong final answer implies a false claim, and the enforced-recomputation flags. Each was caught by auditing the reference itself rather than the system under test. We record the pattern because the first two produced headline numbers --- 52--75\% of answer-correct paragraphs faulty, and judge recall of 2--10\% --- that were entirely artefacts, and that nothing in the internal consistency of the pipeline would have exposed.
-\subsection{Do tools and revision help?}
-\todo{Main table across C1--C4$'$; error-type distribution by condition, Fig. 2; precision versus density, Fig. 3; revision transition matrix, including newly introduced errors.}
+\subsection{Remedies not evaluated}
+We did not reach the tool and revision conditions described in Section~\ref{sec:remedies}. Establishing a verifier we were willing to trust consumed the available time, and we prefer to report that than to evaluate remedies with an instrument whose error rate we had not yet established. The conditions are implemented and the generation runs are complete; what is missing is verification we would stand behind.
 
 \section{Discussion and Limitations}
 \todo{Single dataset (FinQA, US filings); paragraphs are short; verifier handles numeric claims only, not qualitative ones such as ``strong growth''; extractor errors propagate; human audit is small.}
