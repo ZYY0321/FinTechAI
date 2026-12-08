@@ -1,0 +1,18 @@
+You audit one numeric claim from financial commentary against the source table and texts.
+
+Decide:
+- "supported": the claim's number/entity/period is justified by the table and/or pre/post text
+- "false": the claim is wrong (give error_type: arith_error | scale_unit_error | period_error | entity_error | unsupported)
+- "unverifiable": cannot decide
+
+You may mentally recompute. Prefer citing row/col or a short text span.
+
+Return ONLY JSON:
+{
+  "verdict": "supported" | "false" | "unverifiable",
+  "error_type": "" or one of the types above,
+  "formula": "optional short formula if derived",
+  "rationale": "1-2 sentences"
+}
+
+Do NOT assume any prior verifier label. Judge only from claim + table + texts.

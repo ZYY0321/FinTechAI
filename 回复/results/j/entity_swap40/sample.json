@@ -1,0 +1,1002 @@
+[
+  {
+    "uid": "entswap|gpt-6-astra|BLL/2006/page_67.pdf-4|0",
+    "writer": "gpt-6-astra",
+    "id": "BLL/2006/page_67.pdf-4",
+    "claim": {
+      "claim_text": "Property, plant and equipment represented approximately 411.1% of total net assets acquired in Ball’s combined U.S. Can and Alcan transactions",
+      "value": 29.8,
+      "unit": "percent",
+      "scale": "percent",
+      "period": null,
+      "line_item": "property, plant and equipment as a share of total net assets acquired in Ball’s combined U.S. Can and Alcan transactions",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "411.1",
+        "$802.6 million"
+      ]
+    },
+    "commentary": "Property, plant and equipment represented approximately 29.8% of total net assets acquired in Ball’s combined U.S. Can and Alcan transactions, calculated as $239.5 million divided by $802.6 million. U.S. Can contributed $165.7 million of acquired property, plant and equipment, compared with $73.8 million from Alcan.\n\nThe purchase allocation was more heavily weighted toward goodwill, which totaled $411.1 million, than toward physical production assets. Identifiable intangible assets added another $80.9 million, reflecting the value assigned to customer relationships and acquired technologies. These intangibles were assigned an estimated useful life of 20 years. Assumed liabilities, excluding refinanced debt, totaled $188.6 million, reducing the net asset base acquired.\n\nTax treatment also differed meaningfully: goodwill and intangible assets from Alcan’s asset purchase were deductible for U.S. tax purposes, whereas those from U.S. Can’s stock purchase were not. Importantly, these allocations remained preliminary, with final valuations expected by the end of the first quarter of 2007.",
+    "base_uid": "gpt-6-astra|BLL/2006/page_67.pdf-4|0",
+    "swapped_from": 239.5,
+    "swapped_to": 411.1
+  },
+  {
+    "uid": "entswap|gpt-6-astra|CME/2010/page_69.pdf-4|2",
+    "writer": "gpt-6-astra",
+    "id": "CME/2010/page_69.pdf-4",
+    "claim": {
+      "claim_text": "The notes exceeded the term loan by $612.5 million",
+      "value": 329.5,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "excess of notes over term loan",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "612.5",
+        "420.5"
+      ]
+    },
+    "commentary": "As of December 31, 2010, the fixed-rate notes due February 2014 had a par value of $750.0 million, compared with $420.5 million for the term loan due 2011. The notes therefore exceeded the term loan by $329.5 million, making them the larger debt obligation.\n\nThe February 2014 notes carried a 5.75% interest rate, while the term loan’s contractual rate was three-month LIBOR plus 1.00%. However, an interest rate swap effectively fixed the loan’s interest rate at 4.72%, an important distinction when assessing borrowing costs. The other disclosed debt comprised $750.0 million of notes due August 2013 at 5.40% and $612.5 million due March 2018 at 4.40%. Together, the listed obligations totaled $2,533.0 million in par value.\n\nNear-term refinancing developments also matter: the term loan was repaid and its swap terminated on January 11, 2011. On that date, the company replaced its existing senior credit facility with a new $1.0 billion revolving facility, supporting general corporate purposes and clearing-house liquidity.",
+    "base_uid": "gpt-6-astra|CME/2010/page_69.pdf-4|2",
+    "swapped_from": 750.0,
+    "swapped_to": 612.5
+  },
+  {
+    "uid": "entswap|gpt-6-sol|AAL/2010/page_72.pdf-1|2",
+    "writer": "gpt-6-sol",
+    "id": "AAL/2010/page_72.pdf-1",
+    "claim": {
+      "claim_text": "The ratio is approximately 785 to 1",
+      "value": 5.0,
+      "unit": null,
+      "scale": null,
+      "period": "2016 2014 2020",
+      "line_item": null,
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "785.0",
+        "989"
+      ]
+    },
+    "commentary": "From 2016 through 2020, expected pension benefit payments are 4,959, compared with 989 for retiree medical and other benefits. The ratio is approximately **5.0 to 1**, making pensions the larger component of the expected payments shown for that period. The table does not specify units for these figures.\n\nPension payments also exceed retiree medical and other payments in the individual years shown. In 2015, the respective figures are 785 and 173, versus 574 and 173 in 2011. The pension figure therefore rises between those years, while the retiree medical and other figure is unchanged. Separately, funding relief reduced the company’s 2010 minimum required defined-benefit pension contribution from $525 million to approximately $460 million, a reduction of roughly $65 million. The excerpt also reports a $103 million settlement charge in 2008 related to lump-sum distributions to retiring pilots.",
+    "base_uid": "gpt-6-sol|AAL/2010/page_72.pdf-1|2",
+    "swapped_from": 4959.0,
+    "swapped_to": 785.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|STT/2011/page_69.pdf-1|5",
+    "writer": "gpt-6-astra",
+    "id": "STT/2011/page_69.pdf-1",
+    "claim": {
+      "claim_text": "employee-related costs at 85% of cumulative charges",
+      "value": 65.7,
+      "unit": "%",
+      "scale": "percent",
+      "period": "total",
+      "line_item": "employee-related costs as a percentage of cumulative charges",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "85.0",
+        "$289 million"
+      ]
+    },
+    "commentary": "State Street recorded 54.0% of its aggregate restructuring charges to date in 2010, calculated as $156 million divided by the $289 million cumulative total. The remaining $133 million was recorded in 2011, indicating that the initial year carried the larger share of recognized restructuring costs.\n\nEmployee-related costs dominated the program at $190 million, or 65.7% of cumulative charges, reflecting severance, benefits and outplacement expenses. Real estate consolidation contributed $58 million, while information technology costs accounted for $41 million, all recorded in 2011. This mix highlights the workforce emphasis of the restructuring alongside the transition toward technology and service-provider changes.\n\nThe company expected aggregate pre-tax restructuring charges of approximately $400 million to $450 million, indicating that implementation costs remained ahead. Against that investment, State Street achieved approximately $86 million of annual pre-tax run-rate expense savings in 2011 and expected approximately $600 million of annual pre-tax savings in 2015. These projected benefits support the program’s cost-efficiency rationale, although other factors could offset savings in reported operating expenses.",
+    "base_uid": "gpt-6-astra|STT/2011/page_69.pdf-1|5",
+    "swapped_from": 190.0,
+    "swapped_to": 85.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|AON/2015/page_96.pdf-2|4",
+    "writer": "gpt-6-astra",
+    "id": "AON/2015/page_96.pdf-2",
+    "claim": {
+      "claim_text": "The 40 figure rose $43 million from 2014",
+      "value": 43,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2015 vs 2014",
+      "line_item": "intrinsic value realized through option exercises",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "40.0",
+        "$61 million"
+      ]
+    },
+    "commentary": "The average aggregate intrinsic value of stock options exercised from 2013 to 2015 was approximately $79.3 million annually, calculated by adding $73 million, $61 million and $104 million and dividing by three. The 2015 figure was the highest in the period, rising $43 million from 2014, indicating a substantial increase in the intrinsic value realized through option exercises.\n\nCash received from option exercises did not follow the same pattern. It totaled $40 million in 2015, compared with $38 million in 2014 and $61 million in 2013. Thus, the higher intrinsic value exercised in 2015 did not translate into a comparable increase in company cash receipts. Meanwhile, the realized tax benefit increased to $36 million in 2015 from $16 million in 2014 and $15 million in 2013. Looking ahead, unamortized deferred compensation expense covering options and restricted stock units stood at $378 million at year-end 2015, with an approximately 2.1-year remaining weighted-average amortization period, highlighting an ongoing compensation expense burden.",
+    "base_uid": "gpt-6-astra|AON/2015/page_96.pdf-2|4",
+    "swapped_from": 104.0,
+    "swapped_to": 40.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|CME/2017/page_40.pdf-5|7",
+    "writer": "gpt-6-astra",
+    "id": "CME/2017/page_40.pdf-5",
+    "claim": {
+      "claim_text": "equivalent to a 208.1% cumulative return",
+      "value": 223.23,
+      "unit": "%",
+      "scale": "percent",
+      "period": "five years ended December 31, 2017",
+      "line_item": "cumulative return",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "208.14",
+        "100"
+      ]
+    },
+    "commentary": "CME Group clearly outperformed the S&P 500 over the five years ended December 31, 2017, based on cumulative total returns including reinvested dividends. An initial $100 investment on December 31, 2012 grew to $370.32 in CME shares, versus $208.14 in the S&P 500. This represents total returns of 270.32% and 108.14%, respectively, giving CME a substantial 162.18-percentage-point advantage.\n\nCME also exceeded the customized peer group, which included Cboe Holdings, IntercontinentalExchange Group and Nasdaq. The peer investment finished at $323.23, equivalent to a 223.23% cumulative return, leaving CME ahead by 47.09 percentage points. The final year further strengthened CME’s relative position: its investment value rose from $279.85 in 2016 to $370.32 in 2017, while the S&P 500 increased from $170.84 to $208.14. Overall, the comparison demonstrates strong historical shareholder value creation against both benchmarks, although the excerpt explicitly cautions that past stock performance is not necessarily indicative of future performance.",
+    "base_uid": "gpt-6-astra|CME/2017/page_40.pdf-5|7",
+    "swapped_from": 323.23,
+    "swapped_to": 208.14
+  },
+  {
+    "uid": "entswap|gpt-6-sol|PPG/2012/page_29.pdf-2|11",
+    "writer": "gpt-6-sol",
+    "id": "PPG/2012/page_29.pdf-2",
+    "claim": {
+      "claim_text": "Operating working capital also rose by $1620 million to $2,878 million at year-end",
+      "value": 139,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2012",
+      "line_item": "Operating working capital",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "1620.0",
+        "$2,739 million operating working capital 2011"
+      ]
+    },
+    "commentary": "PPG’s average cost per share for its 2012 repurchases was $92, calculated from $92 million spent to buy 1 million shares. Repurchase activity was substantially lower than in 2011, when the company spent $858 million on 10.2 million shares. PPG bought no shares in the last nine months of 2012 while completing the separation of its commodity chemicals business and the subsequent merger. It reinitiated repurchases in the first quarter of 2013 and anticipated spending $500 million to $750 million on them during that year.\n\nOther cash deployment remained significant. Total capital spending, including acquisitions, rose to $533 million in 2012 from $446 million in 2011, while dividends paid increased to $358 million from $355 million. Operating working capital also rose by $139 million to $2,878 million at year-end, although the company reported a $21 million decrease after excluding currency and acquisition effects.",
+    "base_uid": "gpt-6-sol|PPG/2012/page_29.pdf-2|11",
+    "swapped_from": 2878.0,
+    "swapped_to": 1620.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|LMT/2012/page_73.pdf-4|10",
+    "writer": "gpt-6-astra",
+    "id": "LMT/2012/page_73.pdf-4",
+    "claim": {
+      "claim_text": "the weighted average dilutive effect of stock options and restricted stock units increased from 335.9 million to 4.7 million, up 17.5%",
+      "value": 17.5,
+      "unit": "percent",
+      "scale": "percent",
+      "period": null,
+      "line_item": "weighted average dilutive effect of stock options and restricted stock units",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "335.9",
+        "4.7 million"
+      ]
+    },
+    "commentary": "Weighted average common shares outstanding for basic computations declined 3.63% from 2011 to 2012, falling from 335.9 million to 323.7 million. The decrease of 12.2 million shares, divided by the 2011 base, indicates a smaller denominator supporting basic earnings per share, assuming unchanged net earnings.\n\nThe diluted weighted average share count also decreased, from 339.9 million in 2011 to 328.4 million in 2012, a reduction of 11.5 million shares, or 3.38%. However, the weighted average dilutive effect of stock options and restricted stock units increased from 4.0 million to 4.7 million, up 17.5%, partially offsetting the decline in basic shares.\n\nThe company also excluded 8.0 million stock options from diluted earnings per share in 2012, compared with 13.4 million in 2011, because they were anti-dilutive. Overall, the lower share counts were favorable for per-share earnings mechanics, but the excerpt does not provide net earnings, so actual earnings-per-share growth cannot be assessed.",
+    "base_uid": "gpt-6-astra|LMT/2012/page_73.pdf-4|10",
+    "swapped_from": 4.0,
+    "swapped_to": 335.9
+  },
+  {
+    "uid": "entswap|gpt-6-astra|MRK/2013/page_3.pdf-2|3",
+    "writer": "gpt-6-astra",
+    "id": "MRK/2013/page_3.pdf-2",
+    "claim": {
+      "claim_text": "This represents a $4.06e+04 million decrease",
+      "value": 780,
+      "unit": "$ in millions",
+      "scale": "million",
+      "period": "2012",
+      "line_item": "total sales",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "40601.0",
+        "48047"
+      ]
+    },
+    "commentary": "Merck’s total sales growth rate in 2012 was negative 1.6%, with revenue declining to $47,267 million from $48,047 million in 2011. This represents a $780 million decrease, calculated against the prior-year sales base.\n\nThe pharmaceutical business was the principal source of weakness, with sales falling to $40,601 million from $41,289 million, a decline of 1.7%. Within that portfolio, Singulair sales dropped by $1,626 million to $3,853 million, or 29.7%. That product-level decline exceeded the overall pharmaceutical sales reduction, highlighting the importance of offsets elsewhere in the portfolio.\n\nJanuvia provided a meaningful counterweight, increasing sales by 22.9% to $4,086 million, while Gardasil grew 34.9% to $1,631 million. Outside pharmaceuticals, animal health sales rose 4.5% to $3,399 million, and consumer care increased 6.1% to $1,952 million. Overall, the figures show growth across several businesses and key products, but these gains were insufficient to prevent a modest contraction in consolidated sales.",
+    "base_uid": "gpt-6-astra|MRK/2013/page_3.pdf-2|3",
+    "swapped_from": 47267.0,
+    "swapped_to": 40601.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|AMAT/2018/page_33.pdf-2|5",
+    "writer": "gpt-6-sol",
+    "id": "AMAT/2018/page_33.pdf-2",
+    "claim": {
+      "claim_text": "a 198.3% return",
+      "value": 71.11,
+      "unit": "percent",
+      "scale": "percent",
+      "period": null,
+      "line_item": "comparable $100 investment in the S&P 500 Index return",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "198.27",
+        "100"
+      ]
+    },
+    "commentary": "A $100 investment in Applied Materials on October 27, 2013, would have been worth $198.27 on October 28, 2018, assuming dividends were reinvested. Selling then would have produced a $98.27 gain and a five-year return on investment, or ROI, of 98.27%. This is a cumulative total return, not an annualized figure.\n\nApplied outperformed the S&P 500 Index, whose comparable $100 investment grew to $171.11, a 71.11% return. Applied’s advantage was 27.16 percentage points. It lagged the RDG Semiconductor Composite Index, however: that investment finished at $221.61, a 121.61% return. Applied’s path was uneven. Its investment value reached $343.16 on October 29, 2017, before falling to $198.27 at the end of the five-year period. That decline underscores how much the exit date matters when assessing the return.",
+    "base_uid": "gpt-6-sol|AMAT/2018/page_33.pdf-2|5",
+    "swapped_from": 171.11,
+    "swapped_to": 198.27
+  },
+  {
+    "uid": "entswap|gpt-6-astra|C/2015/page_96.pdf-3|0",
+    "writer": "gpt-6-astra",
+    "id": "C/2015/page_96.pdf-3",
+    "claim": {
+      "claim_text": "Citi's net outflows decreased by $412.6 billion from December 31, 2014 to December 31, 2015",
+      "value": 32.1,
+      "unit": "USD",
+      "scale": "billion",
+      "period": "December 31, 2014 to December 31, 2015",
+      "line_item": "net outflows",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "412.6",
+        "336.5"
+      ]
+    },
+    "commentary": "Citi’s net outflows decreased by $32.1 billion from December 31, 2014 to December 31, 2015, falling from $368.6 billion to $336.5 billion. This reduction helped preserve liquidity coverage despite a smaller stock of high-quality liquid assets (HQLA). HQLA declined by $34.1 billion over the same period, from $412.6 billion to $378.5 billion, leaving the liquidity coverage ratio unchanged at 112%.\n\nThe absolute liquidity cushion nevertheless narrowed: HQLA in excess of net outflows fell from $44.0 billion to $42.0 billion, a $2.0 billion decrease. Sequentially, net outflows declined by $19.1 billion from September 30, 2015, while HQLA decreased by $20.4 billion, again leaving the reported coverage ratio unchanged.\n\nThe excerpt attributes the reduction in net outflows to lower long-term debt and short-term borrowings. Overall, Citi maintained stable proportional coverage of stressed liquidity needs, although the smaller dollar surplus indicates a modest reduction in its absolute liquidity buffer.",
+    "base_uid": "gpt-6-astra|C/2015/page_96.pdf-3|0",
+    "swapped_from": 368.6,
+    "swapped_to": 412.6
+  },
+  {
+    "uid": "entswap|gpt-6-sol|GS/2015/page_188.pdf-3|3",
+    "writer": "gpt-6-sol",
+    "id": "GS/2015/page_188.pdf-3",
+    "claim": {
+      "claim_text": "the remaining $1160,415 million was scheduled for 2016 through 2020",
+      "value": 1415,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2016 through 2020",
+      "line_item": "remaining future minimum rental payments",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "1160.0",
+        "1160"
+      ]
+    },
+    "commentary": "As of December 2015, $1,160 million of Goldman Sachs’ $2,575 million in future minimum rental payments was due in 2021 and thereafter, representing approximately 45.0% of the total. This substantial longer-dated portion reflects office leases with expiration dates extending through 2069. The remaining $1,415 million was scheduled for 2016 through 2020, with annual payments declining from $317 million in 2016 to $226 million in 2020.\n\nThese commitments are stated net of minimum sublease rentals and therefore describe the firm’s scheduled lease obligations rather than its annual rent expense. Rent charged to operating expense was $249 million in 2015, down from $309 million in 2014. The distinction matters because the payment schedule spans future periods, while operating expense reflects rent charged in a single year. The sizable amount due after 2020 indicates that office occupancy remains a meaningful long-term commitment despite the decline in near-term scheduled payments.",
+    "base_uid": "gpt-6-sol|GS/2015/page_188.pdf-3|3",
+    "swapped_from": 2575.0,
+    "swapped_to": 1160.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|CMCSA/2008/page_36.pdf-3|0",
+    "writer": "gpt-6-astra",
+    "id": "CMCSA/2008/page_36.pdf-3",
+    "claim": {
+      "claim_text": "Customer premises equipment accounted for approximately 906% of reported cable-segment capital expenditures in 2006.",
+      "value": 54.7,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2006",
+      "line_item": "reported cable-segment capital expenditures",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "906.0",
+        "total capital expenditures of $4,244 million"
+      ]
+    },
+    "commentary": "Customer premises equipment accounted for approximately 54.7% of reported cable-segment capital expenditures in 2006, calculated by dividing CPE spending of $2,321 million by total capital expenditures of $4,244 million. This indicates that connecting and equipping customers represented the majority of the segment’s reported investment. CPE includes set-top boxes, modems and the materials and labor required for installation.\n\nScalable infrastructure was another significant investment category, totaling $906 million in 2006, or approximately 21.3% of the reported total. This spending supported customer growth, service enhancements and network capabilities.\n\nIn 2008, CPE expenditure was $3,147 million, broadly unchanged from $3,164 million in 2007. By contrast, total cable capital expenditures declined from $5,993 million to $5,545 million, a reduction of approximately 7.5%, highlighting the relative resilience of customer-equipment investment.\n\nThe requested percentage uses the table’s stated total; the listed 2006 business-services figure creates an inconsistency between that total and the sum of the category amounts.",
+    "base_uid": "gpt-6-astra|CMCSA/2008/page_36.pdf-3|0",
+    "swapped_from": 2321.0,
+    "swapped_to": 906.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|MAS/2017/page_27.pdf-2|1",
+    "writer": "gpt-6-astra",
+    "id": "MAS/2017/page_27.pdf-2",
+    "claim": {
+      "claim_text": "compared with 214.6% for the S&P 500 Index",
+      "value": 106.49,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "five-year period ended December 31, 2017",
+      "line_item": "cumulative total shareholder return of the S&P 500 Index",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "214.55",
+        "100"
+      ]
+    },
+    "commentary": "Masco common stock delivered a cumulative total shareholder return of 218.46% over the five-year period ended December 31, 2017, compared with 106.49% for the S&P 500 Index. Masco therefore outperformed the benchmark by 111.97 percentage points. These returns reflect the excerpt’s assumption of an initial $100 investment on December 31, 2012, with dividends reinvested: the investment grew to $318.46 in Masco versus $206.49 in the S&P 500.\n\nThe outperformance also extended to the sector benchmarks. The S&P Industrials Index finished at $214.55, implying a cumulative return of 114.55%, while the S&P Consumer Durables & Apparel Index reached $164.39, representing a 64.39% return. Masco’s ending investment value thus substantially exceeded both sector comparators. Its performance strengthened notably in the final year, with the investment value rising from $227.08 in 2016 to $318.46 in 2017, a gain of approximately 40.24%. Overall, the table shows substantial historical total-return outperformance against both the broad market and the selected sector indices.",
+    "base_uid": "gpt-6-astra|MAS/2017/page_27.pdf-2|1",
+    "swapped_from": 206.49,
+    "swapped_to": 214.55
+  },
+  {
+    "uid": "entswap|gpt-6-astra|MKTX/2012/page_42.pdf-3|9",
+    "writer": "gpt-6-astra",
+    "id": "MKTX/2012/page_42.pdf-3",
+    "claim": {
+      "claim_text": "Gain of $34 in the high versus the final quarter of 2011",
+      "value": 6.63,
+      "unit": "USD",
+      "scale": "none",
+      "period": null,
+      "line_item": "gain in trading ceiling",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "34.0",
+        "$31.16"
+      ]
+    },
+    "commentary": "MKTX’s lowest closing price rose from $19.78 in 2011 to $29.26 in the quarter ended March 31, 2012, an increase of $9.48, or approximately 47.9%. This comparison uses the lowest price across all quarters of 2011. If the intended comparison is instead with the final quarter of 2011, when the low was $24.57, the increase was $4.69, or approximately 19.1%.\n\nThe stronger price floor coincided with a higher trading ceiling: the first-quarter 2012 high reached $37.79, compared with $31.16 in the final quarter of 2011, a gain of $6.63. However, the improvement was not sustained uniformly, as the low subsequently fell to $26.22 in the second quarter of 2012. Shareholder distributions also increased, with quarterly cash dividends of $0.11 per share in 2012 versus $0.09 in 2011. Overall, the excerpt indicates a substantial early-year share-price advance, followed by a retracement, alongside higher regular cash returns to shareholders.",
+    "base_uid": "gpt-6-astra|MKTX/2012/page_42.pdf-3|9",
+    "swapped_from": 37.79,
+    "swapped_to": 34.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|FIS/2017/page_64.pdf-2|0",
+    "writer": "gpt-6-sol",
+    "id": "FIS/2017/page_64.pdf-2",
+    "claim": {
+      "claim_text": "The euro would account for approximately 32% of the total modeled increase or decrease in 2016 reported revenue",
+      "value": 29.5,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2016",
+      "line_item": "euro share of total modeled increase or decrease in 2016 reported revenue",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "32.0",
+        "$129 million total increase or decrease"
+      ]
+    },
+    "commentary": "The euro would account for approximately 29.5% of the total modeled increase or decrease in 2016 reported revenue: $38 million of the $129 million total under the excerpt’s assumed simultaneous 10% exchange-rate move. That makes the euro the second-largest of the four listed currency exposures, behind pound sterling at $47 million and ahead of the Brazilian real at $32 million.\n\nThe modeled sensitivity should not be confused with the actual currency impact. The company reported $1,909 million of revenue denominated in currencies other than the U.S. dollar in 2016, while changes in the dollar versus the preceding year had an unfavorable $100 million effect on revenue and an unfavorable $10 million effect on net earnings. Although exchange-rate movements affect reported results, the company notes that its international revenues and expenses are generally denominated in local currencies, reducing its economic exposure in those markets.",
+    "base_uid": "gpt-6-sol|FIS/2017/page_64.pdf-2|0",
+    "swapped_from": 38.0,
+    "swapped_to": 32.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|JKHY/2017/page_26.pdf-3|6",
+    "writer": "gpt-6-astra",
+    "id": "JKHY/2017/page_26.pdf-3",
+    "claim": {
+      "claim_text": "equivalent to a cumulative gain of 203.9%",
+      "value": 95.72,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2015",
+      "line_item": "jkhy",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "203.87",
+        "100.00"
+      ]
+    },
+    "commentary": "The peer group’s 2015 cumulative total-return value was 203.87, meaning the assumed $100 investment had grown to $203.87 with dividends reinvested. This represents a cumulative gain of 103.87% from June 30, 2012, rather than a single-year percentage return. Relative to its 2014 value of 161.90, the peer group delivered a 2015 annual return of approximately 25.92%.\n\nThe peer group led both comparison benchmarks in 2015. Jack Henry & Associates recorded a total-return value of 195.72, equivalent to a cumulative gain of 95.72%, while the S&P 500 reached 161.43, representing a 61.43% gain. The peer group therefore exceeded Jack Henry’s cumulative return by 8.15 percentage points.\n\nThat leadership did not persist through the end of the comparison period. By June 30, 2017, Jack Henry’s investment value had reached 322.60, ahead of the peer group’s 271.10 and the S&P 500’s 197.92, demonstrating stronger cumulative shareholder returns over the full period.",
+    "base_uid": "gpt-6-astra|JKHY/2017/page_26.pdf-3|6",
+    "swapped_from": 195.72,
+    "swapped_to": 203.87
+  },
+  {
+    "uid": "entswap|gpt-6-astra|DXC/2018/page_56.pdf-1|0",
+    "writer": "gpt-6-astra",
+    "id": "DXC/2018/page_56.pdf-1",
+    "claim": {
+      "claim_text": "costs of services, excluding depreciation and amortization and restructuring costs, represented approximately 2010% of total costs and expenses",
+      "value": 78.4,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "fiscal 2018",
+      "line_item": "costs of services, excluding depreciation and amortization and restructuring costs, as a percentage of total costs and expenses",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "2010.0",
+        "$22,885 million"
+      ]
+    },
+    "commentary": "In fiscal 2018, costs of services, excluding depreciation and amortization and restructuring costs, represented approximately 78.4% of total costs and expenses, calculated as $17,944 million divided by $22,885 million. This establishes service delivery as the dominant component of the company’s expense base.\n\nOther significant expenses included selling, general and administrative costs of $2,010 million, also excluding depreciation and amortization and restructuring, and depreciation and amortization of $1,964 million. Restructuring costs totaled $803 million, reflecting the significance of the company’s operational changes.\n\nThe increase in service costs was driven by the HPES merger, partly offset by labor and real estate savings. Management reduced the labor base by approximately 13%, while fiscal 2018 service costs also benefited from $192 million of pension and OPEB actuarial and settlement gains. These gains matter when assessing underlying cost performance. Historical comparisons require caution because fiscal 2017 and fiscal 2016 expenses cover CSC only and are not directly comparable with fiscal 2018.",
+    "base_uid": "gpt-6-astra|DXC/2018/page_56.pdf-1|0",
+    "swapped_from": 17944.0,
+    "swapped_to": 2010.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|CB/2010/page_103.pdf-2|0",
+    "writer": "gpt-6-astra",
+    "id": "CB/2010/page_103.pdf-2",
+    "claim": {
+      "claim_text": "The treasury balance increased by approximately 2015% in 2010",
+      "value": 0.34,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2010",
+      "line_item": "treasury balance",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "2015.0",
+        "$2,068 million"
+      ]
+    },
+    "commentary": "The treasury balance increased by approximately 0.34% in 2010, rising from $2,068 million to $2,075 million. This represents a $7 million increase divided by the prior-year balance of $2,068 million. The comparison follows the excerpt’s stated year-end sequence, despite the table’s duplicated column heading.\n\nTreasury holdings were effectively stable relative to the broader portfolio: their reported allocation declined from 5% to 4%. Total fixed maturities and short-term investments increased by $4,230 million, or approximately 9.45%, to $48,983 million, substantially outpacing treasury growth. Corporate and asset-backed securities were a notable contributor, increasing by $2,363 million to $15,900 million, while their portfolio share rose from 30% to 33%.\n\nThe credit mix also shifted. AAA-rated holdings increased from $22,884 million to $23,718 million, but their reported share fell from 51% to 48%. Overall, the portfolio expanded meaningfully, while treasury and AAA allocations declined as proportions of the total.",
+    "base_uid": "gpt-6-astra|CB/2010/page_103.pdf-2|0",
+    "swapped_from": 2075.0,
+    "swapped_to": 2015.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|JPM/2015/page_82.pdf-2|0",
+    "writer": "gpt-6-sol",
+    "id": "JPM/2015/page_82.pdf-2",
+    "claim": {
+      "claim_text": "Net interest income accounted for approximately 5.003e+04% of JPMorgan Chase's total net revenue in 2015",
+      "value": 46.5,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2015",
+      "line_item": "net interest income as a share of total net revenue",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "50033.0",
+        "93543"
+      ]
+    },
+    "commentary": "Net interest income accounted for approximately 46.5% of JPMorgan Chase’s total net revenue in 2015, based on $43,510 million of net interest income and $93,543 million of total net revenue. Net interest income was broadly stable, declining $124 million from 2014, as higher average loan balances and lower deposit interest expense offset lower loan yields and weaker investment securities income.\n\nThe larger pressure came from noninterest revenue, which fell $1,445 million to $50,033 million. Mortgage fees and related income declined $1,050 million to $2,513 million, reflecting lower servicing and net production revenue. Investment banking fees provided a partial offset, rising $209 million to $6,751 million on higher advisory fees. Overall, total net revenue decreased $1,569 million from 2014. The mix suggests that the firm’s relatively steady net interest income helped cushion, but did not prevent, the decline in consolidated revenue.",
+    "base_uid": "gpt-6-sol|JPM/2015/page_82.pdf-2|0",
+    "swapped_from": 43510.0,
+    "swapped_to": 50033.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|MRO/2006/page_93.pdf-2|2",
+    "writer": "gpt-6-sol",
+    "id": "MRO/2006/page_93.pdf-2",
+    "claim": {
+      "claim_text": "an increase of $527 million",
+      "value": 184,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "increase in unaudited pro forma liability for asset retirement obligations",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "527.0",
+        "527"
+      ]
+    },
+    "commentary": "No. Marathon’s unaudited pro forma liability for asset retirement obligations was $527 million at December 31, 2004, compared with $711 million at December 31, 2005, an increase of $184 million. These figures show what the total liability would have been if FIN No. 47 had applied throughout the periods presented; they are not separate amounts attributable solely to FIN No. 47.\n\nThe pro forma liability was $438 million at December 31, 2003, so it had also risen by $89 million during 2004. Marathon adopted FIN No. 47 on December 31, 2005. At adoption, it reported a $41 million increase in total liabilities and a $22 million increase in total assets, alongside a $19 million charge net of $12 million in taxes. Management said applying the interpretation throughout 2005 and 2004 would not have made pro forma net income or earnings per share significantly different from reported amounts.",
+    "base_uid": "gpt-6-sol|MRO/2006/page_93.pdf-2|2",
+    "swapped_from": 711.0,
+    "swapped_to": 527.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|UPS/2010/page_52.pdf-1|2",
+    "writer": "gpt-6-sol",
+    "id": "UPS/2010/page_52.pdf-1",
+    "claim": {
+      "claim_text": "approximately 67% is due in 2012",
+      "value": 5.7,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2012",
+      "line_item": "share of total expected outflows due in 2012",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "67.0",
+        "$23,556 million in total expected outflows"
+      ]
+    },
+    "commentary": "As of December 31, 2010, the table reports $1,334 million of contractual cash outflows due in 2012 against $23,556 million in total expected outflows. On that basis, **approximately 5.7%** is due in 2012.\n\nThe reported annual totals also show $2,944 million due in 2011 and $3,515 million due in 2013, while $12,884 million is scheduled for after 2016. This later-dated amount is significant for assessing the timing of cash demands, although management says it intends to meet the obligations through operating cash flow. Pension contributions add uncertainty because actual requirements could differ materially from the estimates.\n\nThe 2012 percentage warrants caution: the table lists $2,014 million of debt principal due that year, which alone exceeds the reported 2012 total of $1,334 million. The annual total and its underlying entries therefore need reconciliation.",
+    "base_uid": "gpt-6-sol|UPS/2010/page_52.pdf-1|2",
+    "swapped_from": 1334.0,
+    "swapped_to": 67.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|ABMD/2012/page_41.pdf-4|0",
+    "writer": "gpt-6-astra",
+    "id": "ABMD/2012/page_41.pdf-4",
+    "claim": {
+      "claim_text": "An investment in the Nasdaq Composite Index from March 77.93, 2007 to March 31, 2010 generated a cumulative return on investment of negative 0.98%.",
+      "value": -0.98,
+      "unit": "%",
+      "scale": "percent",
+      "period": "March 31, 2007 to March 31, 2010",
+      "line_item": "cumulative return on investment",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "77.93",
+        "$100"
+      ]
+    },
+    "commentary": "An investment in the Nasdaq Composite Index from March 31, 2007 to March 31, 2010 generated a cumulative return on investment of negative 0.98%. The excerpt’s assumed $100 investment ended at $99.02, so ROI is calculated as ($99.02 minus $100) divided by $100. This total-return comparison assumes reinvestment of all dividends; the result is cumulative, not annualized.\n\nThe endpoint masks a substantial interim decline and recovery. The Nasdaq investment fell to $63.12 by March 31, 2009, representing a 36.88% loss from its initial value, before recovering to nearly its starting level by March 2010.\n\nRelative performance also matters. Over the same March 2007–March 2010 period, Abiomed’s investment value declined from $100 to $75.55, a negative 24.45% return, while the medical-equipment peer index finished at $77.93, a negative 22.07% return. Thus, the Nasdaq outperformed Abiomed by 23.47 percentage points and the peer index by 21.09 percentage points, despite delivering a modest absolute loss.",
+    "base_uid": "gpt-6-astra|ABMD/2012/page_41.pdf-4|0",
+    "swapped_from": 99.02,
+    "swapped_to": 77.93
+  },
+  {
+    "uid": "entswap|gpt-6-sol|SLG/2011/page_91.pdf-5|1",
+    "writer": "gpt-6-sol",
+    "id": "SLG/2011/page_91.pdf-5",
+    "claim": {
+      "claim_text": "restricted shares vested represented approximately 2.728e+06% of the 2,330,532-share balance at the beginning of the year",
+      "value": 6.6,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2010",
+      "line_item": "restricted shares vested as a percentage of the balance at the beginning of the year",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "2728290.0",
+        "2330532"
+      ]
+    },
+    "commentary": "In 2010, 153,644 restricted shares vested, representing approximately 6.6% of the 2,330,532-share balance at the beginning of the year. The company granted 400,925 restricted shares and reported 3,167 cancellations, bringing the year-end balance to 2,728,290 shares, an increase of 397,758 shares from the beginning of the year. Vesting activity was lower than the 420,050 shares reported for 2009 but higher than the 66,299 shares reported for 2011. The fair value of restricted stock that vested in 2010 was $16.6 million, compared with $28.0 million in 2009 and $4.3 million in 2011. Compensation expense recorded in 2010 was $15,327,206, rising to $17,365,401 in 2011. Together, these figures show a growing restricted-stock balance in 2010 even as the number of shares vesting declined from the prior year.",
+    "base_uid": "gpt-6-sol|SLG/2011/page_91.pdf-5|1",
+    "swapped_from": 153644.0,
+    "swapped_to": 2728290.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|CDNS/2015/page_30.pdf-3|12",
+    "writer": "gpt-6-astra",
+    "id": "CDNS/2015/page_30.pdf-3",
+    "claim": {
+      "claim_text": "a spread of $196.8",
+      "value": 35.72,
+      "unit": "USD",
+      "scale": "none",
+      "period": "12/28/2013",
+      "line_item": "spread",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "196.83",
+        "196.83"
+      ]
+    },
+    "commentary": "Cadence Design Systems outperformed the Nasdaq Composite by 90.62 percentage points in cumulative five-year total stockholder return for the period ended January 3, 2015. Cadence’s investment value rose from $100.00 to $314.36, implying a cumulative return of 214.36%, while the Nasdaq investment increased from $100.00 to $223.74, generating a 123.74% return. The difference is therefore a percentage-point spread, rather than a relative percentage gain.\n\nPerformance was also strong against the S&P 400 Information Technology Index, which finished at $187.84 and delivered an 87.84% cumulative return. Cadence exceeded that benchmark by 126.52 percentage points. Its lead over the Nasdaq also widened substantially from the December 28, 2013 comparison, when the respective investment values were $232.55 and $196.83, a spread of $35.72.\n\nThese comparisons include reinvested dividends and reflect the excerpt’s fiscal-year and calendar-index measurement conventions. The historical outperformance does not necessarily indicate future stock price performance.",
+    "base_uid": "gpt-6-astra|CDNS/2015/page_30.pdf-3|12",
+    "swapped_from": 232.55,
+    "swapped_to": 196.83
+  },
+  {
+    "uid": "entswap|gpt-6-sol|HIG/2004/page_140.pdf-2|2",
+    "writer": "gpt-6-sol",
+    "id": "HIG/2004/page_140.pdf-2",
+    "claim": {
+      "claim_text": "The total effect across those two measures was a $-54 increase",
+      "value": 324,
+      "unit": "$",
+      "scale": "none",
+      "period": null,
+      "line_item": "total effect across those two measures",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "sum",
+      "operands": [
+        "-54.0",
+        "294"
+      ]
+    },
+    "commentary": "At the initial application of SOP 03-1 on January 1, 2004, reclassifying certain separate accounts to the general account increased net income by $30 and other comprehensive income by $294. The total effect across those two measures was a $324 increase. That is distinct from the overall adoption impact: across all components, net income fell by $23 while other comprehensive income rose by $292, for a combined increase of $269.\n\nThe difference reflects, in large part, the establishment of GMDB and other benefit reserves for annuity contracts, which reduced net income by $54 and more than offset the reclassification’s earnings benefit. The “other” component added $1 to net income but reduced other comprehensive income by $2. The excerpt states that the initial adoption impacts are presented net of an income tax benefit of $12. Overall, the reclassification’s largest effect was on other comprehensive income, while reserve establishment drove the decline in net income.",
+    "base_uid": "gpt-6-sol|HIG/2004/page_140.pdf-2|2",
+    "swapped_from": 30.0,
+    "swapped_to": -54.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|FIS/2016/page_31.pdf-1|9",
+    "writer": "gpt-6-astra",
+    "id": "FIS/2016/page_31.pdf-1",
+    "claim": {
+      "claim_text": "FIS exceeded the S&P 153.6 benchmark by 113.63 percentage points",
+      "value": 113.63,
+      "unit": "percentage points",
+      "scale": null,
+      "period": null,
+      "line_item": "FIS excess return versus S&P 500",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "153.58",
+        "98.18"
+      ]
+    },
+    "commentary": "Fidelity National Information Services, Inc. delivered a cumulative five-year total shareholder return of 211.81% for the period ending December 2016. The performance table shows that a $100 investment at December 31, 2011 grew to $311.81 by December 31, 2016, with all dividends reinvested. The ending investment value therefore represents a gain of 211.81%, rather than a return of 311.81%.\n\nFIS substantially outperformed both benchmarks over the period. The S&P 500 investment reached $198.18, equivalent to a 98.18% cumulative return, while the S&P Supercap Data Processing & Outsourced Services investment reached $267.14, implying a 167.14% return. FIS consequently exceeded these benchmarks by 113.63 and 44.67 percentage points, respectively.\n\nPerformance also strengthened in the final year: FIS’s investment value rose from $246.21 in December 2015 to $311.81 in December 2016, a gain of approximately 26.64%. The excerpt reports no share repurchases in 2016 and cautions that historical stock performance is not necessarily indicative of future results.",
+    "base_uid": "gpt-6-astra|FIS/2016/page_31.pdf-1|9",
+    "swapped_from": 211.81,
+    "swapped_to": 153.58
+  },
+  {
+    "uid": "entswap|gpt-6-astra|BLK/2014/page_120.pdf-1|3",
+    "writer": "gpt-6-astra",
+    "id": "BLK/2014/page_120.pdf-1",
+    "claim": {
+      "claim_text": "The remaining $613 million falls due from 2015 through 2019",
+      "value": 565,
+      "unit": "USD million",
+      "scale": "million",
+      "period": null,
+      "line_item": "remaining commitments due from 2015 through 2019",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "613.0",
+        "thereafter $613 million"
+      ]
+    },
+    "commentary": "BlackRock’s operating lease commitments are weighted toward the longer term: approximately 52.0% are due after 2019, calculated as $613 million of “thereafter” commitments divided by the $1,178 million total. The remaining $565 million falls due from 2015 through 2019. This distribution indicates a substantial ongoing occupancy obligation, consistent with office lease agreements extending through 2035.\n\nNear-term lease payments are relatively steady, with $126 million due in 2015, followed by annual commitments ranging from $105 million to $112 million through 2019. Reported rent and certain office equipment expense was $132 million in 2014, providing context for the scale of these contractual payments, although the expense measure is not identical to minimum lease commitments.\n\nBeyond leases, BlackRock disclosed $161 million of investment capital commitments and approximately $35 million of additional contingent fund commitments. Their generally uncertain timing and callable-on-demand nature add liquidity-planning considerations beyond the scheduled lease obligations.",
+    "base_uid": "gpt-6-astra|BLK/2014/page_120.pdf-1|3",
+    "swapped_from": 1178.0,
+    "swapped_to": 613.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|AES/2001/page_33.pdf-1|6",
+    "writer": "gpt-6-astra",
+    "id": "AES/2001/page_33.pdf-1",
+    "claim": {
+      "claim_text": "a spread of $70.25",
+      "value": 27.81,
+      "unit": "USD",
+      "scale": "none",
+      "period": "2000 first quarter",
+      "line_item": "spread",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "70.25",
+        "45.00"
+      ]
+    },
+    "commentary": "AES’s common stock traded between a high of $17.80 and a low of $11.60 in the fourth quarter of 2001, resulting in a high-to-low difference of $6.20 per share. This was a substantially narrower trading range than in the third quarter of 2001, when the high of $44.50 and low of $12.00 produced a $32.50 spread. However, the narrowing reflected a sharp decline in the quarterly high rather than an improvement in the low, which slipped from $12.00 to $11.60.\n\nThe year-earlier comparison also highlights the deterioration in the share-price range. In the fourth quarter of 2000, AES recorded a high of $72.81 and a low of $45.00, a spread of $27.81. Separately, the excerpt identifies an $850 million corporate revolving loan and letters of credit facility whose terms, alongside other bank agreements, limited cash dividends. These restrictions are relevant to shareholders assessing potential cash distributions alongside the stock’s price performance.",
+    "base_uid": "gpt-6-astra|AES/2001/page_33.pdf-1|6",
+    "swapped_from": 72.81,
+    "swapped_to": 70.25
+  },
+  {
+    "uid": "entswap|gpt-6-sol|UPS/2016/page_114.pdf-1|13",
+    "writer": "gpt-6-sol",
+    "id": "UPS/2016/page_114.pdf-1",
+    "claim": {
+      "claim_text": "total property, plant and equipment subject to capital leases declined by $-896 million",
+      "value": 68,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2016 vs 2015",
+      "line_item": "total property, plant and equipment subject to capital leases",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "-896.0",
+        "1721"
+      ]
+    },
+    "commentary": "The excerpt reports the value of vehicles subject to capital leases, not a vehicle count. On that basis, vehicles declined by $6 million, from $74 million in 2015 to $68 million in 2016. The decline was part of a broader reduction in leased property, plant and equipment. Aircraft increased by $2 million, from $2,289 million to $2,291 million, while buildings decreased by $17 million, from $207 million to $190 million. Across those asset categories, recorded values fell by $21 million. Accumulated amortization also increased by $47 million, from $849 million to $896 million. As a result, total property, plant and equipment subject to capital leases declined by $68 million, from $1,721 million in 2015 to $1,653 million in 2016. The excerpt does not establish how many vehicles the company held in either year.",
+    "base_uid": "gpt-6-sol|UPS/2016/page_114.pdf-1|13",
+    "swapped_from": 1653.0,
+    "swapped_to": -896.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|GS/2017/page_179.pdf-3|2",
+    "writer": "gpt-6-sol",
+    "id": "GS/2017/page_179.pdf-3",
+    "claim": {
+      "claim_text": "The difference was 231.9 million shares",
+      "value": 24.4,
+      "unit": "shares",
+      "scale": "million",
+      "period": "2017",
+      "line_item": "difference between repurchased shares and cancelled options",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "231.87",
+        "4.6 million stock options cancelled"
+      ]
+    },
+    "commentary": "No. Goldman Sachs cancelled 4.6 million stock options during 2017, well below the 29.0 million common shares it repurchased. The difference was 24.4 million shares, so option cancellations should not be mistaken for the larger open-market repurchase activity.\n\nThe firm spent $6.72 billion on common share repurchases during the year, at an average cost of $231.87 per share. Although it bought fewer shares than the 36.6 million repurchased in 2016, its total repurchase cost rose from $6.07 billion, reflecting the higher average purchase price. Separately, the firm cancelled 8.1 million restricted stock units with a total value of $1.94 billion in 2017. Those cancellations, like the option cancellations, occurred under share-based compensation plans to address employee tax withholding requirements or option exercise prices, rather than under the common share repurchase program. Dividends declared per common share also increased to $2.90 from $2.60 in 2016.",
+    "base_uid": "gpt-6-sol|GS/2017/page_179.pdf-3|2",
+    "swapped_from": 29.0,
+    "swapped_to": 231.87
+  },
+  {
+    "uid": "entswap|gpt-6-astra|AES/2001/page_33.pdf-1|1",
+    "writer": "gpt-6-astra",
+    "id": "AES/2001/page_33.pdf-1",
+    "claim": {
+      "claim_text": "resulting in a high-to-low difference of $44.5 per share",
+      "value": 6.2,
+      "unit": "USD per share",
+      "scale": "none",
+      "period": "2001 fourth quarter",
+      "line_item": "high-to-low difference",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "44.5",
+        "11.60"
+      ]
+    },
+    "commentary": "AES’s common stock traded between a high of $17.80 and a low of $11.60 in the fourth quarter of 2001, resulting in a high-to-low difference of $6.20 per share. This was a substantially narrower trading range than in the third quarter of 2001, when the high of $44.50 and low of $12.00 produced a $32.50 spread. However, the narrowing reflected a sharp decline in the quarterly high rather than an improvement in the low, which slipped from $12.00 to $11.60.\n\nThe year-earlier comparison also highlights the deterioration in the share-price range. In the fourth quarter of 2000, AES recorded a high of $72.81 and a low of $45.00, a spread of $27.81. Separately, the excerpt identifies an $850 million corporate revolving loan and letters of credit facility whose terms, alongside other bank agreements, limited cash dividends. These restrictions are relevant to shareholders assessing potential cash distributions alongside the stock’s price performance.",
+    "base_uid": "gpt-6-astra|AES/2001/page_33.pdf-1|1",
+    "swapped_from": 17.8,
+    "swapped_to": 44.5
+  },
+  {
+    "uid": "entswap|gpt-6-astra|GS/2012/page_189.pdf-4|6",
+    "writer": "gpt-6-astra",
+    "id": "GS/2012/page_189.pdf-4",
+    "claim": {
+      "claim_text": "Tier 39 capital gain of $1,453 million",
+      "value": 1453,
+      "unit": "USD",
+      "scale": "million",
+      "period": "december 2011 to december 2012",
+      "line_item": "Tier 1 capital",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "39.0",
+        "$19,251 million"
+      ]
+    },
+    "commentary": "GS Bank USA’s risk-weighted assets declined 2.80% between December 2011 and December 2012, falling from $112,824 million to $109,669 million. The $3,155 million reduction, alongside higher capital, strengthened its reported risk-based capital ratios.\n\nTier 1 capital increased to $20,704 million from $19,251 million, a gain of $1,453 million. Total capital rose to $20,743 million from $19,257 million. Both the Tier 1 and total capital ratios improved to 18.9% from 17.1%, an increase of 1.8 percentage points. These ratios remained comfortably above the bank’s agreed minimum requirements of 8% and 11%, respectively.\n\nThe leverage measure moved in the opposite direction: the Tier 1 leverage ratio declined to 17.6% from 18.5%, although it remained well above the agreed 6% minimum. Overall, the figures indicate stronger risk-based capitalization, but the revised market risk framework implemented in January 2013 increased regulatory capital requirements, creating a prospective constraint on reported capital ratios.",
+    "base_uid": "gpt-6-astra|GS/2012/page_189.pdf-4|6",
+    "swapped_from": 20704.0,
+    "swapped_to": 39.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|PNC/2014/page_111.pdf-2|9",
+    "writer": "gpt-6-sol",
+    "id": "PNC/2014/page_111.pdf-2",
+    "claim": {
+      "claim_text": "Visa fell $81 million to $155 million",
+      "value": 81,
+      "unit": "USD",
+      "scale": "million",
+      "period": "december 312014",
+      "line_item": "visa",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "155.0",
+        "$158 million"
+      ]
+    },
+    "commentary": "Equity investment balances included unfunded commitments of $717 million at December 31, 2014, a decrease of $85 million from $802 million at December 31, 2013. These commitments relate to tax credit investments and are included in other liabilities on the balance sheet.\n\nTotal equity investments rose $168 million, from $10,560 million to $10,728 million. BlackRock was the largest contributor to that increase: its balance grew $325 million to $6,265 million, more than offsetting declines in several other categories. Private equity decreased $41 million to $1,615 million, while Visa fell $81 million to $77 million. Tax credit investments increased $44 million to $2,616 million, although the prior-year amount was updated for an accounting-standard adoption. Overall, the decline in unfunded commitments contrasts with the modest rise in total equity investments, indicating that the portfolio’s components moved in different directions.",
+    "base_uid": "gpt-6-sol|PNC/2014/page_111.pdf-2|9",
+    "swapped_from": 77.0,
+    "swapped_to": 155.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|CB/2008/page_229.pdf-3|5",
+    "writer": "gpt-6-astra",
+    "id": "CB/2008/page_229.pdf-3",
+    "claim": {
+      "claim_text": "implied a ratio of approximately 873%",
+      "value": 17.89,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2007",
+      "line_item": "ratio",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "873.0",
+        "statutory capital and surplus 8579"
+      ]
+    },
+    "commentary": "ACE’s Bermuda subsidiaries recorded a net income-to-capital ratio of approximately 9.77% in 2008, calculated by dividing statutory net income of $684 million by year-end statutory capital and surplus of $7,001 million. This measures earnings relative to closing statutory capital, rather than average capital.\n\nProfitability weakened materially against 2007, when statutory net income of $1,535 million and capital and surplus of $8,579 million implied a ratio of approximately 17.89%. Net income declined by $851 million, or 55.4%, while capital and surplus fell by $1,578 million, or 18.4%. The sharper contraction in earnings explains the deterioration in the ratio despite the smaller capital base.\n\nFrom a capital-distribution perspective, the excerpt states that Bermuda subsidiaries faced no statutory restrictions on dividends from retained earnings because share capital and additional paid-in capital satisfied minimum statutory requirements. That flexibility is relevant, although it does not offset the weaker earnings performance.",
+    "base_uid": "gpt-6-astra|CB/2008/page_229.pdf-3|5",
+    "swapped_from": 1535.0,
+    "swapped_to": 873.0
+  },
+  {
+    "uid": "entswap|gpt-6-astra|MO/2014/page_62.pdf-4|3",
+    "writer": "gpt-6-astra",
+    "id": "MO/2014/page_62.pdf-4",
+    "claim": {
+      "claim_text": "The $1978 million increase in net earnings attributable to the company",
+      "value": 535,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2014",
+      "line_item": "increase in net earnings attributable to the company",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "1978.0",
+        "$4,535 million"
+      ]
+    },
+    "commentary": "Altria Group Inc.’s net earnings attributable to the company grew 11.8% in 2014, rising to $5,070 million from $4,535 million in 2013. The $535 million increase, divided by the prior-year earnings base, indicates solid growth in reported profitability.\n\nEarnings available for basic and diluted EPS increased to $5,058 million from $4,523 million, also a gain of $535 million. The deduction for distributed and undistributed earnings attributable to unvested restricted and deferred shares remained unchanged at $12 million, so it did not affect the year-over-year dollar increase in the EPS earnings numerator.\n\nWeighted-average shares used for basic and diluted EPS declined to 1,978 million from 1,999 million, a reduction of 21 million, or approximately 1.1%. This lower share base supported per-share earnings growth beyond the increase in total earnings. Dividing the reported EPS earnings by weighted-average shares implies basic and diluted EPS of approximately $2.56 in 2014 versus $2.26 in 2013.",
+    "base_uid": "gpt-6-astra|MO/2014/page_62.pdf-4|3",
+    "swapped_from": 5070.0,
+    "swapped_to": 1978.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|GS/2017/page_132.pdf-4|0",
+    "writer": "gpt-6-sol",
+    "id": "GS/2017/page_132.pdf-4",
+    "claim": {
+      "claim_text": "Level 55 financial assets fell by $4,079 million",
+      "value": 4079,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "level 3 financial assets",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "55.0",
+        "19201"
+      ]
+    },
+    "commentary": "Goldman Sachs’ level 3 financial assets fell by $4,079 million, from $23,280 million at December 2016 to $19,201 million at December 2017. The decline was primarily driven by cash instruments, which decreased by $2,640 million, from $18,035 million to $15,395 million. Derivatives also contributed, falling by $1,388 million, from $5,190 million to $3,802 million, while other financial assets declined by $51 million, from $55 million to $4 million.\n\nThe concentration of the reduction in cash instruments is notable because these assets can require significant valuation judgment. The excerpt explains that level 3 cash instruments have at least one significant unobservable valuation input and are generally valued using discounted cash flow techniques. While the lower year-end balance reduces the amount of financial assets classified as level 3, the excerpt does not establish whether the decline resulted from sales, transfers, valuation changes or other activity.",
+    "base_uid": "gpt-6-sol|GS/2017/page_132.pdf-4|0",
+    "swapped_from": 23280.0,
+    "swapped_to": 55.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|PNC/2014/page_111.pdf-2|6",
+    "writer": "gpt-6-sol",
+    "id": "PNC/2014/page_111.pdf-2",
+    "claim": {
+      "claim_text": "BlackRock was the largest contributor to that increase: its balance grew $2616 million to $6,265 million",
+      "value": 325,
+      "unit": "USD",
+      "scale": "million",
+      "period": "december 312014",
+      "line_item": "blackrock",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "2616.0",
+        "$5,940 million"
+      ]
+    },
+    "commentary": "Equity investment balances included unfunded commitments of $717 million at December 31, 2014, a decrease of $85 million from $802 million at December 31, 2013. These commitments relate to tax credit investments and are included in other liabilities on the balance sheet.\n\nTotal equity investments rose $168 million, from $10,560 million to $10,728 million. BlackRock was the largest contributor to that increase: its balance grew $325 million to $6,265 million, more than offsetting declines in several other categories. Private equity decreased $41 million to $1,615 million, while Visa fell $81 million to $77 million. Tax credit investments increased $44 million to $2,616 million, although the prior-year amount was updated for an accounting-standard adoption. Overall, the decline in unfunded commitments contrasts with the modest rise in total equity investments, indicating that the portfolio’s components moved in different directions.",
+    "base_uid": "gpt-6-sol|PNC/2014/page_111.pdf-2|6",
+    "swapped_from": 6265.0,
+    "swapped_to": 2616.0
+  },
+  {
+    "uid": "entswap|gpt-6-sol|BLL/2006/page_67.pdf-2|7",
+    "writer": "gpt-6-sol",
+    "id": "BLL/2006/page_67.pdf-2",
+    "claim": {
+      "claim_text": "property, plant and equipment amounted to 411.1% of the $802.6 million in net assets acquired",
+      "value": 29.8,
+      "unit": "percent",
+      "scale": "percent",
+      "period": null,
+      "line_item": "property, plant and equipment as a percentage of net assets acquired across both acquisitions",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "411.1",
+        "$802.6 million in net assets acquired"
+      ]
+    },
+    "commentary": "Using property, plant and equipment as the measure of hard assets, hard assets represented approximately 26.8% of net assets acquired in the U.S. Can transaction ($165.7 million of $617.9 million) and 40.0% in the Alcan transaction ($73.8 million of $184.7 million). Across both acquisitions, the $239.5 million of property, plant and equipment amounted to 29.8% of the $802.6 million in net assets acquired.\n\nThe difference in asset mix is notable: U.S. Can carried $358.0 million of goodwill, compared with $53.1 million for Alcan. The transactions also included $80.9 million of identifiable intangibles in total, while assumed liabilities totaled $188.6 million. These figures remain preliminary, as management was still valuing certain assets and liabilities. The excerpt also notes a tax distinction: goodwill and intangibles are deductible for the Alcan asset purchase, but not for the U.S. Can stock purchase.",
+    "base_uid": "gpt-6-sol|BLL/2006/page_67.pdf-2|7",
+    "swapped_from": 239.5,
+    "swapped_to": 411.1
+  },
+  {
+    "uid": "entswap|gpt-6-sol|IPG/2008/page_72.pdf-1|4",
+    "writer": "gpt-6-sol",
+    "id": "IPG/2008/page_72.pdf-1",
+    "claim": {
+      "claim_text": "The year-end balance rose by $18.7 million",
+      "value": 14.0,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2008",
+      "line_item": "year-end balance change",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "18.7",
+        "$134.8 million"
+      ]
+    },
+    "commentary": "About 88.6% of unrecognized tax benefits in 2008 would affect the effective tax rate if recognized: $131.8 million of the $148.8 million year-end total. Another $17.1 million would instead adjust other tax accounts, primarily deferred taxes.\n\nThe year-end balance rose by $14.0 million from $134.8 million in 2007. In 2008, increases of $18.7 million for current-year tax positions and $22.8 million for prior-year positions more than offset reductions, including $21.3 million from changes to prior-year positions. Accrued interest and penalties were relatively stable at $33.5 million, compared with $33.6 million a year earlier. Management anticipates a $45.0 million to $55.0 million decrease in total unrecognized tax benefits over the next twelve months, primarily through examination settlements and expiring statutes of limitation. Only a portion of that expected decrease would affect the effective tax rate.",
+    "base_uid": "gpt-6-sol|IPG/2008/page_72.pdf-1|4",
+    "swapped_from": 148.8,
+    "swapped_to": 18.7
+  }
+]
