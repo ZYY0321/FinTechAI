@@ -1,0 +1,147 @@
+{
+  "gpt-6-astra": {
+    "vtool_all": {
+      "n_ans_correct": 99,
+      "answer_acc": 0.495,
+      "P": 0.1111111111111111,
+      "ci95": [
+        0.050505050505050504,
+        0.1717171717171717
+      ],
+      "precision": 0.9882468168462292,
+      "abstention_rate": 0.09565987599645705,
+      "n_claims": 2258,
+      "labels": {
+        "supported": 2018,
+        "unverifiable_extract": 216,
+        "arith_error": 18,
+        "unsupported": 5,
+        "period_error": 1
+      },
+      "err_on_ans_correct_paras": {
+        "unsupported": 5,
+        "arith_error": 11
+      },
+      "claims_per_100w": 7.417140229280951,
+      "hard_errors_per_100w": 0.07883585717570542
+    },
+    "vtool_cov08": {
+      "n_ans_correct": 98,
+      "answer_acc": 0.49746192893401014,
+      "P": 0.11224489795918367,
+      "ci95": [
+        0.05102040816326531,
+        0.1836734693877551
+      ],
+      "precision": 0.9881011403073872,
+      "abstention_rate": 0.09632616487455196,
+      "n_claims": 2232,
+      "labels": {
+        "supported": 1993,
+        "unverifiable_extract": 215,
+        "arith_error": 18,
+        "unsupported": 5,
+        "period_error": 1
+      },
+      "err_on_ans_correct_paras": {
+        "unsupported": 5,
+        "arith_error": 11
+      },
+      "claims_per_100w": 7.441736405161205,
+      "hard_errors_per_100w": 0.08001867102323876
+    },
+    "rule_all": {
+      "n_ans_correct": 99,
+      "answer_acc": 0.495,
+      "P": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "precision": 1.0,
+      "abstention_rate": 0.09300265721877768,
+      "n_claims": 2258,
+      "labels": {
+        "supported": 2048,
+        "unverifiable_extract": 210
+      },
+      "err_on_ans_correct_paras": {},
+      "claims_per_100w": 7.417140229280951,
+      "hard_errors_per_100w": 0.0
+    }
+  },
+  "gpt-6-sol": {
+    "vtool_all": {
+      "n_ans_correct": 91,
+      "answer_acc": 0.455,
+      "P": 0.03296703296703297,
+      "ci95": [
+        0.0,
+        0.07692307692307693
+      ],
+      "precision": 0.9924395161290323,
+      "abstention_rate": 0.09406392694063927,
+      "n_claims": 2190,
+      "labels": {
+        "supported": 1969,
+        "unverifiable_extract": 206,
+        "unsupported": 1,
+        "arith_error": 13,
+        "period_error": 1
+      },
+      "err_on_ans_correct_paras": {
+        "unsupported": 1,
+        "period_error": 1,
+        "arith_error": 1
+      },
+      "claims_per_100w": 7.954091453891693,
+      "hard_errors_per_100w": 0.054480078451312974
+    },
+    "vtool_cov08": {
+      "n_ans_correct": 89,
+      "answer_acc": 0.46113989637305697,
+      "P": 0.033707865168539325,
+      "ci95": [
+        0.0,
+        0.07865168539325842
+      ],
+      "precision": 0.9921630094043887,
+      "abstention_rate": 0.09674374705049552,
+      "n_claims": 2119,
+      "labels": {
+        "supported": 1899,
+        "unverifiable_extract": 205,
+        "unsupported": 1,
+        "arith_error": 13,
+        "period_error": 1
+      },
+      "err_on_ans_correct_paras": {
+        "unsupported": 1,
+        "period_error": 1,
+        "arith_error": 1
+      },
+      "claims_per_100w": 7.974559686888454,
+      "hard_errors_per_100w": 0.05645039891615233
+    },
+    "rule_all": {
+      "n_ans_correct": 91,
+      "answer_acc": 0.455,
+      "P": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "precision": 1.0,
+      "abstention_rate": 0.08264840182648402,
+      "n_claims": 2190,
+      "labels": {
+        "supported": 2009,
+        "unverifiable_extract": 177,
+        "entity_unchecked": 4
+      },
+      "err_on_ans_correct_paras": {},
+      "claims_per_100w": 7.954091453891693,
+      "hard_errors_per_100w": 0.0
+    }
+  }
+}
