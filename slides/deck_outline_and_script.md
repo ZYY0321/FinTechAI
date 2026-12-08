@@ -1,7 +1,7 @@
 # Presentation: slide content + speaker script
 
 15 minutes. Academic format: numbered neutral section titles, three-line tables, no slogan titles, no decorative diagrams.
-Result A numbers are final (200 examples per writer; opus at n=141 and still running). Numbers still marked `[N]` belong to Result B and the remedies, which are pending.
+Result A numbers are final: 200 examples for each of the three writers. Numbers still marked `[N]` belong to Result B and the remedies, which are pending.
 
 Timing plan: §1 motivation 3 min · §2 method 3 min · §3 result A 3 min · §4 result B 3 min · §5 remedies + limits 2.5 min · close 0.5 min.
 
@@ -67,8 +67,8 @@ For the experiments we use two hundred examples drawn from the FinQA test set wi
 
 ## Slide 6 — 5. Result A: a correct answer does not mean correct numbers
 
-Figure 1: P(paragraph contains at least one wrong number | final answer correct), by model, with bootstrap 95% confidence intervals. astra [0.505, 0.697] n=99 · sol [0.418, 0.615] n=91 · opus [0.587, 0.848] n=46.
-Headline: **52–72% of answer-correct paragraphs contain at least one wrong number** (sol 0.516, astra 0.606, opus 0.717), while claim precision stays near 0.82 for all three.
+Figure 1: P(paragraph contains at least one wrong number | final answer correct), by model, with bootstrap 95% confidence intervals. sol [0.418, 0.615] n=91 · astra [0.505, 0.697] n=99 · opus [0.638, 0.855] n=69. All writers n=200.
+Headline: **52–75% of answer-correct paragraphs contain at least one wrong number** (sol 0.516, astra 0.606, opus 0.754), while claim precision varies only from 0.803 to 0.823.
 
 **Script.**
 This is our first result. Among the paragraphs whose final answer is correct — that is, the ones a question-answering benchmark would score as a success — between about a half and three quarters still contain at least one incorrect number somewhere else in the text. The interval shown is a bootstrap confidence interval over examples. What this says is that answer accuracy and numerical faithfulness are genuinely different quantities, and that reporting only the first one gives a reader a misleading picture of how reliable the writing is.
@@ -78,10 +78,10 @@ This is our first result. Among the paragraphs whose final answer is correct —
 ## Slide 7 — 6. Which kinds of error survive a correct answer
 
 Figure 2: error-type distribution within answer-correct paragraphs.
-Counts within answer-correct paragraphs (astra / sol): arithmetic 50 / 46 · scale-unit 39 / 26 · unsupported 36 / 29 · entity 3 / 8.
+Counts within answer-correct paragraphs, all writers pooled: arithmetic 163 · scale/unit 106 · unsupported 102 · entity and period 14.
 
 **Script.**
-It is also worth asking what kind of errors these are, because that shapes what one can do about them. In our data the most common failures are values that are simply not supported by the source at all, together with scale and unit confusions, and these are more frequent than plain arithmetic mistakes. That ordering matters for the last part of the talk, since the standard remedy people reach for is a calculator, and a calculator does nothing about a figure that was never in the table.
+It is also worth asking what kind of errors these are, because that shapes what one can do about them. In our data the single largest category is plain arithmetic, followed by scale and unit confusions and by values with no support in the source at all. That ordering matters for the last part of the talk. Arithmetic being the largest category is in one sense encouraging, because a calculator ought to address it directly, and so the interesting question becomes whether handing the writer a calculator actually removes those errors in practice; the roughly two fifths of errors that are scale confusions or unsupported figures, on the other hand, are not something a calculator can help with at all.
 
 ---
 
