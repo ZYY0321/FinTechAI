@@ -1,0 +1,587 @@
+{
+  "id": "MRO/2007/page_136.pdf-2",
+  "index": 81,
+  "conditions": {
+    "C1": {
+      "commentary": "As of December 31, 2007, Marathon’s unrecognized compensation cost related to restricted stock awards implies approximately $26.4 million of expense over one year on a simple annualized basis, calculated by dividing the disclosed $37 million balance by its weighted-average recognition period of 1.4 years. This is an annualized estimate, not an explicitly disclosed expense schedule.\n\nThe restricted stock award balance remained substantial: 1,527,831 awards were unvested at year-end, compared with 1,552,298 at the preceding year-end. During 2007, 572,897 restricted stock awards were granted, while 557,096 vested and 40,268 were forfeited. Although the outstanding unvested award count declined, its weighted-average grant-date fair value increased to $39.87 from $30.21. New restricted stock grants also carried a higher weighted-average grant-date fair value of $54.97, versus $40.45 in 2006. Together, these figures indicate that a modestly lower award count did not necessarily translate into a lower compensation burden, given the higher grant-date valuations.",
+      "words": 149,
+      "n_claims": 1,
+      "claim_precision": 0.0,
+      "errors": 0,
+      "errors_per_100w": 0.0,
+      "claims": [
+        {
+          "claim_text": "{\"claims\":[{\"claim_text\":\"approximately $26.4 million of expense over one year on a simple annualized basis\",\"value\":26.4,\"unit\":\"USD\",\"scale\":\"million\",\"period\":\"one year\",\"line_item\":\"unrecognized c",
+          "value": null,
+          "claim_type": "lookup",
+          "extract_error": true,
+          "verify": {
+            "label": "unverifiable_extract",
+            "mode": "lookup"
+          },
+          "label": "unverifiable_extract"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "As of December 31, 2007, Marathon’s unrecognized compensation cost related to restricted stock awards implies approximately $26.4 million of expense over one year, calculated by dividing the disclosed $37 million balance by the weighted average recognition period of 1.4 years. This is an annualized estimate assuming even recognition, rather than an explicitly disclosed expense schedule for the coming year.\n\nThe restricted stock award balance declined to 1,527,831 unvested awards from 1,552,298 at the prior year-end. However, the weighted average grant-date fair value of outstanding unvested awards increased to $39.87 from $30.21, indicating a higher valuation per remaining award. During 2007, the company granted 572,897 restricted stock awards at a weighted average grant-date fair value of $54.97, compared with $40.45 for the preceding year’s grants. Meanwhile, 557,096 restricted awards vested and 40,268 were forfeited. Together, these figures show that a slightly smaller unvested award pool still carried a meaningful future compensation expense burden.",
+      "words": 152,
+      "n_claims": 12,
+      "claim_precision": 0.0,
+      "errors": 12,
+      "errors_per_100w": 7.894736842105263,
+      "claims": [
+        {
+          "claim_text": "Unrecognized compensation cost related to restricted stock awards implies approximately $26.4 million of expense over one year",
+          "value": 26.4,
+          "unit": "USD",
+          "scale": "million",
+          "period": "one year",
+          "line_item": "unrecognized compensation cost, restricted stock awards",
+          "claim_type": "derived",
+          "operation": "other",
+          "operands": [
+            "$37 million balance",
+            "1.4 years weighted average recognition period"
+          ],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "derived_fallback_lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "The disclosed balance of unrecognized compensation cost related to restricted stock awards is $37 million",
+          "value": 37,
+          "unit": "USD",
+          "scale": "million",
+          "period": "as of December 31, 2007",
+          "line_item": "unrecognized compensation cost, restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Weighted average recognition period is 1.4 years",
+          "value": 1.4,
+          "unit": "years",
+          "scale": "none",
+          "period": "as of December 31, 2007",
+          "line_item": "weighted average recognition period, restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "Unvested restricted stock awards totaled 1,527,831",
+          "value": 1527831,
+          "unit": "awards",
+          "scale": "none",
+          "period": "December 31, 2007",
+          "line_item": "unvested restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Unvested restricted stock awards were 1,552,298 at the prior year-end",
+          "value": 1552298,
+          "unit": "awards",
+          "scale": "none",
+          "period": "December 31, 2006",
+          "line_item": "unvested restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Weighted average grant-date fair value of outstanding unvested awards increased to $39.87",
+          "value": 39.87,
+          "unit": "USD per award",
+          "scale": "none",
+          "period": "December 31, 2007",
+          "line_item": "weighted average grant-date fair value, unvested restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "Weighted average grant-date fair value of outstanding unvested awards was $30.21 in the prior year",
+          "value": 30.21,
+          "unit": "USD per award",
+          "scale": "none",
+          "period": "December 31, 2006",
+          "line_item": "weighted average grant-date fair value, unvested restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "The company granted 572,897 restricted stock awards during 2007",
+          "value": 572897,
+          "unit": "awards",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "restricted stock awards granted",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Weighted average grant-date fair value of 2007 restricted stock awards granted was $54.97",
+          "value": 54.97,
+          "unit": "USD per award",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "weighted average grant-date fair value, restricted stock awards granted",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "Weighted average grant-date fair value of the preceding year's grants was $40.45",
+          "value": 40.45,
+          "unit": "USD per award",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "weighted average grant-date fair value, restricted stock awards granted",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "period_error",
+            "mode": "lookup"
+          },
+          "label": "period_error"
+        },
+        {
+          "claim_text": "557,096 restricted awards vested",
+          "value": 557096,
+          "unit": "awards",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "restricted stock awards vested",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "40,268 restricted awards were forfeited",
+          "value": 40268,
+          "unit": "awards",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "restricted stock awards forfeited",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "As of December 31, 2007, Marathon’s unrecognized compensation cost related to restricted stock awards equated to approximately $26.4 million for one year on a simple annualized basis. This estimate divides the disclosed $37 million of unrecognized cost by the weighted average recognition period of 1.4 years. It is not an explicit forecast of the next year’s expense, since the excerpt does not provide a detailed recognition schedule.\n\nThe weighted average grant-date fair value of restricted stock awards rose to $54.97 in 2007 from $40.45 in 2006, indicating a higher valuation per newly granted award. Meanwhile, the vesting-date fair value of restricted stock awards that vested declined to $29 million from $32 million. Stock-based performance awards moved in the opposite direction, with their vesting-date fair value increasing to $38 million from $21 million. Together, these disclosures highlight the continuing compensation expense associated with outstanding restricted awards and differing trends across the award categories.",
+      "words": 152,
+      "n_claims": 9,
+      "claim_precision": 0.0,
+      "errors": 9,
+      "errors_per_100w": 5.921052631578947,
+      "claims": [
+        {
+          "claim_text": "Marathon's unrecognized compensation cost related to restricted stock awards equated to approximately $26.4 million for one year on a simple annualized basis",
+          "value": 26.4,
+          "unit": "USD",
+          "scale": "million",
+          "period": "one year (as of December 31, 2007)",
+          "line_item": "unrecognized compensation cost related to restricted stock awards",
+          "claim_type": "derived",
+          "operation": "other",
+          "operands": [
+            "$37 million of unrecognized cost",
+            "1.4 years weighted average recognition period"
+          ],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "derived_fallback_lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "the disclosed $37 million of unrecognized cost",
+          "value": 37,
+          "unit": "USD",
+          "scale": "million",
+          "period": "as of December 31, 2007",
+          "line_item": "unrecognized compensation cost related to restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "weighted average recognition period of 1.4 years",
+          "value": 1.4,
+          "unit": "years",
+          "scale": "none",
+          "period": "as of December 31, 2007",
+          "line_item": "weighted average recognition period",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "The weighted average grant-date fair value of restricted stock awards rose to $54.97 in 2007",
+          "value": 54.97,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "weighted average grant-date fair value of restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "from $40.45 in 2006",
+          "value": 40.45,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "weighted average grant-date fair value of restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "period_error",
+            "mode": "lookup"
+          },
+          "label": "period_error"
+        },
+        {
+          "claim_text": "the vesting-date fair value of restricted stock awards that vested declined to $29 million",
+          "value": 29,
+          "unit": "USD",
+          "scale": "million",
+          "period": null,
+          "line_item": "vesting-date fair value of restricted stock awards vested",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "from $32 million",
+          "value": 32,
+          "unit": "USD",
+          "scale": "million",
+          "period": null,
+          "line_item": "vesting-date fair value of restricted stock awards vested",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Stock-based performance awards moved in the opposite direction, with their vesting-date fair value increasing to $38 million",
+          "value": 38,
+          "unit": "USD",
+          "scale": "million",
+          "period": null,
+          "line_item": "vesting-date fair value of stock-based performance awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "from $21 million",
+          "value": 21,
+          "unit": "USD",
+          "scale": "million",
+          "period": null,
+          "line_item": "vesting-date fair value of stock-based performance awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "Marathon’s restricted stock awards declined modestly during 2007, while their weighted-average grant-date fair value increased. Unvested restricted stock awards totaled 1,527,831 at December 31, 2007, compared with 1,552,298 at December 31, 2006—a decrease of 24,467 awards, or approximately 1.6%.\n\nDuring 2007, Marathon granted 572,897 restricted stock awards; 557,096 vested and 40,268 were forfeited. The weighted-average grant-date fair value of the year-end unvested awards rose to $39.87 from $30.21. Grants made during 2007 had a weighted-average grant-date fair value of $54.97, compared with $40.45 for grants made during 2006.\n\nThese figures show that a lower unvested award count coincided with higher grant-date valuations. However, the table does not disclose unrecognized compensation cost or a weighted-average remaining recognition period. It therefore does not support an annualized expense estimate, and the award-count decline alone is insufficient to establish a reduction in future compensation expense.",
+      "words": 141,
+      "n_claims": 11,
+      "claim_precision": 0.0,
+      "errors": 11,
+      "errors_per_100w": 7.801418439716312,
+      "claims": [
+        {
+          "claim_text": "Unvested restricted stock awards totaled 1,527,831 at December 31, 2007",
+          "value": 1527831,
+          "unit": "awards",
+          "scale": "none",
+          "period": "December 31, 2007",
+          "line_item": "unvested restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "compared with 1,552,298 at December 31, 2006",
+          "value": 1552298,
+          "unit": "awards",
+          "scale": "none",
+          "period": "December 31, 2006",
+          "line_item": "unvested restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "a decrease of 24,467 awards",
+          "value": 24467,
+          "unit": "awards",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "unvested restricted stock awards",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "1552298",
+            "1527831"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 3.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "or approximately 1.6%",
+          "value": 1.6,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2007",
+          "line_item": "unvested restricted stock awards",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "24467",
+            "1552298"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 57.41935483870968
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "During 2007, Marathon granted 572,897 restricted stock awards",
+          "value": 572897,
+          "unit": "awards",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "restricted stock awards granted",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "557,096 vested",
+          "value": 557096,
+          "unit": "awards",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "restricted stock awards vested",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "40,268 were forfeited",
+          "value": 40268,
+          "unit": "awards",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "restricted stock awards forfeited",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "weighted-average grant-date fair value of the year-end unvested awards rose to $39.87",
+          "value": 39.87,
+          "unit": "USD",
+          "scale": "none",
+          "period": "December 31, 2007",
+          "line_item": "weighted-average grant-date fair value of unvested restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "from $30.21",
+          "value": 30.21,
+          "unit": "USD",
+          "scale": "none",
+          "period": "December 31, 2006",
+          "line_item": "weighted-average grant-date fair value of unvested restricted stock awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "Grants made during 2007 had a weighted-average grant-date fair value of $54.97",
+          "value": 54.97,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2007",
+          "line_item": "weighted-average grant-date fair value of awards granted",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "compared with $40.45 for grants made during 2006",
+          "value": 40.45,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "weighted-average grant-date fair value of awards granted",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "period_error",
+            "mode": "lookup"
+          },
+          "label": "period_error"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}

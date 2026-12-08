@@ -1,0 +1,506 @@
+{
+  "id": "LKQ/2016/page_87.pdf-1",
+  "index": 337,
+  "conditions": {
+    "C1": {
+      "commentary": "Operating-lease rental expense increased approximately 13.4% from 2014 to 2015, rising from $148.5 million to $168.4 million. This increase indicates a growing rental cost burden, which continued into 2016, when expense reached $211.5 million. The excerpt does not explain the drivers of that growth, so it should not be attributed to pricing or expansion without further disclosure.\n\nFuture minimum lease payments totaled approximately $1.185 billion at December 31, 2016, highlighting substantial contractual commitments across offices, distribution facilities, trucks and equipment. Payments due in 2017 were $200.45 million, while $486.199 million fell due after 2021, demonstrating that obligations extend well beyond the near term.\n\nResidual-value guarantees represent an additional exposure: the company’s share would have been approximately $59.0 million had all covered leases been terminated at year-end 2016. No liability was recorded because expected equipment disposal proceeds were anticipated to approximate guaranteed residual values. Investors should therefore monitor both rental expense growth and the recovery assumptions underlying these guarantees.",
+      "words": 158,
+      "n_claims": 8,
+      "claim_precision": 0.0,
+      "errors": 8,
+      "errors_per_100w": 5.063291139240507,
+      "claims": [
+        {
+          "claim_text": "Operating-lease rental expense increased approximately 13.4% from 2014 to 2015",
+          "value": 13.4,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2014-2015",
+          "line_item": "Operating-lease rental expense",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "148.5 million (2014)",
+            "168.4 million (2015)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 11.817102137767222
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Operating-lease rental expense in 2014 was $148.5 million",
+          "value": 148.5,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "Operating-lease rental expense",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Operating-lease rental expense in 2015 was $168.4 million",
+          "value": 168.4,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "Operating-lease rental expense",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Operating-lease rental expense in 2016 reached $211.5 million",
+          "value": 211.5,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2016",
+          "line_item": "Operating-lease rental expense",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Future minimum lease payments totaled approximately $1.185 billion at December 31, 2016",
+          "value": 1.185,
+          "unit": "USD",
+          "scale": "billion",
+          "period": "2016-12-31",
+          "line_item": "future minimum lease payments",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Payments due in 2017 were $200.45 million",
+          "value": 200.45,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2017",
+          "line_item": "2017",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "$486.199 million fell due after 2021",
+          "value": 486.199,
+          "unit": "USD",
+          "scale": "million",
+          "period": "after 2021",
+          "line_item": "thereafter",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "The company's share of residual-value guarantees would have been approximately $59.0 million had all covered leases been terminated at year-end 2016",
+          "value": 59.0,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2016",
+          "line_item": "residual-value guarantees",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "Rental expense for operating leases increased approximately 13.4% from 2014 to 2015, rising from $148.5 million to $168.4 million. This represents a $19.9 million increase and indicates a growing lease-related expense burden. Rental expense subsequently reached $211.5 million in 2016, extending that upward trend.\n\nThe company’s future minimum operating lease payments totaled approximately $1,184.6 million at December 31, 2016, including $200.45 million due in 2017. These commitments cover corporate offices, warehouse and distribution facilities, trucks and certain equipment, making leases a relevant consideration when assessing future cash requirements.\n\nResidual-value guarantees introduce an additional contingent exposure. Had all operating leases subject to these guarantees been terminated at December 31, 2016, the company’s share of the guaranteed residual value would have been approximately $59.0 million. However, no liability was recorded because expected equipment disposal proceeds were anticipated to approximate the guaranteed residual values. This amount should therefore be distinguished from the scheduled minimum lease payments.",
+      "words": 153,
+      "n_claims": 8,
+      "claim_precision": 0.125,
+      "errors": 7,
+      "errors_per_100w": 4.57516339869281,
+      "claims": [
+        {
+          "claim_text": "Rental expense for operating leases increased approximately 13.4% from 2014 to 2015",
+          "value": 13.4,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2014 to 2015",
+          "line_item": "rental expense for operating leases",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "$148.5 million (2014)",
+            "$168.4 million (2015)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 11.817102137767222
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Rental expense for operating leases was $148.5 million in 2014",
+          "value": 148.5,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "rental expense for operating leases",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Rental expense for operating leases rose to $168.4 million in 2015",
+          "value": 168.4,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "rental expense for operating leases",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Rental expense increase from 2014 to 2015 represents a $19.9 million increase",
+          "value": 19.9,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2014 to 2015",
+          "line_item": "rental expense for operating leases",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "$148.5 million (2014)",
+            "$168.4 million (2015)"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 19900000.0
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Rental expense reached $211.5 million in 2016",
+          "value": 211.5,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2016",
+          "line_item": "rental expense for operating leases",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Future minimum operating lease payments totaled approximately $1,184.6 million at December 31, 2016",
+          "value": 1184.6,
+          "unit": "USD",
+          "scale": "million",
+          "period": "as of December 31, 2016",
+          "line_item": "future minimum lease payments",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Future minimum operating lease payments include $200.45 million due in 2017",
+          "value": 200.45,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2017",
+          "line_item": "future minimum lease payments due in 2017",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "The company's share of the guaranteed residual value would have been approximately $59.0 million had all operating leases subject to these guarantees been terminated at December 31, 2016",
+          "value": 59.0,
+          "unit": "USD",
+          "scale": "million",
+          "period": "as of December 31, 2016",
+          "line_item": "guaranteed residual value",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "Rental expense for operating leases increased approximately 13.4% from 2014 to 2015, rising from $148.5 million to $168.4 million. The $19.9 million increase indicates a growing rental cost burden across leases covering corporate offices, warehouse and distribution facilities, trucks and certain equipment. Rental expense subsequently reached $211.5 million in 2016, showing that the upward trend continued.\n\nBeyond recurring rental costs, residual-value guarantees represent a contingent exposure. Had all operating leases subject to these guarantees been terminated at December 31, 2016, the company’s share of the guaranteed residual value would have totaled approximately $59.0 million. This figure should not be interpreted as an expected cash payment: the company had recorded no liability because anticipated equipment disposal proceeds were expected to approximate the guaranteed residual value. Nevertheless, weaker disposal proceeds could leave the company responsible for a portion of any shortfall, adding potential cash costs beyond ordinary rental expense.",
+      "words": 147,
+      "n_claims": 7,
+      "claim_precision": 0.14285714285714285,
+      "errors": 6,
+      "errors_per_100w": 4.081632653061225,
+      "claims": [
+        {
+          "claim_text": "Rental expense for operating leases increased approximately 13.4% from 2014 to 2015",
+          "value": 13.4,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2014-2015",
+          "line_item": "Rental expense for operating leases",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "$148.5 million",
+            "$168.4 million"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -11.817102137767222
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Rental expense for operating leases was $148.5 million in 2014",
+          "value": 148.5,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "Rental expense for operating leases",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Rental expense for operating leases was $168.4 million in 2015",
+          "value": 168.4,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "Rental expense for operating leases",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Rental expense increase of $19.9 million from 2014 to 2015",
+          "value": 19.9,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2014-2015",
+          "line_item": "Rental expense for operating leases",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "$168.4 million",
+            "$148.5 million"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 19900000.0
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Rental expense reached $211.5 million in 2016",
+          "value": 211.5,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2016",
+          "line_item": "Rental expense for operating leases",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Company's share of guaranteed residual value would have totaled approximately $59.0 million had all guaranteed operating leases been terminated at December 31, 2016",
+          "value": 59.0,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2016-12-31",
+          "line_item": "Guaranteed residual value, company share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "The company had recorded no liability for the residual value guarantees",
+          "value": 0,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2016-12-31",
+          "line_item": "Recorded liability for residual value guarantees",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "Operating-lease rental expense declined approximately 11.8% from 2014 to 2015, rather than increasing. The available information does not establish a reliable 2016 expense figure or explain the drivers of the earlier decline, so changes should not be attributed to pricing or expansion without further disclosure.\n\nAt December 31, 2016, future minimum lease payments totaled 1,184,594 in the table’s reported units. The supplied table does not specify a unit scale, so these amounts should not be converted to millions or billions. Payments due in 2017 were 200,450, while 486,199 fell due after 2021, demonstrating that obligations extend well beyond the near term across offices, distribution facilities, trucks and equipment.\n\nResidual-value guarantees represent an additional exposure if covered leases are terminated. No liability was recorded because expected equipment disposal proceeds were anticipated to approximate guaranteed residual values. Investors should therefore monitor rental expense trends, the maturity profile of lease commitments, and the recovery assumptions underlying these guarantees.",
+      "words": 155,
+      "n_claims": 4,
+      "claim_precision": 0.25,
+      "errors": 3,
+      "errors_per_100w": 1.935483870967742,
+      "claims": [
+        {
+          "claim_text": "Operating-lease rental expense declined approximately 11.8% from 2014 to 2015",
+          "value": 11.8,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2014 to 2015",
+          "line_item": "operating-lease rental expense",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "2014 operating-lease rental expense",
+            "2015 operating-lease rental expense"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.0
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "At December 31, 2016, future minimum lease payments totaled 1,184,594 in the table's reported units",
+          "value": 1184594,
+          "unit": null,
+          "scale": "none",
+          "period": "December 31, 2016",
+          "line_item": "future minimum lease payments",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Payments due in 2017 were 200,450",
+          "value": 200450,
+          "unit": null,
+          "scale": "none",
+          "period": "2017",
+          "line_item": "future minimum lease payments due in 2017",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "486,199 fell due after 2021",
+          "value": 486199,
+          "unit": null,
+          "scale": "none",
+          "period": "thereafter",
+          "line_item": "future minimum lease payments due after 2021",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}

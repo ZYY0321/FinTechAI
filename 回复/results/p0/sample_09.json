@@ -1,0 +1,676 @@
+{
+  "id": "LMT/2014/page_77.pdf-1",
+  "index": 1042,
+  "conditions": {
+    "C1": {
+      "commentary": "The average weighted average common shares outstanding for diluted computations from 2012 to 2014 was approximately 325.77 million, calculated as the simple arithmetic mean of 328.4 million in 2012, 326.5 million in 2013 and 322.4 million in 2014. The diluted share count declined by 6.0 million over the period, providing a smaller denominator for earnings per share and supporting EPS, all else equal.\n\nBasic weighted average shares also declined, from 323.7 million in 2012 to 316.8 million in 2014, a reduction of 6.9 million. However, the dilutive effect of equity awards increased from 4.7 million to 5.6 million, partially offsetting that reduction in the diluted calculation. Dilution remained unchanged at 5.6 million in 2013 and 2014. The company also excluded 8.0 million anti-dilutive stock options in 2012 and 2.4 million in 2013, while no equity awards were anti-dilutive in 2014. These exclusions are relevant when assessing how outstanding awards translate into reported diluted EPS.",
+      "words": 154,
+      "n_claims": 14,
+      "claim_precision": 0.0,
+      "errors": 14,
+      "errors_per_100w": 9.090909090909092,
+      "claims": [
+        {
+          "claim_text": "average weighted average common shares outstanding for diluted computations from 2012 to 2014 was approximately 325.77 million",
+          "value": 325.77,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "derived",
+          "operation": "avg",
+          "operands": [
+            "328.4",
+            "326.5",
+            "322.4"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 325.76666666666665
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "328.4 million in 2012 (diluted weighted average shares)",
+          "value": 328.4,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "326.5 million in 2013 (diluted weighted average shares)",
+          "value": 326.5,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2013",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "322.4 million in 2014 (diluted weighted average shares)",
+          "value": 322.4,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "diluted share count declined by 6.0 million over the period",
+          "value": 6.0,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "328.4",
+            "322.4"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 6.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "basic weighted average shares of 323.7 million in 2012",
+          "value": 323.7,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "basic weighted average shares of 316.8 million in 2014",
+          "value": 316.8,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "basic share reduction of 6.9 million",
+          "value": 6.9,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2014",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "323.7",
+            "316.8"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 6.899999999999977
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "dilutive effect of equity awards of 4.7 million in 2012",
+          "value": 4.7,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average dilutive effect of equity awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "dilutive effect of equity awards of 5.6 million in 2014",
+          "value": 5.6,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "weighted average dilutive effect of equity awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "dilution remained unchanged at 5.6 million in 2013",
+          "value": 5.6,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2013",
+          "line_item": "weighted average dilutive effect of equity awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "8.0 million anti-dilutive stock options excluded in 2012",
+          "value": 8.0,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "anti-dilutive stock options excluded",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "2.4 million anti-dilutive awards in 2013",
+          "value": 2.4,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2013",
+          "line_item": "anti-dilutive stock options excluded",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "no equity awards were anti-dilutive in 2014",
+          "value": 0,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "anti-dilutive equity awards excluded",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "The average weighted average common shares outstanding for diluted computations from 2012 to 2014 was approximately 325.77 million, calculated as the simple average of 328.4 million in 2012, 326.5 million in 2013 and 322.4 million in 2014. The diluted share count declined by 6.0 million over the period, providing support to earnings per share assuming unchanged net earnings.\n\nThe basic weighted average share count also fell, from 323.7 million in 2012 to 316.8 million in 2014, a reduction of 6.9 million. However, the dilutive effect of equity awards increased from 4.7 million to 5.6 million, partly offsetting that reduction in the diluted calculation. Equity-award dilution was unchanged at 5.6 million in 2013 and 2014.\n\nThe treatment of options is also relevant: 8.0 million options were excluded as anti-dilutive in 2012 and 2.4 million in 2013, while no equity awards were anti-dilutive in 2014. These exclusions matter when assessing the relationship between basic and diluted earnings per share.",
+      "words": 157,
+      "n_claims": 1,
+      "claim_precision": 0.0,
+      "errors": 0,
+      "errors_per_100w": 0.0,
+      "claims": [
+        {
+          "claim_text": "{\"claims\":[{\"claim_text\":\"average weighted average common shares outstanding for diluted computations from 2012 to 2014 was approximately 325.77 million\",\"value\":325.77,\"unit\":\"shares\",\"scale\":\"millio",
+          "value": null,
+          "claim_type": "lookup",
+          "extract_error": true,
+          "verify": {
+            "label": "unverifiable_extract",
+            "mode": "lookup"
+          },
+          "label": "unverifiable_extract"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "The average weighted average common shares outstanding for diluted computations from 2012 to 2014 was approximately 325.77 million. This is the arithmetic mean of 328.4 million , 326.5 million  and 322.4 million .\n\nThe diluted share base declined by 6.0 million over the period, supporting earnings per share if net earnings were unchanged. Basic weighted average shares also fell, from 323.7 million  to 316.8 million . However, the dilutive effect of equity awards increased from 4.7 million  to 5.6 million , partially offsetting that reduction. The excerpt also reports that 8.0 million stock options were excluded as anti-dilutive in 2012, whereas no equity awards were anti-dilutive in 2014. Overall, the declining diluted denominator was favorable for per-share earnings, although the excerpt does not establish actual earnings growth.",
+      "words": 127,
+      "n_claims": 10,
+      "claim_precision": 0.0,
+      "errors": 10,
+      "errors_per_100w": 7.874015748031496,
+      "claims": [
+        {
+          "claim_text": "The average weighted average common shares outstanding for diluted computations from 2012 to 2014 was approximately 325.77 million",
+          "value": 325.77,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "derived",
+          "operation": "avg",
+          "operands": [
+            "328.4",
+            "326.5",
+            "322.4"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 325.76666666666665
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "weighted average common shares outstanding for diluted computations of 328.4 million (2012)",
+          "value": 328.4,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "weighted average common shares outstanding for diluted computations of 326.5 million (2013)",
+          "value": 326.5,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2013",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "weighted average common shares outstanding for diluted computations of 322.4 million (2014)",
+          "value": 322.4,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "The diluted share base declined by 6.0 million over the period",
+          "value": 6.0,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "328.4",
+            "322.4"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 6.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Basic weighted average shares fell from 323.7 million (2012)",
+          "value": 323.7,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Basic weighted average shares fell to 316.8 million (2014)",
+          "value": 316.8,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "The dilutive effect of equity awards increased from 4.7 million (2012)",
+          "value": 4.7,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average dilutive effect of equity awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "The dilutive effect of equity awards increased to 5.6 million (2014)",
+          "value": 5.6,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "weighted average dilutive effect of equity awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "8.0 million stock options were excluded as anti-dilutive in 2012",
+          "value": 8.0,
+          "unit": "options",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "anti-dilutive stock options excluded from diluted share count",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "Weighted average common shares outstanding for diluted computations averaged approximately 325.77 million across 2012–2014, based on the simple arithmetic mean of 328.4 million in 2012, 326.5 million in 2013, and 322.4 million in 2014. The diluted share count fell by 6.0 million over the period, reducing the denominator used to calculate diluted earnings per share and supporting EPS, all else equal.\n\nBasic weighted average shares declined from 323.7 million in 2012 to 320.9 million in 2013 and 316.8 million in 2014, a total reduction of 6.9 million. Meanwhile, the weighted average dilutive effect of equity awards rose from 4.7 million in 2012 to 5.6 million in 2013 and remained at that level in 2014. This 0.9 million increase partially offset the decline in basic shares. The table does not provide information about anti-dilutive awards or options excluded from the diluted EPS calculation.",
+      "words": 142,
+      "n_claims": 12,
+      "claim_precision": 0.0,
+      "errors": 12,
+      "errors_per_100w": 8.450704225352112,
+      "claims": [
+        {
+          "claim_text": "Weighted average common shares outstanding for diluted computations averaged approximately 325.77 million across 2012–2014",
+          "value": 325.77,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "derived",
+          "operation": "avg",
+          "operands": [
+            "328.4 million (2012)",
+            "326.5 million (2013)",
+            "322.4 million (2014)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -325766666.6666667
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "328.4 million weighted average diluted shares in 2012",
+          "value": 328.4,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "326.5 million weighted average diluted shares in 2013",
+          "value": 326.5,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2013",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "322.4 million weighted average diluted shares in 2014",
+          "value": 322.4,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Diluted share count fell by 6.0 million over the period",
+          "value": 6.0,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2014",
+          "line_item": "weighted average common shares outstanding for diluted computations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "328.4 million (2012)",
+            "322.4 million (2014)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -6000000.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Basic weighted average shares of 323.7 million in 2012",
+          "value": 323.7,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Basic weighted average shares of 320.9 million in 2013",
+          "value": 320.9,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2013",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Basic weighted average shares of 316.8 million in 2014",
+          "value": 316.8,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Total reduction in basic weighted average shares of 6.9 million",
+          "value": 6.9,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2014",
+          "line_item": "weighted average common shares outstanding for basic computations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "323.7 million (2012)",
+            "316.8 million (2014)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -6900000.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Weighted average dilutive effect of equity awards of 4.7 million in 2012",
+          "value": 4.7,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "weighted average dilutive effect of equity awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Weighted average dilutive effect of equity awards rose to 5.6 million in 2013",
+          "value": 5.6,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2013",
+          "line_item": "weighted average dilutive effect of equity awards",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Increase in weighted average dilutive effect of equity awards of 0.9 million",
+          "value": 0.9,
+          "unit": "shares",
+          "scale": "million",
+          "period": "2012-2013",
+          "line_item": "weighted average dilutive effect of equity awards",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "5.6 million (2013)",
+            "4.7 million (2012)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -900000.0
+          },
+          "label": "arith_error"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}

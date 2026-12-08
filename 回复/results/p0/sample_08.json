@@ -1,0 +1,701 @@
+{
+  "id": "IP/2009/page_45.pdf-3",
+  "index": 1087,
+  "conditions": {
+    "C1": {
+      "commentary": "International Paper’s scheduled lease obligations decline from $148 million in 2011 to $124 million in 2012, a reduction of $24 million, or approximately 16.2%. This represents a lower contractual lease payment burden rather than an observed change in actual spending, as the schedule reflects commitments outstanding at December 31, 2009.\n\nThe easing extends to other major payment categories. Scheduled long-term debt maturities fall from $574 million in 2011 to $199 million in 2012, a $375 million reduction that substantially lowers near-term refinancing requirements. Purchase obligations also decrease, from $657 million to $623 million, down $34 million. Reported total contractual obligations decline from $1,407 million to $946 million, a reduction of $461 million, or approximately 32.8%.\n\nOverall, the disclosed schedule points to reduced payment pressure in 2012, with debt maturities providing the largest identifiable relief. However, the right-of-offset debt entries do not reconcile with the reported totals, warranting caution when interpreting aggregate obligations.",
+      "words": 152,
+      "n_claims": 14,
+      "claim_precision": 0.0,
+      "errors": 14,
+      "errors_per_100w": 9.210526315789473,
+      "claims": [
+        {
+          "claim_text": "lease obligations of $148 million in 2011",
+          "value": 148,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "lease obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "lease obligations of $124 million in 2012",
+          "value": 124,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "lease obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "lease obligations reduction of $24 million",
+          "value": 24,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011 to 2012",
+          "line_item": "lease obligations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "148",
+            "124"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 24.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "lease obligations reduction of approximately 16.2%",
+          "value": 16.2,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2011 to 2012",
+          "line_item": "lease obligations",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "148",
+            "124"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 19.35483870967742
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "scheduled maturities of long-term debt of $574 million in 2011",
+          "value": 574,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "scheduled maturities of long-term debt of $199 million in 2012",
+          "value": 199,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "debt maturities reduction of $375 million",
+          "value": 375,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011 to 2012",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "574",
+            "199"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 375.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "purchase obligations of $657 million in 2011",
+          "value": 657,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "purchase obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "purchase obligations of $623 million in 2012",
+          "value": 623,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "purchase obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "purchase obligations decrease of $34 million",
+          "value": 34,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011 to 2012",
+          "line_item": "purchase obligations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "657",
+            "623"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 34.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "total contractual obligations of $1,407 million in 2011",
+          "value": 1407,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "total contractual obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "total contractual obligations of $946 million in 2012",
+          "value": 946,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "total contractual obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "total contractual obligations reduction of $461 million",
+          "value": 461,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011 to 2012",
+          "line_item": "total contractual obligations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "1407",
+            "946"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -806.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "total contractual obligations reduction of approximately 32.8%",
+          "value": 32.8,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2011 to 2012",
+          "line_item": "total contractual obligations",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "1407",
+            "946"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -85.20084566596195
+          },
+          "label": "arith_error"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "International Paper’s scheduled lease obligations decline from $148 million in 2011 to $124 million in 2012, a reduction of $24 million, or approximately 16.2%. This represents a lower contractual lease payment burden rather than a reported change in actual spending, as the schedule reflects commitments outstanding at December 31, 2009.\n\nThe easing extends beyond leases. Scheduled long-term debt maturities fall from $574 million in 2011 to $199 million in 2012, a $375 million reduction that materially lowers near-term principal repayment requirements. Purchase obligations also decrease, from $657 million to $623 million, providing a further $34 million reduction in committed payments.\n\nOverall, the table reports total contractual obligations declining from $1,407 million to $946 million across the same period, down $461 million. The lease reduction therefore contributes to a broader improvement in the scheduled payment profile, although debt maturities account for the largest identified reduction.",
+      "words": 144,
+      "n_claims": 13,
+      "claim_precision": 0.0,
+      "errors": 13,
+      "errors_per_100w": 9.027777777777777,
+      "claims": [
+        {
+          "claim_text": "lease obligations of $148 million in 2011",
+          "value": 148,
+          "unit": "million",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "lease obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "lease obligations of $124 million in 2012",
+          "value": 124,
+          "unit": "million",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "lease obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "a reduction of $24 million in lease obligations",
+          "value": 24,
+          "unit": "million",
+          "scale": "million",
+          "period": "2011-2012",
+          "line_item": "lease obligations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "148",
+            "124"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 24.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "approximately 16.2% reduction in lease obligations",
+          "value": 16.2,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2011-2012",
+          "line_item": "lease obligations",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "148",
+            "124"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 19.35483870967742
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "scheduled long-term debt maturities of $574 million in 2011",
+          "value": 574,
+          "unit": "million",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "scheduled long-term debt maturities of $199 million in 2012",
+          "value": 199,
+          "unit": "million",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "a $375 million reduction in long-term debt maturities",
+          "value": 375,
+          "unit": "million",
+          "scale": "million",
+          "period": "2011-2012",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "574",
+            "199"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 375.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "purchase obligations of $657 million",
+          "value": 657,
+          "unit": "million",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "purchase obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "purchase obligations of $623 million",
+          "value": 623,
+          "unit": "million",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "purchase obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "a further $34 million reduction in purchase obligations",
+          "value": 34,
+          "unit": "million",
+          "scale": "million",
+          "period": "2011-2012",
+          "line_item": "purchase obligations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "657",
+            "623"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 34.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "total contractual obligations of $1,407 million",
+          "value": 1407,
+          "unit": "million",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "total",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "total contractual obligations of $946 million",
+          "value": 946,
+          "unit": "million",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "total",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "total contractual obligations down $461 million",
+          "value": 461,
+          "unit": "million",
+          "scale": "million",
+          "period": "2011-2012",
+          "line_item": "total",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "1407",
+            "946"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -806.0
+          },
+          "label": "arith_error"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "International Paper’s scheduled lease obligations decline from $148 million  in 2011 to $124 million  in 2012, a reduction of $24 million, or approximately 16.2%. This indicates a lower contractual lease payment burden, rather than an observed change in actual spending, because the excerpt presents future commitments.\n\nThe broader payment schedule also shows easing requirements. Long-term debt maturities fall from $574 million  to $199 million , a $375 million reduction that substantially exceeds the decline in lease obligations. Purchase obligations decrease from $657 million  to $623 million , down $34 million.\n\nTaken together, these movements suggest reduced scheduled cash demands across these categories. However, debt maturities include principal payments only, so the decline should not be interpreted as a complete measure of future financing costs or cash requirements.",
+      "words": 127,
+      "n_claims": 10,
+      "claim_precision": 0.3,
+      "errors": 7,
+      "errors_per_100w": 5.511811023622047,
+      "claims": [
+        {
+          "claim_text": "International Paper's scheduled lease obligations of $148 million in 2011",
+          "value": 148,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "lease obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "lease obligations of $124 million in 2012",
+          "value": 124,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "lease obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "lease obligations reduction of $24 million",
+          "value": 24,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011-2012",
+          "line_item": "lease obligations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "$148 million lease obligations 2011",
+            "$124 million lease obligations 2012"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 24000000.0
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "reduction of approximately 16.2%",
+          "value": 16.2,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2011-2012",
+          "line_item": "lease obligations",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "$24 million reduction",
+            "$148 million lease obligations 2011"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -83.78378378378379
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "long-term debt maturities of $574 million",
+          "value": 574,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "long-term debt maturities of $199 million",
+          "value": 199,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "long-term debt maturities reduction of $375 million",
+          "value": 375,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011-2012",
+          "line_item": "maturities of long-term debt",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "$574 million maturities of long-term debt 2011",
+            "$199 million maturities of long-term debt 2012"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 375000000.0
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "purchase obligations of $657 million",
+          "value": 657,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "purchase obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "purchase obligations of $623 million",
+          "value": 623,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "purchase obligations",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "purchase obligations down $34 million",
+          "value": 34,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011-2012",
+          "line_item": "purchase obligations",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "$657 million purchase obligations 2011",
+            "$623 million purchase obligations 2012"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 34000000.0
+          },
+          "label": "supported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "International Paper’s scheduled lease obligations decrease from 2011 to 2012, indicating a lower contractual lease payment burden. This is not evidence of a decline in actual spending: the schedule records commitments outstanding at December 31, 2009, rather than payments subsequently made.\n\nScheduled long-term debt maturities and purchase obligations also fall over the same period. Among these three categories, debt maturities account for the largest reduction, suggesting less scheduled principal repayment pressure in 2012. Lower maturities do not, by themselves, establish the company’s actual refinancing needs.\n\nHowever, the aggregate picture requires caution. Although the reported total declines, the debt obligations with right of offset increase sharply, and the displayed line items do not reconcile with the totals. The schedule therefore supports an easing in lease, conventional debt maturity, and purchase commitments, but not an unqualified conclusion that overall contractual payment pressure decreased.",
+      "words": 141,
+      "n_claims": 0,
+      "claim_precision": 0.0,
+      "errors": 0,
+      "errors_per_100w": 0.0,
+      "claims": [],
+      "trace_len": 1
+    }
+  }
+}

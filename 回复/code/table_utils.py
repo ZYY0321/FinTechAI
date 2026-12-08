@@ -20,9 +20,10 @@ def table_to_markdown(table: list[list[Any]] | None) -> str:
     return "\n".join(lines)
 
 
+# Prefer full digit runs; only use thousand-comma groups when commas are present.
 _NUM_RE = re.compile(
     r"(?P<sign>[-−–]?)\s*"
-    r"(?P<body>\(?\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)\)?"
+    r"(?P<body>\(?\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\)?"
     r"(?:\s*(?P<unit>%|bps|pp))?",
     re.I,
 )
@@ -50,13 +51,11 @@ def parse_number(raw: Any) -> tuple[float | None, str | None, str | None]:
         if word in s_l:
             scale = sc
             break
-    m = _NUM_RE.search(s.replace(",", ""))
-    # better: remove commas then search
-    s2 = s.replace(",", "")
-    m = _NUM_RE.search(s2)
+    # Match on original (comma groups), then parse body with commas removed.
+    m = _NUM_RE.search(s)
     if not m:
         return None, None, scale
-    body = m.group("body").replace("(", "").replace(")", "")
+    body = m.group("body").replace("(", "").replace(")", "").replace(",", "")
     try:
         val = float(body)
     except ValueError:

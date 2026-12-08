@@ -1,0 +1,532 @@
+{
+  "id": "SNA/2018/page_31.pdf-1",
+  "index": 49,
+  "conditions": {
+    "C1": {
+      "commentary": "For the quarter ended December 29, 2018, Snap-on bought 32.54% of its total repurchased shares in the final reporting period, November 25 through December 29. This is calculated by dividing the 205,000 shares purchased during that period by the quarterly total of 630,000 shares. Thus, roughly a third of quarterly buyback volume occurred in the period beginning November 25.\n\nRepurchase activity was highest in the preceding period, October 28 through November 24, when Snap-on acquired 335,000 shares, compared with 90,000 shares in the opening period. The average purchase price increased across the quarter, from $149.28 in the opening period to $159.35 in the middle period and $160.20 in the final period; the reported quarterly average was $158.19.\n\nAll quarterly purchases were made under publicly announced authorizations. At quarter-end, approximately $215.7 million remained available for repurchases, subject to adjustment under the share-issuance-linked authorization. This provides continuing buyback capacity, although execution remains discretionary and dependent on financial and market conditions.",
+      "words": 158,
+      "n_claims": 11,
+      "claim_precision": 0.18181818181818182,
+      "errors": 9,
+      "errors_per_100w": 5.69620253164557,
+      "claims": [
+        {
+          "claim_text": "Snap-on bought 32.54% of its total repurchased shares in the final reporting period, November 25 through December 29",
+          "value": 32.54,
+          "unit": "%",
+          "scale": "percent",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "shares purchased as part of publicly announced plans or programs",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "205,000 shares purchased during that period",
+            "quarterly total of 630,000 shares"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.3253968253968254
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "205,000 shares purchased during the final reporting period",
+          "value": 205000,
+          "unit": "shares",
+          "scale": "thousand",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "quarterly total of 630,000 shares repurchased",
+          "value": 630000,
+          "unit": "shares",
+          "scale": "thousand",
+          "period": "quarter ended 12/29/18",
+          "line_item": "shares purchased (total)",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "roughly a third of quarterly buyback volume occurred in the period beginning November 25",
+          "value": 33.33,
+          "unit": "%",
+          "scale": "percent",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "shares purchased",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "205,000 shares purchased in final period",
+            "630,000 quarterly total shares"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.3253968253968254
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Snap-on acquired 335,000 shares in the period October 28 through November 24",
+          "value": 335000,
+          "unit": "shares",
+          "scale": "thousand",
+          "period": "10/28/18 to 11/24/18",
+          "line_item": "shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "90,000 shares purchased in the opening period",
+          "value": 90000,
+          "unit": "shares",
+          "scale": "thousand",
+          "period": "09/30/18 to 10/27/18",
+          "line_item": "shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "average purchase price of $149.28 in the opening period",
+          "value": 149.28,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "09/30/18 to 10/27/18",
+          "line_item": "average price per share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "average purchase price of $159.35 in the middle period",
+          "value": 159.35,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "10/28/18 to 11/24/18",
+          "line_item": "average price per share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "average purchase price of $160.20 in the final period",
+          "value": 160.2,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "average price per share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "the reported quarterly average purchase price was $158.19",
+          "value": 158.19,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "quarter ended 12/29/18",
+          "line_item": "average price per share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "approximately $215.7 million remained available for repurchases at quarter-end",
+          "value": 215.7,
+          "unit": "USD",
+          "scale": "million",
+          "period": "quarter ended 12/29/18",
+          "line_item": "approximate value of shares that may yet be purchased under publicly announced plans or programs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "For the quarter ended December 29, 2018, Snap-on bought 32.54% of its total repurchased shares in the final reporting period, November 25 through December 29. This is calculated by dividing the 205,000 shares purchased during that period by the quarterly total of 630,000 shares.\n\nRepurchase activity was concentrated in the preceding period, October 28 through November 24, when the company acquired 335,000 shares, compared with 90,000 in the opening period. The average purchase price increased from $149.28 in the opening period to $160.20 in the final period, versus a quarterly average of $158.19. Thus, the final period accounted for roughly a third of quarterly repurchase volume at a price above the quarterly average.\n\nAll quarterly purchases were made under publicly announced authorizations. Remaining repurchase capacity was approximately $215.7 million at quarter-end, subject to adjustment under the dilution-offset authorization. This provides scope for further buybacks, although execution remains discretionary and dependent on financial and market conditions.",
+      "words": 155,
+      "n_claims": 10,
+      "claim_precision": 0.2,
+      "errors": 8,
+      "errors_per_100w": 5.161290322580645,
+      "claims": [
+        {
+          "claim_text": "Snap-on bought 32.54% of its total repurchased shares in the final reporting period, November 25 through December 29",
+          "value": 32.54,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "sharespurchased",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "205,000 shares purchased in period",
+            "630,000 quarterly total shares purchased"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.3253968253968254
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "the 205,000 shares purchased during that period",
+          "value": 205000,
+          "unit": "shares",
+          "scale": "none",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "sharespurchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "the quarterly total of 630,000 shares",
+          "value": 630000,
+          "unit": "shares",
+          "scale": "none",
+          "period": "quarter ended 12/29/2018",
+          "line_item": "sharespurchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "the company acquired 335,000 shares in the period October 28 through November 24",
+          "value": 335000,
+          "unit": "shares",
+          "scale": "none",
+          "period": "10/28/18 to 11/24/18",
+          "line_item": "sharespurchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "90,000 shares in the opening period",
+          "value": 90000,
+          "unit": "shares",
+          "scale": "none",
+          "period": "09/30/18 to 10/27/18",
+          "line_item": "sharespurchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "average purchase price increased from $149.28 in the opening period",
+          "value": 149.28,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "09/30/18 to 10/27/18",
+          "line_item": "average price per share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "average purchase price of $160.20 in the final period",
+          "value": 160.2,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "average price per share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "a quarterly average of $158.19",
+          "value": 158.19,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "quarter ended 12/29/2018",
+          "line_item": "average price per share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "the final period accounted for roughly a third of quarterly repurchase volume",
+          "value": 0.333,
+          "unit": "fraction",
+          "scale": "none",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "sharespurchased",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "205,000 shares purchased in final period",
+            "630,000 quarterly total shares purchased"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.3253968253968254
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Remaining repurchase capacity was approximately $215.7 million at quarter-end",
+          "value": 215.7,
+          "unit": "USD",
+          "scale": "million",
+          "period": "as of 12/29/2018",
+          "line_item": "approximate value of shares that may yet be purchased under publicly announced plans or programs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "For the quarter ended December 29, 2018, Snap-on bought 32.54% of its total repurchased shares in the reported November 25–December 29 period. This percentage is calculated by dividing 205,000  shares by the quarterly total of 630,000 . Thus, the final reporting period accounted for roughly a third of quarterly buyback activity.\n\nThe average purchase price in that period was $160.20 , above the quarterly average of $158.19 . All quarterly repurchases were executed under publicly announced board authorizations, consistent with the company’s stated purposes of offsetting dilution and pursuing other corporate objectives when market conditions are favorable.\n\nAt quarter-end, approximately $215.7 million remained available under outstanding authorizations, providing scope for further repurchases. However, this capacity is not a spending commitment: purchases remain discretionary, and the dilution-offset authorization is subject to adjustment as shares are issued and repurchased.",
+      "words": 137,
+      "n_claims": 7,
+      "claim_precision": 0.3333333333333333,
+      "errors": 4,
+      "errors_per_100w": 2.9197080291970803,
+      "claims": [
+        {
+          "claim_text": "Snap-on bought 32.54% of its total repurchased shares in the reported November 25–December 29 period",
+          "value": 32.54,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "shares purchased as part of publicly announced plans or programs",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "205,000 shares",
+            "630,000 quarterly total shares"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.3253968253968254
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "205,000 shares were repurchased in the November 25–December 29 period",
+          "value": 205000,
+          "unit": "shares",
+          "scale": "thousand",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "sharespurchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "the quarterly total of repurchased shares was 630,000",
+          "value": 630000,
+          "unit": "shares",
+          "scale": "thousand",
+          "period": "quarter ended 12/29/18",
+          "line_item": "sharespurchased (total)",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "the final reporting period accounted for roughly a third of quarterly buyback activity",
+          "value": "roughly one third",
+          "unit": null,
+          "scale": null,
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "shares purchased as part of publicly announced plans or programs",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "205,000 shares",
+            "630,000 quarterly total shares"
+          ],
+          "verify": {
+            "label": "unverifiable_extract",
+            "mode": "derived_fallback_lookup"
+          },
+          "label": "unverifiable_extract"
+        },
+        {
+          "claim_text": "The average purchase price in that period was $160.20",
+          "value": 160.2,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "11/25/18 to 12/29/18",
+          "line_item": "average price per share",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "the quarterly average purchase price was $158.19",
+          "value": 158.19,
+          "unit": "USD per share",
+          "scale": "none",
+          "period": "quarter ended 12/29/18",
+          "line_item": "average price per share (total/average)",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "approximately $215.7 million remained available under outstanding authorizations at quarter-end",
+          "value": 215.7,
+          "unit": "USD",
+          "scale": "million",
+          "period": "quarter ended 12/29/18",
+          "line_item": "approximate value of shares that may yet be purchased under publicly announced plans or programs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "According to the provided table, Snap-on purchased 32.54% of its quarterly repurchased shares during November 25 through December 29, 2018. The calculation is 205,000 shares divided by the quarterly total of 630,000 shares. The final reporting period therefore accounted for roughly one-third of the quarter’s buyback volume.\n\nActivity peaked during October 28 through November 24, with 335,000 shares purchased. This exceeded both the final period’s volume and the 90,000 shares purchased during September 30 through October 27. Average prices paid rose across the three periods: $149.28, $159.35 and $160.20 per share, respectively. The table reports a quarterly average of $158.19 per share.\n\nAll 630,000 shares repurchased during the quarter were acquired under publicly announced plans or programs. At December 29, approximately $215.7 million remained available under those authorizations, subject to adjustment under the share-issuance-linked authorization. That remaining capacity permits further repurchases but does not establish a commitment to execute them; purchases remain discretionary and dependent on financial and market conditions.",
+      "words": 160,
+      "n_claims": 1,
+      "claim_precision": 0.0,
+      "errors": 0,
+      "errors_per_100w": 0.0,
+      "claims": [
+        {
+          "claim_text": "{\"claims\":[{\"claim_text\":\"Snap-on purchased 32.54% of its quarterly repurchased shares during November 25 through December 29, 2018\",\"value\":32.54,\"unit\":\"percent\",\"scale\":\"percent\",\"period\":\"2018-11-",
+          "value": null,
+          "claim_type": "lookup",
+          "extract_error": true,
+          "verify": {
+            "label": "unverifiable_extract",
+            "mode": "lookup"
+          },
+          "label": "unverifiable_extract"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}

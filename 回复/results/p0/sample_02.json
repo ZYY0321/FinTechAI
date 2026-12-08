@@ -1,0 +1,609 @@
+{
+  "id": "MRO/2004/page_125.pdf-1",
+  "index": 612,
+  "conditions": {
+    "C1": {
+      "commentary": "The average year-end balance of the standardized measure of discounted future net cash flows relating to proved oil and gas reserves was $5,970.3 million over the reported period. This is the arithmetic average of the ending balances of $6,469 million in 2004, $6,001 million in 2003 and $5,441 million in 2002.\n\nThe ending balance increased in each reported year, although the annual net increase moderated to $468 million in 2004 from $560 million in 2003 and $2,225 million in 2002. Among the disclosed drivers, extensions, discoveries and improved recovery, less related costs, contributed $1,352 million in 2004, compared with $618 million in 2003. However, the contribution from changes in prices and future production-related costs declined to $950 million from $1,178 million. Sales and transfers of production, net of specified costs, reduced the measure by $2,715 million in 2004, underscoring the offsetting effect of production on the reserve-based cash flow balance.",
+      "words": 150,
+      "n_claims": 12,
+      "claim_precision": 0.0,
+      "errors": 12,
+      "errors_per_100w": 8.0,
+      "claims": [
+        {
+          "claim_text": "The average year-end balance of the standardized measure of discounted future net cash flows relating to proved oil and gas reserves was $5,970.3 million over the reported period",
+          "value": 5970.3,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2002-2004",
+          "line_item": "end of year standardized measure of discounted future net cash flows",
+          "claim_type": "derived",
+          "operation": "avg",
+          "operands": [
+            "6469 (2004 end of year)",
+            "6001 (2003 end of year)",
+            "5441 (2002 end of year)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -596.6666666666666
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "ending balance of $6,469 million in 2004",
+          "value": 6469,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "end of year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "ending balance of $6,001 million in 2003",
+          "value": 6001,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "end of year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "ending balance of $5,441 million in 2002",
+          "value": 5441,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2002",
+          "line_item": "end of year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "annual net increase moderated to $468 million in 2004",
+          "value": 468,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "net change for the year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "annual net increase of $560 million in 2003",
+          "value": 560,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "net change for the year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "annual net increase of $2,225 million in 2002",
+          "value": 2225,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2002",
+          "line_item": "net change for the year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "extensions, discoveries and improved recovery, less related costs, contributed $1,352 million in 2004",
+          "value": 1352,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "extensions discoveries and improved recovery less related costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "extensions, discoveries and improved recovery, less related costs, contributed $618 million in 2003",
+          "value": 618,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "extensions discoveries and improved recovery less related costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "contribution from changes in prices and future production-related costs declined to $950 million",
+          "value": 950,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "net changes in prices and production transportation and administrative costs related to future production",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "contribution from changes in prices and future production-related costs was $1,178 million",
+          "value": 1178,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "net changes in prices and production transportation and administrative costs related to future production",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Sales and transfers of production, net of specified costs, reduced the measure by $2,715 million in 2004",
+          "value": -2715,
+          "unit": "million USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "sales and transfers of oil and gas produced net of production transportation and administrative costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "The average year-end balance of the standardized measure of discounted future net cash flows was approximately $5,970.3 million across 2002–2004, calculated from ending balances of $5,441 million, $6,001 million and $6,469 million, respectively. This represents an average of the reported year-end balances, rather than an average balance within any individual year.\n\nThe measure increased by $468 million in 2004, compared with a $560 million increase in 2003, indicating continued growth but a smaller annual gain. Extensions, discoveries and improved recovery, less related costs, contributed $1,352 million in 2004, up from $618 million in 2003, highlighting a stronger contribution from this category. However, changes in prices and operating costs related to future production contributed $950 million, down from $1,178 million. Sales and transfers of production, net of specified costs, reduced the measure by $2,715 million versus $2,487 million. Overall, the ending balance rose despite larger production-related deductions and a weaker price-and-cost contribution.",
+      "words": 151,
+      "n_claims": 12,
+      "claim_precision": 0.0,
+      "errors": 12,
+      "errors_per_100w": 7.9470198675496695,
+      "claims": [
+        {
+          "claim_text": "The average year-end balance of the standardized measure of discounted future net cash flows was approximately $5,970.3 million across 2002–2004",
+          "value": 5970.3,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2002–2004",
+          "line_item": "standardized measure of discounted future net cash flows, average year-end balance",
+          "claim_type": "derived",
+          "operation": "avg",
+          "operands": [
+            "5441",
+            "6001",
+            "6469"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 596.6666666666666
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "ending balance of $5,441 million (2002)",
+          "value": 5441,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2002",
+          "line_item": "end of year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "ending balance of $6,001 million (2003)",
+          "value": 6001,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "end of year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "ending balance of $6,469 million (2004)",
+          "value": 6469,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "end of year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "The measure increased by $468 million in 2004",
+          "value": 468,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "net change for the year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "compared with a $560 million increase in 2003",
+          "value": 560,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "net change for the year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Extensions, discoveries and improved recovery, less related costs, contributed $1,352 million in 2004",
+          "value": 1352,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "extensions discoveries and improved recovery less related costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "up from $618 million in 2003 (extensions, discoveries and improved recovery, less related costs)",
+          "value": 618,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "extensions discoveries and improved recovery less related costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "changes in prices and operating costs related to future production contributed $950 million",
+          "value": 950,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "net changes in prices and production transportation and administrative costs related to future production",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "down from $1,178 million (changes in prices and operating costs related to future production)",
+          "value": 1178,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "net changes in prices and production transportation and administrative costs related to future production",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Sales and transfers of production, net of specified costs, reduced the measure by $2,715 million",
+          "value": 2715,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "sales and transfers of oil and gas produced net of production transportation and administrative costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "versus $2,487 million (sales and transfers of production, net of specified costs)",
+          "value": 2487,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "sales and transfers of oil and gas produced net of production transportation and administrative costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "The average year-end balance of the standardized measure of discounted future net cash flows was $5,970.33 million, calculated as the arithmetic mean of $6,469 million , $6,001 million , and $5,441 million . The ending balance increased across the periods shown, although annual growth moderated.\n\nThe reported net increase was $468 million , compared with $560 million . Extensions, discoveries and improved recovery, less related costs, contributed $1,352 million , versus $618 million , indicating a stronger contribution from this category. However, sales and transfers of produced oil and gas, net of specified costs, reduced the measure by $2,715 million . This substantial offset helps contextualize the more modest overall increase.",
+      "words": 111,
+      "n_claims": 9,
+      "claim_precision": 0.0,
+      "errors": 9,
+      "errors_per_100w": 8.108108108108109,
+      "claims": [
+        {
+          "claim_text": "The average year-end balance of the standardized measure of discounted future net cash flows was $5,970.33 million, calculated as the arithmetic mean of $6,469 million, $6,001 million, and $5,441 million",
+          "value": 5970.33,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2002-2004",
+          "line_item": "standardized measure of discounted future net cash flows (end of year balance)",
+          "claim_type": "derived",
+          "operation": "avg",
+          "operands": [
+            "6469",
+            "6001",
+            "5441"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 596.6666666666666
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "$6,469 million year-end balance",
+          "value": 6469,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "standardized measure of discounted future net cash flows (end of year)",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "$6,001 million year-end balance",
+          "value": 6001,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "standardized measure of discounted future net cash flows (end of year)",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "$5,441 million year-end balance",
+          "value": 5441,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2002",
+          "line_item": "standardized measure of discounted future net cash flows (end of year)",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "The reported net increase was $468 million",
+          "value": 468,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "net change for the year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "compared with $560 million net increase",
+          "value": 560,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "net change for the year",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Extensions, discoveries and improved recovery, less related costs, contributed $1,352 million",
+          "value": 1352,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "extensions discoveries and improved recovery less related costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "versus $618 million in extensions, discoveries and improved recovery, less related costs",
+          "value": 618,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2003",
+          "line_item": "extensions discoveries and improved recovery less related costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "sales and transfers of produced oil and gas, net of specified costs, reduced the measure by $2,715 million",
+          "value": 2715,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2004",
+          "line_item": "sales and transfers of oil and gas produced net of production transportation and administrative costs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "The feedback identifies $596.7 million as the corrected average year-end balance of the standardized measure of discounted future net cash flows relating to proved oil and gas reserves. However, that average does not reconcile with the year-end balances in the displayed table; the underlying figures and scale therefore require verification.\n\nThe table shows that the ending balance increased in each reported year, although the annual net increase moderated over the period. Among the disclosed drivers, extensions, discoveries and improved recovery, less related costs, contributed more in 2004 than in 2003. In contrast, the contribution from changes in prices and future production-related costs declined. Sales and transfers of production, net of production, transportation and administrative costs, remained a substantial negative adjustment. Overall, the disclosed movements illustrate how additions to reserves and valuation changes were partly offset by production-related reductions and other adjustments to future cash flows.",
+      "words": 145,
+      "n_claims": 1,
+      "claim_precision": 0.0,
+      "errors": 1,
+      "errors_per_100w": 0.6896551724137931,
+      "claims": [
+        {
+          "claim_text": "The feedback identifies $596.7 million as the corrected average year-end balance of the standardized measure of discounted future net cash flows relating to proved oil and gas reserves.",
+          "value": 596.7,
+          "unit": "USD",
+          "scale": "million",
+          "period": "average of reported year-end balances",
+          "line_item": "standardized measure of discounted future net cash flows relating to proved oil and gas reserves",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}

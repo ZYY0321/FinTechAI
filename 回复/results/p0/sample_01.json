@@ -1,0 +1,881 @@
+{
+  "id": "PNC/2012/page_174.pdf-1",
+  "index": 908,
+  "conditions": {
+    "C1": {
+      "commentary": "Specific reserves in the ALLL represented approximately 20.5% of the TDR portfolio at December 31, 2012, calculated by dividing $587 million of reserves by $2,859 million of total troubled debt restructurings.\n\nThe portfolio expanded materially, with total TDRs rising from $2,203 million in 2011 to $2,859 million in 2012, an increase of 29.8%. Specific reserves, by contrast, increased only modestly from $580 million to $587 million, indicating that reserve coverage did not keep pace with portfolio growth. Nonperforming TDRs also increased, reaching $1,589 million versus $1,141 million a year earlier.\n\nHowever, the deterioration requires context. Regulatory guidance added $366 million of bankruptcy-related TDRs to consumer lending, net of charge-offs, and increased nonperforming loans by $288 million. Approximately 78% of those additional nonperforming loans were current on payments at year-end. Consequently, the higher reported problem-loan balances partly reflected classification changes rather than payment delinquency alone, an important distinction when assessing underlying credit quality.",
+      "words": 152,
+      "n_claims": 12,
+      "claim_precision": 0.08333333333333333,
+      "errors": 11,
+      "errors_per_100w": 7.236842105263158,
+      "claims": [
+        {
+          "claim_text": "Specific reserves in the ALLL represented approximately 20.5% of the TDR portfolio at December 31, 2012",
+          "value": 20.5,
+          "unit": null,
+          "scale": "percent",
+          "period": "2012-12-31",
+          "line_item": "specific reserves as % of total TDRs",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "587",
+            "2859"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 2.0596491228070177
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "$587 million of specific reserves at December 31, 2012",
+          "value": 587,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012-12-31",
+          "line_item": "specific reserves",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "$2,859 million of total troubled debt restructurings at December 31, 2012",
+          "value": 2859,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012-12-31",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "total TDRs of $2,203 million in 2011",
+          "value": 2203,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "total TDRs rose from $2,203 million in 2011 to $2,859 million in 2012",
+          "value": 2859,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "total TDRs increase of 29.8% from 2011 to 2012",
+          "value": 29.8,
+          "unit": null,
+          "scale": "percent",
+          "period": "2011-2012",
+          "line_item": "total TDRs",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "2859",
+            "2203"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 29.545454545454547
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Specific reserves were $580 million in 2011",
+          "value": 580,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "specific reserves",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Nonperforming TDRs reached $1,589 million in 2012",
+          "value": 1589,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "nonperforming TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Nonperforming TDRs were $1,141 million a year earlier (2011)",
+          "value": 1141,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "nonperforming TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Regulatory guidance added $366 million of bankruptcy-related TDRs to consumer lending, net of charge-offs",
+          "value": 366,
+          "unit": "USD",
+          "scale": "million",
+          "period": null,
+          "line_item": "bankruptcy-related TDRs, consumer lending",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Regulatory guidance increased nonperforming loans by $288 million",
+          "value": 288,
+          "unit": "USD",
+          "scale": "million",
+          "period": null,
+          "line_item": "nonperforming loans",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Approximately 78% of those additional nonperforming loans were current on payments at year-end",
+          "value": 78,
+          "unit": null,
+          "scale": "percent",
+          "period": null,
+          "line_item": "additional nonperforming loans current on payments",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "Specific reserves in the ALLL represented approximately 20.5% of the TDR portfolio at December 31, 2012, calculated by dividing $587 million of reserves by $2,859 million of total troubled debt restructurings. Reserve coverage declined from approximately 26.3% at December 31, 2011, when reserves were $580 million against a $2,203 million portfolio. This indicates that reserve growth did not keep pace with the expansion in restructured loans.\n\nTotal TDRs increased by $656 million, or approximately 29.8%, with consumer lending rising to $2,318 million from $1,798 million. Nonperforming TDRs also increased, reaching $1,589 million versus $1,141 million.\n\nHowever, the increase should not be interpreted solely as underlying credit deterioration. Regulatory guidance added $366 million of bankruptcy-related consumer TDRs, net of charge-offs, and increased nonperforming loans by $288 million. Approximately 78% of those additional nonperforming loans were current on payments at year-end, highlighting the distinction between regulatory classification and payment performance.",
+      "words": 148,
+      "n_claims": 15,
+      "claim_precision": 0.0,
+      "errors": 15,
+      "errors_per_100w": 10.135135135135135,
+      "claims": [
+        {
+          "claim_text": "Specific reserves in the ALLL represented approximately 20.5% of the TDR portfolio at December 31, 2012",
+          "value": 20.5,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "December 31, 2012",
+          "line_item": "ALLL reserves as % of TDR portfolio",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "$587 million of reserves",
+            "$2,859 million of total troubled debt restructurings"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 2.0596491228070177
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "$587 million of reserves",
+          "value": 587,
+          "unit": "USD",
+          "scale": "million",
+          "period": "December 31, 2012",
+          "line_item": "ALLL specific reserves",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "$2,859 million of total troubled debt restructurings",
+          "value": 2859,
+          "unit": "USD",
+          "scale": "million",
+          "period": "December 31, 2012",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Reserve coverage declined from approximately 26.3% at December 31, 2011",
+          "value": 26.3,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "December 31, 2011",
+          "line_item": "ALLL reserves as % of TDR portfolio",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "$580 million reserves",
+            "$2,203 million portfolio"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 2.6363636363636362
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "when reserves were $580 million",
+          "value": 580,
+          "unit": "USD",
+          "scale": "million",
+          "period": "December 31, 2011",
+          "line_item": "ALLL specific reserves",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "against a $2,203 million portfolio",
+          "value": 2203,
+          "unit": "USD",
+          "scale": "million",
+          "period": "December 31, 2011",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Total TDRs increased by $656 million",
+          "value": 656,
+          "unit": "USD",
+          "scale": "million",
+          "period": "year ended December 31, 2012",
+          "line_item": "total TDRs increase",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "total TDRs $2,859 million at December 31, 2012",
+            "total TDRs $2,203 million at December 31, 2011"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 65000000.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "or approximately 29.8%",
+          "value": 29.8,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "year ended December 31, 2012",
+          "line_item": "total TDRs growth",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "$656 million increase in total TDRs",
+            "$2,203 million total TDRs at December 31, 2011"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 198.1818181818182
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "consumer lending rising to $2,318 million",
+          "value": 2318,
+          "unit": "USD",
+          "scale": "million",
+          "period": "December 31, 2012",
+          "line_item": "total consumer lending",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "from $1,798 million",
+          "value": 1798,
+          "unit": "USD",
+          "scale": "million",
+          "period": "December 31, 2011",
+          "line_item": "total consumer lending",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Nonperforming TDRs also increased, reaching $1,589 million",
+          "value": 1589,
+          "unit": "USD",
+          "scale": "million",
+          "period": "December 31, 2012",
+          "line_item": "nonperforming TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "versus $1,141 million",
+          "value": 1141,
+          "unit": "USD",
+          "scale": "million",
+          "period": "December 31, 2011",
+          "line_item": "nonperforming TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Regulatory guidance added $366 million of bankruptcy-related consumer TDRs, net of charge-offs",
+          "value": 366,
+          "unit": "USD",
+          "scale": "million",
+          "period": "year ended December 31, 2012",
+          "line_item": "bankruptcy-related consumer TDRs added by regulatory guidance",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "and increased nonperforming loans by $288 million",
+          "value": 288,
+          "unit": "USD",
+          "scale": "million",
+          "period": "year ended December 31, 2012",
+          "line_item": "nonperforming loans increase from regulatory guidance",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Approximately 78% of those additional nonperforming loans were current on payments at year-end",
+          "value": 78,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "December 31, 2012",
+          "line_item": "share of added nonperforming loans current on payments",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "Specific reserves in the ALLL represented approximately 20.5% of the TDR portfolio as of December 31, 2012, calculated by dividing $587 million of reserves by total TDRs of $2,859 million .\n\nReserve growth lagged the expansion in restructured loans: specific reserves increased from $580 million, while total TDRs rose from $2,203 million . Nonperforming TDRs also increased, reaching $1,589 million  versus $1,141 million , highlighting continued credit-quality pressure.\n\nHowever, regulatory classification changes complicate the interpretation of that deterioration. Bankruptcy-related guidance added $366 million of consumer TDRs, net of charge-offs, and increased nonperforming loans by $288 million. Approximately 78% of those additional nonperforming loans were current on payments. Consequently, the larger reported problem-loan balance should not be interpreted entirely as worsening payment performance, although slower reserve growth warrants attention.",
+      "words": 128,
+      "n_claims": 10,
+      "claim_precision": 0.0,
+      "errors": 10,
+      "errors_per_100w": 7.8125,
+      "claims": [
+        {
+          "claim_text": "Specific reserves in the ALLL represented approximately 20.5% of the TDR portfolio as of December 31, 2012",
+          "value": 20.5,
+          "unit": "%",
+          "scale": "percent",
+          "period": "Dec 31, 2012",
+          "line_item": "specific reserves as % of total TDRs",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "$587 million of reserves",
+            "total TDRs of $2,859 million"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 2.0596491228070177
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "$587 million of reserves",
+          "value": 587,
+          "unit": "USD",
+          "scale": "million",
+          "period": "Dec 31, 2012",
+          "line_item": "specific reserves",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "total TDRs of $2,859 million",
+          "value": 2859,
+          "unit": "USD",
+          "scale": "million",
+          "period": "Dec 31, 2012",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "specific reserves increased from $580 million",
+          "value": 580,
+          "unit": "USD",
+          "scale": "million",
+          "period": "Dec 31, 2011",
+          "line_item": "specific reserves",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "total TDRs rose from $2,203 million",
+          "value": 2203,
+          "unit": "USD",
+          "scale": "million",
+          "period": "Dec 31, 2011",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Nonperforming TDRs also increased, reaching $1,589 million",
+          "value": 1589,
+          "unit": "USD",
+          "scale": "million",
+          "period": "Dec 31, 2012",
+          "line_item": "nonperforming TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "versus $1,141 million",
+          "value": 1141,
+          "unit": "USD",
+          "scale": "million",
+          "period": "Dec 31, 2011",
+          "line_item": "nonperforming TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Bankruptcy-related guidance added $366 million of consumer TDRs, net of charge-offs",
+          "value": 366,
+          "unit": "USD",
+          "scale": "million",
+          "period": null,
+          "line_item": "consumer TDRs added by bankruptcy-related guidance (net of charge-offs)",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "increased nonperforming loans by $288 million",
+          "value": 288,
+          "unit": "USD",
+          "scale": "million",
+          "period": null,
+          "line_item": "nonperforming loans increase from bankruptcy-related guidance",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Approximately 78% of those additional nonperforming loans were current on payments",
+          "value": 78,
+          "unit": "%",
+          "scale": "percent",
+          "period": null,
+          "line_item": "share of added nonperforming loans current on payments",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "Specific reserves in the ALLL represented approximately 2.06% of the TDR portfolio at December 31, 2012. The supplied table does not report reserve balances, so it does not support a comparison of reserve growth with portfolio growth.\n\nTotal TDRs increased from $2,203 million in 2011 to $2,859 million in 2012. Consumer lending TDRs rose from $1,798 million to $2,318 million, while commercial lending TDRs increased from $405 million to $541 million.\n\nNonperforming TDRs reached $1,589 million, compared with $1,141 million a year earlier. Accruing TDRs also increased, from $771 million to $1,037 million, whereas credit card TDRs declined from $291 million to $233 million.\n\nThese balances show a larger restructured-loan portfolio and higher nonperforming exposure. However, the table does not establish how much of the increase resulted from regulatory classification changes rather than worsening payment performance. Assessing underlying credit quality therefore requires additional information about delinquency, classification changes, and reserve adequacy.",
+      "words": 151,
+      "n_claims": 13,
+      "claim_precision": 0.0,
+      "errors": 13,
+      "errors_per_100w": 8.609271523178808,
+      "claims": [
+        {
+          "claim_text": "Specific reserves in the ALLL represented approximately 2.06% of the TDR portfolio at December 31, 2012",
+          "value": 2.06,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2012-12-31",
+          "line_item": "specific reserves in the ALLL as a share of the TDR portfolio",
+          "claim_type": "derived",
+          "operation": "ratio",
+          "operands": [
+            "specific reserves in the ALLL",
+            "TDR portfolio"
+          ],
+          "verify": {
+            "label": "unsupported",
+            "mode": "derived_fallback_lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Total TDRs were $2,203 million in 2011",
+          "value": 2203,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Total TDRs were $2,859 million in 2012",
+          "value": 2859,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "total TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Consumer lending TDRs were $1,798 million in 2011",
+          "value": 1798,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "consumer lending TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Consumer lending TDRs were $2,318 million in 2012",
+          "value": 2318,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "consumer lending TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Commercial lending TDRs were $405 million in 2011",
+          "value": 405,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "commercial lending TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Commercial lending TDRs were $541 million in 2012",
+          "value": 541,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "commercial lending TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Nonperforming TDRs reached $1,589 million in 2012",
+          "value": 1589,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "nonperforming TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Nonperforming TDRs were $1,141 million a year earlier (2011)",
+          "value": 1141,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "nonperforming TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Accruing TDRs were $771 million in 2011",
+          "value": 771,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "accruing TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Accruing TDRs increased to $1,037 million in 2012",
+          "value": 1037,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "accruing TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Credit card TDRs were $291 million in 2011",
+          "value": 291,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2011",
+          "line_item": "credit card TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Credit card TDRs declined to $233 million in 2012",
+          "value": 233,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2012",
+          "line_item": "credit card TDRs",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "id": "AMT/2007/page_127.pdf-3",
+  "index": 1005,
+  "conditions": {
+    "C1": {
+      "commentary": "American Tower’s employee stock purchase plan recorded a 63.1% increase in the weighted average purchase price from 2005 to 2006, calculated as ($24.98 / $15.32 − 1) × 100. This measures the increase in the price employees paid under the plan, rather than a direct measure of the stock’s market return.\n\nEmployees purchased 53,210 shares in 2006, compared with 50,119 in 2005, indicating that purchase volume increased despite the higher average price. The weighted average fair value of ESPP shares purchased also rose, to $6.79 from $5.15. These fair values are distinct from the employee purchase prices.\n\nThe valuation assumptions changed meaningfully: weighted average expected volatility declined to 29.6% in 2006 from 54.30% in 2005, while the weighted average risk-free interest rate increased to 5.08% from 3.72%. Expected life remained six months. The plan’s pricing terms allowed purchases at 85% of the lower market value at the beginning or end of each offering period.",
+      "words": 154,
+      "n_claims": 13,
+      "claim_precision": 0.46153846153846156,
+      "errors": 7,
+      "errors_per_100w": 4.545454545454546,
+      "claims": [
+        {
+          "claim_text": "American Tower’s employee stock purchase plan recorded a 63.1% increase in the weighted average purchase price from 2005 to 2006",
+          "value": 63.1,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2005-2006",
+          "line_item": "weighted average purchase price",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "$24.98",
+            "$15.32"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 63.054830287206265
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "weighted average purchase price in 2006 of $24.98",
+          "value": 24.98,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "weighted average purchase price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "weighted average purchase price in 2005 of $15.32",
+          "value": 15.32,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2005",
+          "line_item": "weighted average purchase price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "Employees purchased 53,210 shares in 2006",
+          "value": 53210,
+          "unit": "shares",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "compared with 50,119 shares in 2005",
+          "value": 50119,
+          "unit": "shares",
+          "scale": "none",
+          "period": "2005",
+          "line_item": "shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "weighted average fair value of ESPP shares purchased rose to $6.79",
+          "value": 6.79,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "weighted average fair value of ESPP shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "weighted average fair value of ESPP shares purchased from $5.15",
+          "value": 5.15,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2005",
+          "line_item": "weighted average fair value of ESPP shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "weighted average expected volatility declined to 29.6% in 2006",
+          "value": 29.6,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2006",
+          "line_item": "weighted average expected volatility of underlying stock price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "weighted average expected volatility of 54.30% in 2005",
+          "value": 54.3,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2005",
+          "line_item": "weighted average expected volatility of underlying stock price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "weighted average risk-free interest rate increased to 5.08%",
+          "value": 5.08,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2006",
+          "line_item": "weighted average risk-free interest rate",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "weighted average risk-free interest rate increased from 3.72%",
+          "value": 3.72,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2005",
+          "line_item": "weighted average risk-free interest rate",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Expected life remained six months",
+          "value": 6,
+          "unit": "months",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "expected life of the shares",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "The plan’s pricing terms allowed purchases at 85% of the lower market value at the beginning or end of each offering period",
+          "value": 85,
+          "unit": "percent",
+          "scale": "percent",
+          "period": null,
+          "line_item": "purchase price as percent of lower market value",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "The weighted average price paid for shares purchased by employees under American Tower’s employee stock purchase plan increased by approximately 63.1% from 2005 to 2006, calculated as ($24.98 divided by $15.32 minus one) multiplied by 100. This measures the change in employees’ average purchase price, rather than a directly comparable stock-market return.\n\nEmployees purchased 53,210 shares in 2006, compared with 50,119 in 2005, indicating that purchase volume increased despite the higher average price. The weighted average fair value of the purchased ESPP shares also rose, reaching $6.79 from $5.15.\n\nThe valuation assumptions shifted materially: weighted average expected volatility declined to 29.6% in 2006 from 54.30% in 2005, while the weighted average risk-free interest rate increased to 5.08% from 3.72%. Expected life remained six months. The plan’s purchase price was set at 85% of the lower fair market value at the beginning or end of each offering period, an important distinction when interpreting employee purchase prices.",
+      "words": 155,
+      "n_claims": 1,
+      "claim_precision": 0.0,
+      "errors": 0,
+      "errors_per_100w": 0.0,
+      "claims": [
+        {
+          "claim_text": "{\"claims\":[{\"claim_text\":\"The weighted average price paid for shares purchased by employees under American Tower's employee stock purchase plan increased by approximately 63.1% from 2005 to 2006\",\"val",
+          "value": null,
+          "claim_type": "lookup",
+          "extract_error": true,
+          "verify": {
+            "label": "unverifiable_extract",
+            "mode": "lookup"
+          },
+          "label": "unverifiable_extract"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "The weighted average price paid by employees under American Tower’s employee stock purchase plan increased by approximately 63.1% from 2005 to 2006, calculated as ($24.98 divided by $15.32 minus one) multiplied by 100. This represents a substantial increase in the employee purchase price, rather than a direct measure of the stock’s market return.\n\nEmployees purchased 53,210 shares in 2006, compared with 50,119 in 2005, indicating that purchase volume also increased despite the higher average price. The weighted average fair value of the ESPP shares purchased rose to $6.79 from $5.15, adding relevant context to the plan’s valuation.\n\nThe plan allowed purchases at 85% of the lower fair market value at the beginning or end of each offering period. That pricing mechanism is important when interpreting the reported purchase prices, because they reflect the plan’s discount and offering-period terms rather than an undiscounted market quotation.",
+      "words": 144,
+      "n_claims": 8,
+      "claim_precision": 0.125,
+      "errors": 7,
+      "errors_per_100w": 4.861111111111112,
+      "claims": [
+        {
+          "claim_text": "increased by approximately 63.1% from 2005 to 2006",
+          "value": 63.1,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2005 to 2006",
+          "line_item": "weighted average price paid by employees under employee stock purchase plan",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "$24.98",
+            "$15.32"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 63.054830287206265
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "$24.98 divided by $15.32 minus one",
+          "value": 24.98,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "weighted average price paid by employees under employee stock purchase plan",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "$15.32",
+          "value": 15.32,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2005",
+          "line_item": "weighted average price paid by employees under employee stock purchase plan",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "Employees purchased 53,210 shares in 2006",
+          "value": 53210,
+          "unit": "shares",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "shares purchased by employees",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "compared with 50,119 in 2005",
+          "value": 50119,
+          "unit": "shares",
+          "scale": "none",
+          "period": "2005",
+          "line_item": "shares purchased by employees",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "weighted average fair value of the ESPP shares purchased rose to $6.79",
+          "value": 6.79,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2006",
+          "line_item": "weighted average fair value of ESPP shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "from $5.15",
+          "value": 5.15,
+          "unit": "USD",
+          "scale": "none",
+          "period": "2005",
+          "line_item": "weighted average fair value of ESPP shares purchased",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "purchases at 85% of the lower fair market value",
+          "value": 85,
+          "unit": "percent",
+          "scale": "percent",
+          "period": null,
+          "line_item": "employee stock purchase plan discount",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "American Tower’s employee stock purchase plan valuation assumptions changed meaningfully from 2005 to 2006. Weighted average expected volatility of the underlying stock price declined to 29.6% from 54.30%, a decrease of 24.7 percentage points. Over the same period, the weighted average risk-free interest rate increased to 5.08% from 3.72%, a rise of 1.36 percentage points. Expected life remained unchanged at six months, and expected annual dividends were listed as not applicable in both years.\n\nThese figures describe valuation assumptions, not employee purchase prices or the stock’s realized market return. The supplied table does not establish weighted average purchase prices, the number of shares employees purchased, or the weighted average fair value of those purchases. Consequently, it does not support the claimed 63.1% increase in purchase price or the conclusion that purchase volume increased. It also provides no basis for specifying the plan’s purchase-price discount or how offering-period market values determined that price.",
+      "words": 152,
+      "n_claims": 8,
+      "claim_precision": 0.75,
+      "errors": 2,
+      "errors_per_100w": 1.3157894736842104,
+      "claims": [
+        {
+          "claim_text": "Weighted average expected volatility of the underlying stock price declined to 29.6%",
+          "value": 29.6,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2006",
+          "line_item": "weighted average expected volatility of underlying stock price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Weighted average expected volatility of the underlying stock price was 54.30% in the prior year",
+          "value": 54.3,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2005",
+          "line_item": "weighted average expected volatility of underlying stock price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Weighted average expected volatility decreased by 24.7 percentage points",
+          "value": 24.7,
+          "unit": "percentage points",
+          "scale": "none",
+          "period": "2005 to 2006",
+          "line_item": "weighted average expected volatility of underlying stock price",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "29.6%",
+            "54.30%"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -24.699999999999996
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Weighted average risk-free interest rate increased to 5.08%",
+          "value": 5.08,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2006",
+          "line_item": "weighted average risk-free interest rate",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Weighted average risk-free interest rate was 3.72% in the prior year",
+          "value": 3.72,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2005",
+          "line_item": "weighted average risk-free interest rate",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Weighted average risk-free interest rate rose 1.36 percentage points",
+          "value": 1.36,
+          "unit": "percentage points",
+          "scale": "none",
+          "period": "2005 to 2006",
+          "line_item": "weighted average risk-free interest rate",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "5.08%",
+            "3.72%"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 1.3599999999999999
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Expected life remained unchanged at six months",
+          "value": 6,
+          "unit": "months",
+          "scale": "none",
+          "period": "2005 to 2006",
+          "line_item": "expected life of the shares",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Claimed 63.1% increase in purchase price",
+          "value": 63.1,
+          "unit": "percent",
+          "scale": "percent",
+          "period": null,
+          "line_item": "weighted average purchase price",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "derived_fallback_lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}

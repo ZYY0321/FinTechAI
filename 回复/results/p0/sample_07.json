@@ -1,0 +1,578 @@
+{
+  "id": "ETR/2016/page_23.pdf-1",
+  "index": 241,
+  "conditions": {
+    "C1": {
+      "commentary": "Entergy Corporation’s utility net revenue grew approximately 1.64% in 2015, rising to $5,829 million from $5,735 million in 2014. The $94 million increase, divided by the prior-year base, indicates modest growth despite stronger underlying contributions from pricing and demand-related factors.\n\nRetail electric pricing added $187 million, making it the largest positive driver in the revenue bridge. The excerpt attributes this primarily to formula rate plan increases, higher energy efficiency rider revenue, and an annual net rate increase at Entergy Mississippi. Volume and weather contributed another $95 million.\n\nThese gains were substantially offset by regulatory and other items. Louisiana business combination customer credits reduced net revenue by $107 million, while the MISO deferral and Waterford replacement steam generator provision lowered it by $35 million and $32 million, respectively. Other factors detracted $14 million. Overall, favorable pricing and volume/weather supported growth, but customer credits and provisions limited the reported improvement.",
+      "words": 148,
+      "n_claims": 10,
+      "claim_precision": 0.0,
+      "errors": 10,
+      "errors_per_100w": 6.756756756756757,
+      "claims": [
+        {
+          "claim_text": "utility net revenue grew approximately 1.64% in 2015",
+          "value": 1.64,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2015",
+          "line_item": "net revenue",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "$5,829 million (2015 net revenue)",
+            "$5,735 million (2014 net revenue)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -1.5706806282722512
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "rising to $5,829 million",
+          "value": 5829,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "net revenue",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "from $5,735 million in 2014",
+          "value": 5735,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "net revenue",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "The $94 million increase",
+          "value": 94,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "net revenue",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "$5,829 million (2015 net revenue)",
+            "$5,735 million (2014 net revenue)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -9000000.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Retail electric pricing added $187 million",
+          "value": 187,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "retail electric price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Volume and weather contributed another $95 million",
+          "value": 95,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "volume/weather",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Louisiana business combination customer credits reduced net revenue by $107 million",
+          "value": 107,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "louisiana business combination customer credits",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "the MISO deferral ... lowered it by ... $35 million",
+          "value": 35,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "miso deferral",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Waterford replacement steam generator provision lowered it by ... $32 million",
+          "value": 32,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "waterford 3 replacement steam generator provision",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Other factors detracted $14 million",
+          "value": 14,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "other",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "Entergy Corporation’s utility net revenue grew approximately 1.64% in 2015, rising to $5,829 million from $5,735 million in 2014. The $94 million increase, divided by the prior-year base, indicates modest growth despite substantial positive contributions from pricing and demand-related factors.\n\nRetail electric pricing added $187 million, making it the largest positive driver in the revenue bridge. The excerpt attributes this primarily to formula rate plan increases, energy efficiency rider revenues, and an annual net rate increase at Entergy Mississippi. Volume and weather contributed a further $95 million, bringing the combined benefit from these drivers to $282 million.\n\nThese gains were partly offset by $107 million of Louisiana business combination customer credits, a $35 million MISO deferral, and a $32 million Waterford replacement steam generator provision. Other items reduced net revenue by $14 million. Overall, stronger pricing and favorable volume/weather supported growth, but regulatory and project-related deductions significantly constrained the reported increase.",
+      "words": 151,
+      "n_claims": 11,
+      "claim_precision": 0.0,
+      "errors": 11,
+      "errors_per_100w": 7.28476821192053,
+      "claims": [
+        {
+          "claim_text": "utility net revenue grew approximately 1.64% in 2015",
+          "value": 1.64,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2015",
+          "line_item": "net revenue",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "$5,829 million (2015 net revenue)",
+            "$5,735 million (2014 net revenue)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -1.5706806282722512
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "net revenue rising to $5,829 million",
+          "value": 5829,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "net revenue",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "from $5,735 million in 2014",
+          "value": 5735,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "net revenue",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "The $94 million increase",
+          "value": 94,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "net revenue",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "$5,829 million (2015 net revenue)",
+            "$5,735 million (2014 net revenue)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -9000000.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Retail electric pricing added $187 million",
+          "value": 187,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "retail electric price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Volume and weather contributed a further $95 million",
+          "value": 95,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "volume/weather",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "bringing the combined benefit from these drivers to $282 million",
+          "value": 282,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "retail electric price + volume/weather",
+          "claim_type": "derived",
+          "operation": "sum",
+          "operands": [
+            "$187 million (retail electric price)",
+            "$95 million (volume/weather)"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -282000000.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "$107 million of Louisiana business combination customer credits",
+          "value": 107,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "louisiana business combination customer credits",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "a $35 million MISO deferral",
+          "value": 35,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "miso deferral",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "a $32 million Waterford replacement steam generator provision",
+          "value": 32,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "waterford 3 replacement steam generator provision",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Other items reduced net revenue by $14 million",
+          "value": 14,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "other",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "Entergy Corporation’s utility net revenue grew approximately 1.64% in 2015, rising from $5,735 million  to $5,829 million . The $94 million increase, divided by the prior-year base, indicates modest growth despite substantial regulatory offsets.\n\nRetail electric pricing was the largest positive driver, contributing $187 million , while volume and weather added $95 million . The pricing improvement reflected formula rate plan increases, energy efficiency rider revenue and a Mississippi rate increase.\n\nHowever, Louisiana business combination customer credits reduced net revenue by $107 million . The MISO deferral and Waterford replacement steam generator provision also lowered revenue by $35 million  and $32 million , respectively. Overall, pricing and volume gains outweighed these headwinds, but the offsets materially constrained reported growth.",
+      "words": 119,
+      "n_claims": 9,
+      "claim_precision": 0.1111111111111111,
+      "errors": 8,
+      "errors_per_100w": 6.722689075630252,
+      "claims": [
+        {
+          "claim_text": "utility net revenue grew approximately 1.64% in 2015",
+          "value": 1.64,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2015",
+          "line_item": "utility net revenue",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "2015 net revenue $5,829 million",
+            "2014 net revenue $5,735 million"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.0
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "net revenue in 2015 was $5,735 million (prior year)",
+          "value": 5735,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2014",
+          "line_item": "2014 net revenue",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "net revenue rose to $5,829 million",
+          "value": 5829,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "2015 net revenue",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "The $94 million increase",
+          "value": 94,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "net revenue",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "2015 net revenue $5,829 million",
+            "2014 net revenue $5,735 million"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 0.0
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Retail electric pricing contributed $187 million",
+          "value": 187,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "retail electric price",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "volume and weather added $95 million",
+          "value": 95,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "volume/weather",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "scale_unit_error",
+            "mode": "lookup"
+          },
+          "label": "scale_unit_error"
+        },
+        {
+          "claim_text": "Louisiana business combination customer credits reduced net revenue by $107 million",
+          "value": 107,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "louisiana business combination customer credits",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "The MISO deferral lowered revenue by $35 million",
+          "value": 35,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "miso deferral",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "the Waterford replacement steam generator provision lowered revenue by $32 million",
+          "value": 32,
+          "unit": "USD",
+          "scale": "million",
+          "period": "2015",
+          "line_item": "waterford 3 replacement steam generator provision",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "Entergy Corporation’s utility net revenue grew approximately 1.64% in 2015 compared with 2014. This modest growth reflected stronger underlying contributions from pricing and demand-related factors, substantially offset by regulatory and other items.\n\nRetail electric pricing was the largest positive driver in the revenue bridge. The commentary attributes this primarily to formula rate plan increases, higher energy efficiency rider revenue, and an annual net rate increase at Entergy Mississippi. Volume and weather also contributed positively to the year-over-year improvement.\n\nLouisiana business combination customer credits were the largest negative driver. The MISO deferral and Waterford 3 replacement steam generator provision also reduced net revenue, while other factors created an additional offset. Overall, favorable pricing and volume/weather supported growth, but customer credits, deferrals, and provisions absorbed much of those gains and limited the reported improvement.",
+      "words": 132,
+      "n_claims": 1,
+      "claim_precision": 1.0,
+      "errors": 0,
+      "errors_per_100w": 0.0,
+      "claims": [
+        {
+          "claim_text": "Entergy Corporation's utility net revenue grew approximately 1.64% in 2015 compared with 2014",
+          "value": 1.64,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2015 vs 2014",
+          "line_item": "utility net revenue",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "2015 net revenue",
+            "2014 net revenue"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.0
+          },
+          "label": "supported"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}

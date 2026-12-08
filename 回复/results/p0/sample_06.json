@@ -1,0 +1,737 @@
+{
+  "id": "AWK/2017/page_148.pdf-4",
+  "index": 1013,
+  "conditions": {
+    "C1": {
+      "commentary": "AWCC’s weighted average interest rate computed on a daily basis increased by approximately 58.97% from 2016 to 2017, rising from 0.78% to 1.24%. This represents a 0.46 percentage-point increase, indicating materially higher borrowing costs despite lower average borrowing balances.\n\nAverage borrowings declined from 850 to 779 in the table’s reported units, a decrease of approximately 8.35%. However, maximum borrowings outstanding increased from 1,016 to 1,135, or approximately 11.71%, suggesting greater peak funding requirements even as average usage fell. The weighted average interest rate at December 31 also rose, from 0.98% to 1.61%, an increase of 0.63 percentage points, reinforcing the higher funding-cost trend.\n\nThe consolidated debt-to-capitalization ratio of 0.59 remained below the credit facility’s limit of 0.70, providing covenant headroom. While a securities downgrade would not trigger borrowing default or prepayment, the excerpt notes that it could increase credit-facility fees and interest charges, representing an additional potential financing-cost risk.",
+      "words": 149,
+      "n_claims": 15,
+      "claim_precision": 0.5333333333333333,
+      "errors": 7,
+      "errors_per_100w": 4.697986577181208,
+      "claims": [
+        {
+          "claim_text": "weighted average interest rate computed on a daily basis increased by approximately 58.97% from 2016 to 2017",
+          "value": 58.97,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016 to 2017",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "0.78%",
+            "1.24%"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -37.096774193548384
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "rising from 0.78%",
+          "value": 0.78,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "to 1.24%",
+          "value": 1.24,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2017",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "This represents a 0.46 percentage-point increase",
+          "value": 0.46,
+          "unit": "percentage points",
+          "scale": "none",
+          "period": "2016 to 2017",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "1.24%",
+            "0.78%"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.45999999999999996
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Average borrowings declined from 850 in the table's reported units",
+          "value": 850,
+          "unit": "$",
+          "scale": null,
+          "period": "2016",
+          "line_item": "average borrowings",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "to 779",
+          "value": 779,
+          "unit": "$",
+          "scale": null,
+          "period": "2017",
+          "line_item": "average borrowings",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "a decrease of approximately 8.35%",
+          "value": 8.35,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016 to 2017",
+          "line_item": "average borrowings",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "850",
+            "779"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 9.114249037227214
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "maximum borrowings outstanding increased from 1,016",
+          "value": 1016,
+          "unit": "$",
+          "scale": null,
+          "period": "2016",
+          "line_item": "maximum borrowings outstanding",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "to 1,135",
+          "value": 1135,
+          "unit": "$",
+          "scale": null,
+          "period": "2017",
+          "line_item": "maximum borrowings outstanding",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "or approximately 11.71%",
+          "value": 11.71,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016 to 2017",
+          "line_item": "maximum borrowings outstanding",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "1016",
+            "1135"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -10.619469026548673
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "The weighted average interest rate at December 31 also rose, from 0.98%",
+          "value": 0.98,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016",
+          "line_item": "weighted average interest rates as of december 31",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "to 1.61%",
+          "value": 1.61,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2017",
+          "line_item": "weighted average interest rates as of december 31",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "an increase of 0.63 percentage points",
+          "value": 0.63,
+          "unit": "percentage points",
+          "scale": "none",
+          "period": "2016 to 2017",
+          "line_item": "weighted average interest rates as of december 31",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "1.61%",
+            "0.98%"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.6300000000000001
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "The consolidated debt-to-capitalization ratio of 0.59",
+          "value": 0.59,
+          "unit": null,
+          "scale": "none",
+          "period": null,
+          "line_item": "consolidated debt-to-capitalization ratio",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        },
+        {
+          "claim_text": "remained below the credit facility's limit of 0.70",
+          "value": 0.7,
+          "unit": null,
+          "scale": "none",
+          "period": null,
+          "line_item": "credit facility debt-to-capitalization limit",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "entity_error",
+            "mode": "lookup"
+          },
+          "label": "entity_error"
+        }
+      ],
+      "trace_len": 0
+    },
+    "C2": {
+      "commentary": "AWCC’s weighted average interest rate computed on a daily basis increased by 58.97% from 2016 to 2017, rising from 0.78% to 1.24%. This relative increase, calculated as the rate difference divided by the 2016 rate, represents a 0.46 percentage-point rise, or 46 basis points, rather than a 0.46% increase.\n\nThe higher borrowing rate coincided with lower average borrowings, which declined from 850 to 779 in the table’s reported units, a reduction of 8.35%. However, maximum borrowings outstanding increased from 1,016 to 1,135, indicating that peak funding requirements rose despite the lower average balance. The year-end weighted average interest rate also climbed, reaching 1.61% versus 0.98%, reinforcing the evidence of higher financing rates.\n\nThe company’s consolidated debt-to-capitalization ratio of 0.59 remained below the credit facility’s 0.70 limit. This indicates covenant headroom, although the excerpt cautions that a securities downgrade could increase facility fees and interest charges.",
+      "words": 145,
+      "n_claims": 1,
+      "claim_precision": 0.0,
+      "errors": 0,
+      "errors_per_100w": 0.0,
+      "claims": [
+        {
+          "claim_text": "{\"claims\":[{\"claim_text\":\"weighted average interest rate computed on a daily basis increased by 58.97% from 2016 to 2017\",\"value\":58.97,\"unit\":\"%\",\"scale\":\"percent\",\"period\":\"2016-2017\",\"line_item\":\"w",
+          "value": null,
+          "claim_type": "lookup",
+          "extract_error": true,
+          "verify": {
+            "label": "unverifiable_extract",
+            "mode": "lookup"
+          },
+          "label": "unverifiable_extract"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C3": {
+      "commentary": "AWCC’s weighted average interest rate computed on a daily basis increased by approximately 58.97% from 2016 to 2017, rising from 0.78%  to 1.24% . This represents a 0.46-percentage-point increase, indicating higher short-term funding costs despite lower average borrowings.\n\nAverage borrowings declined from 850  to 779 , down approximately 8.35%, in the table’s reported units. However, maximum borrowings outstanding increased from 1,016  to 1,135 , suggesting greater peak funding needs despite the lower average balance. The year-end weighted average interest rate also rose, from 0.98%  to 1.61% , reinforcing the evidence of more expensive borrowing. The consolidated debt-to-capitalization ratio remained within the credit facility’s limit, providing some financial flexibility.",
+      "words": 108,
+      "n_claims": 11,
+      "claim_precision": 0.7272727272727273,
+      "errors": 3,
+      "errors_per_100w": 2.7777777777777777,
+      "claims": [
+        {
+          "claim_text": "Weighted average interest rate computed on a daily basis increased by approximately 58.97% from 2016 to 2017",
+          "value": 58.97,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016 to 2017",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "1.24%",
+            "0.78%"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 58.974358974358964
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Weighted average interest rate computed on a daily basis in 2016 was 0.78%",
+          "value": 0.78,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Weighted average interest rate computed on a daily basis in 2017 was 1.24%",
+          "value": 1.24,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2017",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "The rate increase represents a 0.46-percentage-point increase",
+          "value": 0.46,
+          "unit": "percentage points",
+          "scale": "percent",
+          "period": "2016 to 2017",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "1.24%",
+            "0.78%"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.45999999999999996
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Average borrowings in 2016 were 850",
+          "value": 850,
+          "unit": "$",
+          "scale": null,
+          "period": "2016",
+          "line_item": "average borrowings",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Average borrowings in 2017 were 779",
+          "value": 779,
+          "unit": "$",
+          "scale": null,
+          "period": "2017",
+          "line_item": "average borrowings",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Average borrowings declined approximately 8.35%",
+          "value": 8.35,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016 to 2017",
+          "line_item": "average borrowings",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "779",
+            "850"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -8.352941176470589
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "Maximum borrowings outstanding in 2016 were 1,016",
+          "value": 1016,
+          "unit": "$",
+          "scale": null,
+          "period": "2016",
+          "line_item": "maximum borrowings outstanding",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Maximum borrowings outstanding in 2017 were 1,135",
+          "value": 1135,
+          "unit": "$",
+          "scale": null,
+          "period": "2017",
+          "line_item": "maximum borrowings outstanding",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "Year-end weighted average interest rate in 2016 was 0.98%",
+          "value": 0.98,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2016",
+          "line_item": "weighted average interest rates as of December 31",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "Year-end weighted average interest rate in 2017 was 1.61%",
+          "value": 1.61,
+          "unit": "%",
+          "scale": "percent",
+          "period": "2017",
+          "line_item": "weighted average interest rates as of December 31",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        }
+      ],
+      "trace_len": 1
+    },
+    "C4": {
+      "commentary": "AWCC’s weighted average interest rate computed on a daily basis rose from 0.78% in 2016 to 1.24% in 2017, an increase of 0.46 percentage points, or approximately 58.97%. This indicates a higher average borrowing rate, although the table alone does not establish the change in total interest expense.\n\nAverage borrowings fell from $850 to $779 in the table’s reported units, a decline of approximately 8.35%. In contrast, maximum borrowings outstanding increased from $1,016 to $1,135, or approximately 11.71%. The divergence suggests greater peak funding needs despite lower average borrowing usage during the year.\n\nThe weighted average interest rate at December 31 also increased, rising from 0.98% to 1.61%. That 0.63-percentage-point increase reinforces the upward trend in borrowing rates. Taken together, the figures show reduced average borrowing balances alongside higher peak borrowings and higher interest rates in 2017.",
+      "words": 137,
+      "n_claims": 13,
+      "claim_precision": 0.6153846153846154,
+      "errors": 5,
+      "errors_per_100w": 3.64963503649635,
+      "claims": [
+        {
+          "claim_text": "weighted average interest rate computed on a daily basis was 0.78% in 2016",
+          "value": 0.78,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2016",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "weighted average interest rate computed on a daily basis rose to 1.24% in 2017",
+          "value": 1.24,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2017",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "an increase of 0.46 percentage points in the weighted average interest rate",
+          "value": 0.46,
+          "unit": "percentage points",
+          "scale": "none",
+          "period": "2017 vs 2016",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "1.24",
+            "0.78"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.45999999999999996
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "an increase of approximately 58.97% in the weighted average interest rate",
+          "value": 58.97,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2017 vs 2016",
+          "line_item": "weighted average interest rates computed on daily basis",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "0.78",
+            "1.24"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -37.096774193548384
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "average borrowings were $850",
+          "value": 850,
+          "unit": "USD",
+          "scale": null,
+          "period": "2016",
+          "line_item": "average borrowings",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "average borrowings were $779",
+          "value": 779,
+          "unit": "USD",
+          "scale": null,
+          "period": "2017",
+          "line_item": "average borrowings",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "average borrowings declined by approximately 8.35%",
+          "value": 8.35,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2017 vs 2016",
+          "line_item": "average borrowings",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "850",
+            "779"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": 9.114249037227214
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "maximum borrowings outstanding were $1,016",
+          "value": 1016,
+          "unit": "USD",
+          "scale": null,
+          "period": "2016",
+          "line_item": "maximum borrowings outstanding",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "maximum borrowings outstanding were $1,135",
+          "value": 1135,
+          "unit": "USD",
+          "scale": null,
+          "period": "2017",
+          "line_item": "maximum borrowings outstanding",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "unsupported",
+            "mode": "lookup"
+          },
+          "label": "unsupported"
+        },
+        {
+          "claim_text": "maximum borrowings outstanding increased by approximately 11.71%",
+          "value": 11.71,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2017 vs 2016",
+          "line_item": "maximum borrowings outstanding",
+          "claim_type": "derived",
+          "operation": "pct_change",
+          "operands": [
+            "1016",
+            "1135"
+          ],
+          "verify": {
+            "label": "arith_error",
+            "mode": "derived",
+            "expected": -10.619469026548673
+          },
+          "label": "arith_error"
+        },
+        {
+          "claim_text": "weighted average interest rate at December 31 was 0.98%",
+          "value": 0.98,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2016",
+          "line_item": "weighted average interest rates as of december 31",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "weighted average interest rate at December 31 rose to 1.61%",
+          "value": 1.61,
+          "unit": "percent",
+          "scale": "percent",
+          "period": "2017",
+          "line_item": "weighted average interest rates as of december 31",
+          "claim_type": "lookup",
+          "operation": null,
+          "operands": [],
+          "verify": {
+            "label": "supported",
+            "mode": "lookup"
+          },
+          "label": "supported"
+        },
+        {
+          "claim_text": "a 0.63-percentage-point increase in the December 31 weighted average interest rate",
+          "value": 0.63,
+          "unit": "percentage points",
+          "scale": "none",
+          "period": "2017 vs 2016",
+          "line_item": "weighted average interest rates as of december 31",
+          "claim_type": "derived",
+          "operation": "diff",
+          "operands": [
+            "1.61",
+            "0.98"
+          ],
+          "verify": {
+            "label": "supported",
+            "mode": "derived",
+            "expected": 0.6300000000000001
+          },
+          "label": "supported"
+        }
+      ],
+      "trace_len": 1
+    }
+  }
+}
