@@ -66,3 +66,10 @@ P0 10 段重抽弃权率 **18.8%**（13/69）< 20% → 采用 `extract_v2`（要
 - 软化 extract_failed **保留**；偏差用覆盖率门槛分离，不改回硬作废。
 - 每模型满 200 即推一次。
 
+## 09 中间进度（11:51 推送）
+
+- `gpt-6-astra`: n=88 ef=29 low_cov_frac=0.35 | P(err|ans) all=0.5185185185185185 (n_ans=27) / cov≥0.8=0.5384615384615384 (n_ans=26) | primary=either_ok
+- `opus-5-5`: n=56 ef=26 low_cov_frac=0.70 | P(err|ans) all=0.8333333333333334 (n_ans=6) / cov≥0.8=0.8333333333333334 (n_ans=6) | primary=either_ok
+- `gpt-6-sol`: n=86 ef=16 low_cov_frac=0.24 | P(err|ans) all=0.5333333333333333 (n_ans=30) / cov≥0.8=0.5357142857142857 (n_ans=28) | primary=either_ok
+
+明细：`/Users/zhangyingying/FinTechAI/回复/results/p1a/summary.json`

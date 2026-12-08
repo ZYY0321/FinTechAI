@@ -16,7 +16,17 @@
       "model": "gpt-6-sol/azure_L/qwb"
     }
   ],
-  "extract": {
+  "extract_pool": [
+    {
+      "channel": "fableo",
+      "model": "claude-fable-5-2/anthropic_L/sfo"
+    },
+    {
+      "channel": "fableg",
+      "model": "claude-fable-5-2/anthropic_L/sfg"
+    }
+  ],
+  "extract_meta": {
     "channel": "fableo",
     "model": "claude-fable-5-2/anthropic_L/sfo",
     "name": "fable-5-2",
@@ -100,14 +110,17 @@
     }
   },
   "n": 200,
-  "started": "2026-12-08 11:33:55",
+  "workers_per_model": 8,
+  "parallel_models": true,
+  "started": "2026-12-08 11:46:32",
   "roles": {
     "writers": [
       "gpt-6-astra/azure_L/qwb",
       "claude-opus-5-5/anthropic_L/sfo",
       "gpt-6-sol/azure_L/qwb"
     ],
-    "extractor": "claude-fable-5-2/anthropic_L/sfo",
-    "note": "extractor is not one of the three writers (03)"
-  }
+    "extractor": "fable-5-2 (rotated fableo/fableg/fablen)",
+    "note": "extractor is not one of the three writers (03); 09 parallel"
+  },
+  "coverage_gate": 0.8
 }
