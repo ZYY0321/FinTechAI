@@ -1,7 +1,7 @@
 # Presentation: slide content + speaker script
 
 15 minutes. Academic format: numbered neutral section titles, three-line tables, no slogan titles, no decorative diagrams.
-Numbers marked `[N]` are placeholders to be replaced when the full run lands. Current partial values (gpt-6-astra, n=44) are noted in brackets for reference only.
+Result A numbers are final (200 examples per writer; opus at n=141 and still running). Numbers still marked `[N]` belong to Result B and the remedies, which are pending.
 
 Timing plan: §1 motivation 3 min · §2 method 3 min · §3 result A 3 min · §4 result B 3 min · §5 remedies + limits 2.5 min · close 0.5 min.
 
@@ -67,18 +67,18 @@ For the experiments we use two hundred examples drawn from the FinQA test set wi
 
 ## Slide 6 — 5. Result A: a correct answer does not mean correct numbers
 
-Figure 1: P(paragraph contains at least one wrong number | final answer correct), by model, with 95% confidence intervals.
-Headline: **`[N]`% of answer-correct paragraphs contain at least one wrong number.** (partial run: 52.2%, CI [0.30, 0.74], n=23)
+Figure 1: P(paragraph contains at least one wrong number | final answer correct), by model, with bootstrap 95% confidence intervals. astra [0.505, 0.697] n=99 · sol [0.418, 0.615] n=91 · opus [0.587, 0.848] n=46.
+Headline: **52–72% of answer-correct paragraphs contain at least one wrong number** (sol 0.516, astra 0.606, opus 0.717), while claim precision stays near 0.82 for all three.
 
 **Script.**
-This is our first result. Among the paragraphs whose final answer is correct — that is, the ones a question-answering benchmark would score as a success — roughly `[N]` per cent still contain at least one incorrect number somewhere else in the text. The interval shown is a bootstrap confidence interval over examples. What this says is that answer accuracy and numerical faithfulness are genuinely different quantities, and that reporting only the first one gives a reader a misleading picture of how reliable the writing is.
+This is our first result. Among the paragraphs whose final answer is correct — that is, the ones a question-answering benchmark would score as a success — between about a half and three quarters still contain at least one incorrect number somewhere else in the text. The interval shown is a bootstrap confidence interval over examples. What this says is that answer accuracy and numerical faithfulness are genuinely different quantities, and that reporting only the first one gives a reader a misleading picture of how reliable the writing is.
 
 ---
 
 ## Slide 7 — 6. Which kinds of error survive a correct answer
 
 Figure 2: error-type distribution within answer-correct paragraphs.
-Partial counts for reference: unsupported 8 · scale/unit 7 · arithmetic 6 · entity 4.
+Counts within answer-correct paragraphs (astra / sol): arithmetic 50 / 46 · scale-unit 39 / 26 · unsupported 36 / 29 · entity 3 / 8.
 
 **Script.**
 It is also worth asking what kind of errors these are, because that shapes what one can do about them. In our data the most common failures are values that are simply not supported by the source at all, together with scale and unit confusions, and these are more frequent than plain arithmetic mistakes. That ordering matters for the last part of the talk, since the standard remedy people reach for is a calculator, and a calculator does nothing about a figure that was never in the table.
@@ -97,7 +97,7 @@ Our second result concerns the other standard protocol. When we give a judge mod
 
 ## Slide 9 — 8. How reliable is the verifier itself
 
-Three-line table: false-alarm rate 3.6% (4/110); false-pass rate 13.3% → 2.1% after tightening; abstention rate `[N]`%.
+Three-line table: false-alarm rate 3.6% (4/110); false-pass rate 13.3% → 2.1% after tightening; abstention rate 21–23% across writers.
 
 **Script.**
 Since our own verifier is the reference for everything else, we audited it in both directions rather than one. Flagging a correct claim as wrong happens in under four per cent of cases. The opposite error, accepting a claim that is actually wrong, was initially more common at thirteen per cent, and almost all of those cases came from a single over-permissive rule, which we tightened. The point we want to make is that we did not make those claims pass; we made the verifier abstain, which is why the abstention rate is reported alongside, and it also means the figure on the earlier slide should be read as a lower bound on how often the writing is wrong.
@@ -124,7 +124,7 @@ We should be clear about what this does not establish. All of our evidence comes
 
 ## Slide 12 — 11. Conclusion
 
-Three lines: answer accuracy hides roughly `[N]`% of faulty paragraphs; model judges are weakest exactly where recomputation is required; verify by recomputing, and report abstention honestly.
+Three lines: answer accuracy hides half to three quarters of faulty paragraphs; model judges are weakest exactly where recomputation is required; verify by recomputing, and report abstention honestly.
 
 **Script.**
 To summarise, if a system writes financial commentary, measuring only the answer will miss a large fraction of the paragraphs that contain a wrong number, and handing the checking to another model will miss precisely the derived quantities that matter most in finance. Recomputation from the source catches both, provided one is willing to let the checker say that it does not know. Thank you — we are happy to take questions.
