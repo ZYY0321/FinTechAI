@@ -81,3 +81,10 @@ P0 10 段重抽弃权率 **18.8%**（13/69）< 20% → 采用 `extract_v2`（要
 - abstention=0.227；precision=0.821；primary=either_ok
 - 其余仍在跑：见 summary.json
 
+## 09/10 astra 满 200（12:21）
+
+- `gpt-6-astra`：**n=200**，ef=0（0.0%），low_cov_frac=0.01
+- P(err|ans) all=0.606（n_ans=99） / cov≥0.8=0.612（n_ans=98）
+- abstention=0.216；precision=0.823；primary=either_ok
+- opus 仍在跑（见 summary）
+
