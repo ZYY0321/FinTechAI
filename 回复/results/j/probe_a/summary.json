@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "n_wrong_paras": 341,
+    "n_located": 241,
+    "n_skipped_no_matching_claim": 100
+  },
+  "vtool_overall": {
+    "n": 241,
+    "hard_error": 3,
+    "recall": 0.012448132780082987,
+    "supported": 195,
+    "supported_rate": 0.8091286307053942,
+    "unverifiable": 43,
+    "unverifiable_rate": 0.17842323651452283,
+    "buckets": {
+      "supported": 195,
+      "unverifiable": 43,
+      "hard_error": 3
+    },
+    "labels": {
+      "supported": 195,
+      "unverifiable_extract": 43,
+      "arith_error": 3
+    }
+  },
+  "rule_overall": {
+    "n": 241,
+    "hard_error": 0,
+    "recall": 0.0,
+    "supported": 200,
+    "supported_rate": 0.8298755186721992,
+    "unverifiable": 41,
+    "unverifiable_rate": 0.17012448132780084,
+    "buckets": {
+      "supported": 200,
+      "unverifiable": 41
+    },
+    "labels": {
+      "supported": 200,
+      "unverifiable_extract": 41
+    }
+  },
+  "vtool_lookup": {
+    "n": 82,
+    "hard_error": 0,
+    "recall": 0.0,
+    "supported": 53,
+    "supported_rate": 0.6463414634146342,
+    "unverifiable": 29,
+    "unverifiable_rate": 0.35365853658536583,
+    "buckets": {
+      "supported": 53,
+      "unverifiable": 29
+    },
+    "labels": {
+      "supported": 53,
+      "unverifiable_extract": 29
+    }
+  },
+  "vtool_derived": {
+    "n": 159,
+    "hard_error": 3,
+    "recall": 0.018867924528301886,
+    "supported": 142,
+    "supported_rate": 0.8930817610062893,
+    "unverifiable": 14,
+    "unverifiable_rate": 0.0880503144654088,
+    "buckets": {
+      "supported": 142,
+      "unverifiable": 14,
+      "hard_error": 3
+    },
+    "labels": {
+      "supported": 142,
+      "unverifiable_extract": 14,
+      "arith_error": 3
+    }
+  },
+  "rule_lookup": {
+    "n": 82,
+    "hard_error": 0,
+    "recall": 0.0,
+    "supported": 76,
+    "supported_rate": 0.926829268292683,
+    "unverifiable": 6,
+    "unverifiable_rate": 0.07317073170731707,
+    "buckets": {
+      "supported": 76,
+      "unverifiable": 6
+    },
+    "labels": {
+      "supported": 76,
+      "unverifiable_extract": 6
+    }
+  },
+  "rule_derived": {
+    "n": 159,
+    "hard_error": 0,
+    "recall": 0.0,
+    "supported": 124,
+    "supported_rate": 0.779874213836478,
+    "unverifiable": 35,
+    "unverifiable_rate": 0.22012578616352202,
+    "buckets": {
+      "supported": 124,
+      "unverifiable": 35
+    },
+    "labels": {
+      "supported": 124,
+      "unverifiable_extract": 35
+    }
+  },
+  "gate": {
+    "vtool_recall": 0.012448132780082987,
+    "verdict": "FAIL_disabled",
+    "criterion": ">=0.70 usable; 0.40-0.70 lower-bound; <0.40 report"
+  }
+}
