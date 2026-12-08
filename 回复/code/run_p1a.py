@@ -27,11 +27,10 @@ MODELS = [
     {"name": "gpt-6-sol", "channel": "gpt", "model": "gpt-6-sol/azure_L/qwb"},
 ]
 
-# Extractor: rotate across fable channels so 3 writers + extract don't serialize on one key
+# Extractor: rotate fableo/fableg (fablen listed in /v1/models but chat → 500 模型不可用)
 EXTRACT_POOL = [
     {"channel": "fableo", "model": "claude-fable-5-2/anthropic_L/sfo"},
     {"channel": "fableg", "model": "claude-fable-5-2/anthropic_L/sfg"},
-    {"channel": "fablen", "model": "claude-fable-5-2/awsb_L/sfn"},
 ]
 _EXTRACTOR_FILE = ROOT / "results" / "p1a" / "EXTRACTOR.json"
 if _EXTRACTOR_FILE.exists():
@@ -82,13 +81,25 @@ def process_one(ex: dict, m: dict) -> dict:
     g = generate_c1(ex, channel=m["channel"], model=m["model"])
     table = ex.get("table") or ex.get("table_ori")
     table_md = table_to_markdown(table)
-    ext = next_extract()
-    claims = extract_claims(
-        g["commentary"],
-        table_md,
-        channel=ext["channel"],
-        model=ext["model"],
-    )
+    last_err: Exception | None = None
+    claims = None
+    ext = EXTRACT_POOL[0]
+    for _try in range(len(EXTRACT_POOL)):
+        ext = next_extract()
+        try:
+            claims = extract_claims(
+                g["commentary"],
+                table_md,
+                channel=ext["channel"],
+                model=ext["model"],
+            )
+            last_err = None
+            break
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            continue
+    if last_err is not None or claims is None:
+        raise last_err or RuntimeError("extract failed all channels")
     verified = verify_claims(claims, table, ex.get("pre_text"), ex.get("post_text"))
     ans = answer_correct(g["commentary"], ex.get("qa") or {})
     cov = paragraph_coverage(g["commentary"], verified)
