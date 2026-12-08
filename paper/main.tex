@@ -14,6 +14,7 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{multirow}
+\usepackage{natbib}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
@@ -57,16 +58,16 @@ Our contributions are as follows.
 \section{Related Work}
 
 \paragraph{Numerical reasoning over financial documents.}
-\todo{FinQA, ConvFinQA, TAT-QA, DocFinQA, FinanceBench, DocMath-Eval. Point: all score a final answer; we score every number in free-form text.}
+Financial question answering over tables and filings is well established, from FinQA~\cite{chen2021finqa} and its conversational extension~\cite{chen2022convfinqa} to TAT-QA~\cite{zhu2021tatqa}, DocFinQA~\cite{reddy2024docfinqa}, FinanceBench~\cite{islam2023financebench} and DocMath-Eval~\cite{zhao2024docmatheval}. All score a single answer per example. Our measurements are over every number a model writes, and Section~\ref{sec:disjoint} shows that the two differ even in which outputs they call faulty.
 
 \paragraph{Financial LLMs and their evaluation.}
-\todo{BloombergGPT, FinGPT, FinBen/PIXIU, hallucination studies in finance.}
+Domain models and benchmarks for finance include BloombergGPT~\cite{wu2023bloomberggpt}, FinGPT~\cite{yang2023fingpt} and the broad task suite of FinBen~\cite{xie2024finben}; \citet{kang2023deficiency} document hallucination in financial settings and test mitigations. We hold the writer fixed and vary the verification regime instead.
 
 \paragraph{Claim-level factuality.}
-\todo{FActScore, SAFE/LongFact, AlignScore. Point: these decompose text into atomic facts but verify against retrieved text with an LLM judge; financial claims are numeric and derived, so we verify by recomputation.}
+Decomposing long text into atomic claims and scoring support follows FActScore~\cite{min2023factscore} and SAFE~\cite{wei2024longfact}, with AlignScore~\cite{zha2023alignscore} as a continuous alternative and FEVER~\cite{thorne2018fever} as the antecedent. These verify by judgement against retrieved evidence. Financial claims are frequently derived, so support cannot be read off the source without recomputing it, which is what makes an error taxonomy available to us and is also, as Section~\ref{sec:overflag} shows, a new source of false positives.
 
 \paragraph{Tools and self-correction.}
-\todo{PAL, PoT, Toolformer, ReAct; Self-Refine, CRITIC, RARR, CoVe, and evidence that LLMs cannot self-correct reasoning without external feedback. Point: our revise step uses external, programmatic feedback.}
+Offloading computation to an interpreter is standard practice~\cite{gao2023pal,chen2023pot}, as is tool use in a reasoning loop~\cite{schick2023toolformer,yao2023react}. For correction, Self-Refine~\cite{madaan2023selfrefine} relies on the model's own critique, while CRITIC~\cite{gou2024critic} and RARR~\cite{gao2023rarr} supply external evidence and Chain-of-Verification~\cite{dhuliawala2024cove} has the model check itself; \citet{huang2024cannot} argue that unaided self-correction does not work. Closest to our setting is FinVerify~\cite{guan2026finverify}, which argues that deterministic checking outperforms an LLM judge on financial claims. Our results qualify that: on free-form commentary, the deterministic verifier we built either flagged errors that did not exist or, once corrected, found none that did.
 
 \section{Method}
 
@@ -111,7 +112,13 @@ Closed-book generation (C1) is the main setting for the measurements above. We t
 \end{description}
 
 \section{Experimental Setup}
-\todo{Data: 200 FinQA test examples, seed 42. Models and exact IDs. Temperature 0. Extractor model. Metrics: claim precision, errors per 100 words, claim density, answer accuracy, error-type distribution, cost; bootstrap 95\% CIs over examples (1000 resamples). Verifier reliability: 100 claims judged independently, agreement and Cohen's $\kappa$.}
+\paragraph{Data.} We draw 200 examples from the FinQA test set with a fixed seed. Each example supplies a table, the text preceding and following it in the filing, a question and a gold answer. The gold answer is used only to compute answer accuracy and never as a reference for claim verification.
+
+\paragraph{Models.} Three writers are used: \texttt{gpt-6-sol}, \texttt{gpt-6-astra} and \texttt{claude-opus-5-5}, each producing one paragraph per example at temperature 0, for 600 paragraphs in total. Extraction uses \texttt{claude-fable-5-2}, chosen over an alternative by measured coverage rather than preference: against a regular-expression sweep of every numeric token in a paragraph, excluding bare years, repeated mentions and ordinals, it covers 99.1\% of verifiable tokens with a 2.4\% fabrication rate. \textsc{V-tool} runs on \texttt{gpt-6-astra}. Every adjudication in this paper is performed by \texttt{gpt-6-sol}, which is never the model whose output it adjudicates, and which is not shown the verifier's reasoning.
+
+\paragraph{Metrics.} We report the probability that a paragraph contains at least one incorrect claim given that its final answer is correct; answer accuracy against the gold answer at 1\% relative tolerance; claim precision over non-abstained claims; the abstention rate; claim density and confirmed errors per 100 words. Confidence intervals are bootstrap intervals over examples with 1000 resamples.
+
+\paragraph{Validation of the verifier.} Because every number above depends on the verifier, we audited it in both directions and report both. In the direction of false passes, 80 claims labelled supported were adjudicated, stratified towards derived claims drawing on several cells and lookups matched against prose; one was wrong, a rate of 1.25\%. In the direction of false flags, the verifier emitted only 92 flags across all 600 paragraphs, so we adjudicated all of them rather than sampling. Recall was measured separately, since neither audit establishes it: on 300 claims with injected errors of five known types, \textsc{V-tool} detects 92.7\%.
 
 \section{Results}
 \subsection{Correct answers, wrong paragraphs}
@@ -230,10 +237,20 @@ This is the third time in this study that an unvalidated artefact was nearly use
 We did not reach the tool and revision conditions described in Section~\ref{sec:remedies}. Establishing a verifier we were willing to trust consumed the available time, and we prefer to report that than to evaluate remedies with an instrument whose error rate we had not yet established. The conditions are implemented and the generation runs are complete; what is missing is verification we would stand behind.
 
 \section{Discussion and Limitations}
-\todo{Single dataset (FinQA, US filings); paragraphs are short; verifier handles numeric claims only, not qualitative ones such as ``strong growth''; extractor errors propagate; human audit is small.}
+Several limits bound what we have shown. All evidence comes from one dataset of US filings and from paragraphs of 120--180 words rather than full reports. We check numerical claims only, not qualitative characterisations such as describing growth as strong. Extraction sits upstream of verification, so a claim the extractor mangles is one we cannot judge; abstentions run at roughly one claim in ten and are reported alongside every rate.
+
+The most serious limit is statistical. After adjudication only 36 confirmed errors remain across 600 paragraphs, and the per-writer counts are 2, 3 and 8. We therefore claim a difference only between claude-opus-5-5 and the other two writers, and treat the ordering among the remaining pair as undetermined. A larger sample would be the single most valuable extension of this work, and nothing in the pipeline prevents it: the cost was adjudication, not generation.
+
+Finally, our adjudicator is itself a language model with a Python interpreter, not a human expert. We mitigated this by never letting a model adjudicate its own verdicts, by withholding the verifier's reasoning from the adjudicator, and by auditing in both directions; we did not eliminate it. A set of claims reserved for manual checking is intended to bound this residual and is not yet complete.
+
+A methodological point deserves recording, because it produced every retraction in this paper. Three times a quantity was nearly reported that would have been an artefact of an unvalidated reference: the deterministic verifier's flags, which yielded 52--75\% of answer-correct paragraphs faulty; the assumption that a wrong final answer implies a false claim, which yielded a verifier recall of 1.2\%; and the enforced-recomputation flags, which yielded judge recall of 30--41\%. In each case the pipeline was internally consistent and the numbers were plausible. What exposed them was auditing the reference itself, in both directions, and committing to acceptance thresholds before seeing the outcome.
 
 \section{Conclusion}
-\todo{}
+A language model that answers a financial question correctly may still write a paragraph containing a number that does not follow from the source, and the writer that scores worst on the question is not the one that writes most carefully. On 200 FinQA examples per writer, between 2\% and 12\% of answer-correct paragraphs contain an adjudication-confirmed numerical error, and the ranking by this measure is not the ranking by answer accuracy.
+
+Measuring this is harder than it appears. A deterministic verifier of the kind usually recommended was wrong on every one of 100 adjudicated disputes and, once its faults were repaired, detected none of 300 injected errors. Requiring a model to locate the cells and write the formula, and leaving the comparison to code, recovers 92.7\% of injected errors --- but flags arithmetic errors that are genuine only 14.5\% of the time, because it supplies a computation for sentences that contain none, and detects a substituted neighbouring row only a quarter of the time.
+
+Both failures point the same way. The difficult judgement in verifying financial prose is not performing the arithmetic but deciding whether a sentence makes a checkable numerical assertion at all, and neither approach makes that judgement explicitly. We would expect a verifier that decides this first, and abstains when the answer is no, to be the more useful next step.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
