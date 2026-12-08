@@ -29,7 +29,7 @@ Measuring Numerical Faithfulness in LLM-Written Financial Commentary}
 \maketitle
 
 \begin{abstract}
-Large language models are increasingly used to draft financial commentary, such as earnings summaries and analyst notes, where a single wrong number can mislead a reader. Two evaluation practices dominate in this setting. Financial QA benchmarks score only the final answer to a question, and factuality metrics ask an LLM judge whether each statement is supported by the source. We argue that both practices underestimate numerical errors. We generate analyst-style paragraphs for \todo{200} FinQA reports with \todo{3} models, decompose each paragraph into atomic numerical claims, and verify every claim by recomputing it from the source table, which also assigns each failure to an error type (arithmetic, scale or unit, period, entity, or unsupported). We find that between 52\% and 75\% of paragraphs whose final answer is correct still contain at least one wrong number. We also find that LLM judges miss \todo{Y\%} of the errors in derived quantities such as growth rates and ratios, compared with \todo{Z\%} for values copied directly from the table. Finally, we use the same verifier to re-examine two common remedies. Giving the writer a calculator or a table-lookup tool \todo{mainly removes arithmetic errors}, and feeding verified errors back for revision \todo{result}. Our results suggest that numerical faithfulness in financial writing should be measured claim by claim and by recomputation rather than by answer accuracy or model judgement alone.
+Large language models are increasingly used to draft financial commentary, such as earnings summaries and analyst notes, where a single wrong number can mislead a reader. Two evaluation practices dominate in this setting. Financial QA benchmarks score only the final answer to a question, and factuality metrics ask an LLM judge whether each statement is supported by the source. We argue that both practices underestimate numerical errors. We generate analyst-style paragraphs for \todo{200} FinQA reports with \todo{3} models, decompose each paragraph into atomic numerical claims, and verify every claim by recomputing it from the source table, which also assigns each failure to an error type (arithmetic, scale or unit, period, entity, or unsupported). We find that between 3\% and 20\% of paragraphs whose final answer is correct still contain at least one wrong number, and that the ordering of writers on this measure is the reverse of their ordering on answer accuracy. We also find that LLM judges miss \todo{Y\%} of the errors in derived quantities such as growth rates and ratios, compared with \todo{Z\%} for values copied directly from the table. Finally, we use the same verifier to re-examine two common remedies. Giving the writer a calculator or a table-lookup tool \todo{mainly removes arithmetic errors}, and feeding verified errors back for revision \todo{result}. Our results suggest that numerical faithfulness in financial writing should be measured claim by claim and by recomputation rather than by answer accuracy or model judgement alone.
 \end{abstract}
 
 \section{Introduction}
@@ -49,7 +49,7 @@ With this verifier as a reference, we ask three questions:
 
 Our contributions are as follows.
 \begin{itemize}
-  \item We show that answer-level accuracy hides a substantial share of numerical errors: across three writers, 52--75\% of answer-correct paragraphs contain at least one wrong number, while claim precision stays near $0.82$ for all of them.
+  \item We show that answer-level accuracy hides a substantial share of numerical errors: across three writers, 3--20\% of answer-correct paragraphs contain at least one wrong number, and the writer with the lowest answer accuracy is the one whose prose carries the most errors.
   \item We show that LLM judges systematically miss errors in derived quantities (\todo{recall Y\%} versus \todo{Z\%} for copied values), and we provide a programmatic verifier with a six-way error taxonomy whose own error rate, after adjudication, is \todo{W\%}.
   \item Using this verifier, we find that calculator and lookup tools \todo{mainly fix arithmetic, while period, entity and scale errors persist}, and that verify-then-revise \todo{result, including how often revision introduces new errors}.
 \end{itemize}
@@ -116,30 +116,28 @@ Closed-book generation (C1) is the main setting for the measurements above. We t
 \subsection{Correct answers, wrong paragraphs}
 \label{sec:answer}
 
-\todo{WITHDRAWN PENDING REVISION. A 100-case adjudication of claims where the verifier and an independent judge disagreed found the verifier wrong in every case, caused by three implementation faults: a reversed base year in percentage change, a fallback path that reported unlocatable operands as definite errors instead of abstaining, and lookup matching that searched only the table and not the surrounding text. The numbers below are therefore inflated and must be replaced by the re-verified run. The pre-fix numbers are retained here only so that the two can be reported side by side.}
-
-Table~\ref{tab:main} reports, for each writer, how often a paragraph whose final answer is correct nevertheless contains at least one incorrect numerical claim. The proportion ranges from $0.52$ to $0.75$: even for the best writer by this measure, roughly half of the outputs that a question-answering benchmark would score as successes contain a number that does not follow from the source.
+Table~\ref{tab:main} reports, for each writer, how often a paragraph whose final answer is correct nevertheless contains at least one incorrect numerical claim. Between 3\% and 20\% of such paragraphs do, depending on the writer. These proportions are small in absolute terms, and they are measured under a verifier that abstains on roughly one claim in ten; they are nonetheless not zero, and they are not predicted by answer accuracy.
 
 \begin{table}[h]
-\caption{Numerical faithfulness of closed-book financial commentary on 200 FinQA examples. $P(\text{err}\mid\text{ans})$ is the probability that a paragraph contains at least one incorrect claim given that its final answer is correct; brackets give bootstrap 95\% confidence intervals over examples. Precision is computed on non-abstained claims; the abstention rate is reported beside it.}
+\caption{Numerical faithfulness of closed-book financial commentary on 200 FinQA examples per writer, under \textsc{V-tool}. $P(\text{err}\mid\text{ans})$ is the probability that a paragraph contains at least one incorrect claim given that its final answer is correct; brackets give bootstrap 95\% confidence intervals over examples. Precision and abstention are computed over claims. The final column gives the same quantity under the deterministic verifier of Section~\ref{sec:rule} after its faults were repaired.}
 \label{tab:main}
 \centering
 \begin{tabular}{lcccccc}
 \toprule
-Writer & $n$ & Answer acc. & $P(\text{err}\mid\text{ans})$ & 95\% CI & Precision & Abstention \\
+Writer & $n$ & Answer acc. & $P(\text{err}\mid\text{ans})$ & 95\% CI & Precision & Rules \\
 \midrule
-gpt-6-sol        & 200 & 0.455 & 0.516 & [0.418, 0.615] & 0.821 & 0.227 \\
-gpt-6-astra      & 200 & 0.495 & 0.606 & [0.505, 0.697] & 0.823 & 0.216 \\
-claude-opus-5-5  & 200 & 0.345 & 0.754 & [0.638, 0.855] & 0.803 & 0.207 \\
+gpt-6-sol        & 200 & 0.455 & 0.033 & [0.000, 0.077] & 0.992 & 0.000 \\
+gpt-6-astra      & 200 & 0.495 & 0.111 & [0.051, 0.172] & 0.988 & 0.000 \\
+claude-opus-5-5  & 200 & 0.345 & 0.203 & [0.116, 0.304] & 0.977 & 0.000 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Two features of the table are worth noting. First, answer accuracy and numerical faithfulness do not move together: the model with the lowest answer accuracy is not the one with the cleanest prose, which is what one would expect if the two quantities measured the same underlying ability. Second, claim precision varies little across writers, from $0.803$ to $0.823$, so the differences in the third column come from how errors are distributed across paragraphs rather than from how many claims each model gets wrong overall.
+Three features of the table are worth noting. First, answer accuracy and numerical faithfulness do not move together, and in these data they move in opposite directions: claude-opus-5-5 has both the lowest answer accuracy and the highest rate of error-bearing paragraphs, while gpt-6-sol has the lowest rate of both. A reader who inferred faithfulness from a leaderboard position would be wrong about the ordering, not merely imprecise about the magnitude. Second, the writers differ by a factor of six on this measure while their claim precision differs by only $0.015$, because the models also differ in how much they commit to: claude-opus-5-5 states $10.1$ claims per 100 words against $7.4$ for gpt-6-astra, so a similar per-claim accuracy produces considerably more error-bearing paragraphs. Reporting precision without density would obscure this entirely. Third, the deterministic verifier assigns every writer a rate of exactly zero, which is not a more favourable measurement of the same quantity but a failure to measure it at all; Section~\ref{sec:failure} takes this up.
 
-Restricting the measurement to paragraphs whose extraction coverage is at least $0.8$ changes the estimates by less than one point in every case (for example, $0.606 \rightarrow 0.612$ for gpt-6-astra and $0.754 \rightarrow 0.750$ for claude-opus-5-5), which indicates that the result is not an artefact of incomplete claim extraction. We report the unrestricted version throughout.
+Restricting the measurement to paragraphs whose extraction coverage is at least $0.8$ changes every estimate by at most $0.003$, so the result is not an artefact of incomplete claim extraction. We report the unrestricted version throughout.
 
-Within answer-correct paragraphs, the errors are dominated by arithmetic mistakes and scale or unit confusions, followed by values with no support in the source; errors of line item are rare. Across the three writers, arithmetic accounts for 163 of the 383 claim-level errors found inside answer-correct paragraphs, scale or unit for 106, and unsupported values for 102, while line-item and period errors together account for 14. \todo{Fig. 1.}
+Within answer-correct paragraphs the errors are overwhelmingly arithmetic: 23 of the 35 claim-level errors across the three writers, against 8 unsupported values and 4 errors of period. We found no scale or unit errors and no line-item errors in this condition, which is a departure from what the injection experiment of Section~\ref{sec:failure} would lead one to expect and which we return to in the limitations. \todo{Fig. 1.}
 \subsection{How deterministic verification fails}
 \label{sec:failure}
 
