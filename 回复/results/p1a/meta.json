@@ -19,10 +19,88 @@
   "extract": {
     "channel": "fableo",
     "model": "claude-fable-5-2/anthropic_L/sfo",
-    "name": "fable-5-2"
+    "name": "fable-5-2",
+    "extract_prompt": "extract_v2.txt",
+    "abstention_probe_08": {
+      "abstention_rate": 0.18840579710144928,
+      "ab": 13,
+      "tot": 69,
+      "labels": {
+        "supported": 49,
+        "entity_unchecked": 9,
+        "arith_error": 5,
+        "unsupported": 1,
+        "scale_unit_error": 1,
+        "extract_failed": 4
+      },
+      "per": [
+        {
+          "id": "SNA/2018/page_31.pdf-1",
+          "n": 10,
+          "ab": 0,
+          "verbatim": 9
+        },
+        {
+          "id": "PNC/2012/page_174.pdf-1",
+          "n": 11,
+          "ab": 4,
+          "verbatim": 4
+        },
+        {
+          "id": "MRO/2004/page_125.pdf-1",
+          "n": 12,
+          "ab": 0,
+          "verbatim": 11
+        },
+        {
+          "id": "LKQ/2016/page_87.pdf-1",
+          "n": 8,
+          "ab": 5,
+          "verbatim": 3
+        },
+        {
+          "id": "AMT/2007/page_127.pdf-3",
+          "n": 0,
+          "ab": 1,
+          "failed": true
+        },
+        {
+          "id": "MRO/2007/page_136.pdf-2",
+          "n": 0,
+          "ab": 1,
+          "failed": true
+        },
+        {
+          "id": "AWK/2017/page_148.pdf-4",
+          "n": 0,
+          "ab": 1,
+          "failed": true
+        },
+        {
+          "id": "ETR/2016/page_23.pdf-1",
+          "n": 10,
+          "ab": 0,
+          "verbatim": 8
+        },
+        {
+          "id": "IP/2009/page_45.pdf-3",
+          "n": 14,
+          "ab": 0,
+          "verbatim": 8
+        },
+        {
+          "id": "LMT/2014/page_77.pdf-1",
+          "n": 0,
+          "ab": 1,
+          "failed": true
+        }
+      ],
+      "adopt_and_rerun_c1": true,
+      "threshold": 0.2
+    }
   },
   "n": 200,
-  "started": "2026-12-08 10:40:17",
+  "started": "2026-12-08 11:33:55",
   "roles": {
     "writers": [
       "gpt-6-astra/azure_L/qwb",

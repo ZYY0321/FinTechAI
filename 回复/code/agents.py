@@ -220,28 +220,36 @@ def _extract_once(commentary: str, table_md: str, *, channel: str, model: str) -
 
 
 def extract_claims(commentary: str, table_md: str, *, channel: str, model: str) -> list[dict]:
-    """Extract with retry when claim count << regex number-token count."""
+    """Extract with retry when claim count << regex number-token count.
+
+    Only mark extract_failed when retries yield *zero* usable claims.
+    Partial extractions are kept (still counted via low recall / abstention).
+    """
     tokens = number_tokens(commentary)
     claims = _extract_once(commentary, table_md, channel=channel, model=model)
-    # Drop pure extract_error shells from count
     n = sum(1 for c in claims if not c.get("extract_error"))
     if n < 3 and len(tokens) >= 6:
+        best = claims
+        best_n = n
         for _ in range(2):
             claims = _extract_once(commentary, table_md, channel=channel, model=model)
             n = sum(1 for c in claims if not c.get("extract_error"))
+            if n > best_n:
+                best, best_n = claims, n
             if n >= 3:
-                break
-        else:
-            return [
-                {
-                    "claim_text": "(extract_failed)",
-                    "value": None,
-                    "claim_type": "lookup",
-                    "extract_failed": True,
-                    "label": "extract_failed",
-                    "n_number_tokens": len(tokens),
-                }
-            ]
+                return claims
+        if best_n >= 1:
+            return best
+        return [
+            {
+                "claim_text": "(extract_failed)",
+                "value": None,
+                "claim_type": "lookup",
+                "extract_failed": True,
+                "label": "extract_failed",
+                "n_number_tokens": len(tokens),
+            }
+        ]
     return claims
 
 

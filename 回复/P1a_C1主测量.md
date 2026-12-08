@@ -1,8 +1,9 @@
 # P1a C1 主测量（中间稿）
 
-- **状态**：部分结果。仅 `gpt-6-astra`，**n=44/200**；`opus-5-5` / `gpt-6-sol` 尚未开始。跑完会覆盖本文件。
-- **抽取器**：`claude-fable-5-2/anthropic_L/sfo`（fable-5-2）；覆盖率见 `回复/抽取器覆盖率_06.md`（refined **0.991** / raw 0.628）。
+- **状态**：`extract_v2` 重跑进行中。仅 `gpt-6-astra`，**当前 n=9/200**（行级 extract_failed=2）；`opus-5-5` / `gpt-6-sol` 尚未开始。跑完覆盖本文件。
+- **抽取器**：`claude-fable-5-2/anthropic_L/sfo`（fable-5-2）+ `extract_v2`；覆盖率见 `/Users/zhangyingying/FinTechAI/回复/抽取器覆盖率_06.md`（refined **0.991** / raw 0.628）。
 - **核验器**：含 `entity_unchecked`（05）；假通过链 13.3%→2.1%。
+- **注意**：下方「开头三个数」是 **v1 抽取时代 n=44** 的存档数字，**不是**当前 v2 重跑结果；v1 checkpoint 在 `/Users/zhangyingying/FinTechAI/回复/results/p1a/archive_extract_v1/`。
 
 ## 开头三个数（05/06）
 
@@ -49,4 +50,10 @@
 
 ## 08 抽取提示词 v2（已采用并重跑）
 
-P0 10 段重抽弃权率 **18.8%**（13/69）< 20% → 采用 `extract_v2`（要求 `line_item`/`period` 逐字抄表），**清空旧 C1 checkpoint 重跑 200×3**。旧 astra 结果在 `回复/results/p1a/archive_extract_v1/`。
+P0 10 段重抽弃权率 **18.8%**（13/69）< 20% → 采用 `extract_v2`（要求 `line_item`/`period` 逐字抄表），**清空旧 C1 checkpoint 重跑 200×3**。旧 astra 结果在 `/Users/zhangyingying/FinTechAI/回复/results/p1a/archive_extract_v1/`。
+
+## 08b 软化 extract_failed（推送进度）
+
+- 改动：`/Users/zhangyingying/FinTechAI/回复/code/agents.py` — 重试后若仍有 ≥1 条可用主张则保留，不再整段作废；仅零主张才标 `extract_failed`。
+- 当前 v2 进度（`/Users/zhangyingying/FinTechAI/回复/results/p1a/c1_gpt-6-astra.jsonl`）：**n=9**，行级 ef=2；主张标签约 `supported=58, entity_unchecked=13, arith_error=3, scale_unit_error=2, unverifiable_extract=2`（n 小，不作结论）。
+- 实验仍在跑；里程碑再推完整指标。
