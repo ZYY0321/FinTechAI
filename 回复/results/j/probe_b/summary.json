@@ -1,0 +1,130 @@
+{
+  "vtool_by_type": {
+    "arith": {
+      "n": 60,
+      "hard": 55,
+      "recall": 0.9166666666666666,
+      "labels": {
+        "arith_error": 55,
+        "supported": 5
+      }
+    },
+    "scale_unit": {
+      "n": 60,
+      "hard": 55,
+      "recall": 0.9166666666666666,
+      "labels": {
+        "arith_error": 39,
+        "scale_unit_error": 16,
+        "supported": 5
+      }
+    },
+    "period": {
+      "n": 60,
+      "hard": 60,
+      "recall": 1.0,
+      "labels": {
+        "entity_error": 9,
+        "period_error": 18,
+        "arith_error": 17,
+        "unsupported": 14,
+        "scale_unit_error": 2
+      }
+    },
+    "entity": {
+      "n": 60,
+      "hard": 48,
+      "recall": 0.8,
+      "labels": {
+        "supported": 10,
+        "period_error": 14,
+        "arith_error": 2,
+        "entity_error": 26,
+        "unsupported": 3,
+        "unverifiable_extract": 2,
+        "scale_unit_error": 3
+      }
+    },
+    "unsupported": {
+      "n": 60,
+      "hard": 60,
+      "recall": 1.0,
+      "labels": {
+        "arith_error": 48,
+        "unsupported": 12
+      }
+    }
+  },
+  "rule_by_type": {
+    "arith": {
+      "n": 60,
+      "hard": 0,
+      "recall": 0.0,
+      "labels": {
+        "unverifiable_extract": 48,
+        "supported": 12
+      }
+    },
+    "scale_unit": {
+      "n": 60,
+      "hard": 0,
+      "recall": 0.0,
+      "labels": {
+        "supported": 19,
+        "unverifiable_extract": 41
+      }
+    },
+    "period": {
+      "n": 60,
+      "hard": 0,
+      "recall": 0.0,
+      "labels": {
+        "entity_unchecked": 13,
+        "unverifiable_extract": 35,
+        "supported": 12
+      }
+    },
+    "entity": {
+      "n": 60,
+      "hard": 0,
+      "recall": 0.0,
+      "labels": {
+        "supported": 50,
+        "unverifiable_extract": 9,
+        "entity_unchecked": 1
+      }
+    },
+    "unsupported": {
+      "n": 60,
+      "hard": 0,
+      "recall": 0.0,
+      "labels": {
+        "unverifiable_extract": 60
+      }
+    }
+  },
+  "vtool_overall": {
+    "n": 300,
+    "hard": 278,
+    "recall": 0.9266666666666666,
+    "labels": {
+      "arith_error": 161,
+      "supported": 20,
+      "scale_unit_error": 21,
+      "entity_error": 35,
+      "period_error": 32,
+      "unsupported": 29,
+      "unverifiable_extract": 2
+    }
+  },
+  "rule_overall": {
+    "n": 300,
+    "hard": 0,
+    "recall": 0.0,
+    "labels": {
+      "unverifiable_extract": 193,
+      "supported": 93,
+      "entity_unchecked": 14
+    }
+  }
+}
