@@ -1,0 +1,732 @@
+{
+  "rules_id": "e1_gate_v1i_2026-12-08",
+  "n": 80,
+  "baseline_false_pass": 1,
+  "baseline_false_pass_rate": 0.0125,
+  "still_supported": 80,
+  "gated_false_pass": 1,
+  "gated_false_pass_rate": 0.0125,
+  "worse": false,
+  "rows": [
+    {
+      "uid": "gpt-6-sol|ILMN/2008/page_82.pdf-2|5",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|CME/2017/page_40.pdf-5|7",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|MAS/2017/page_27.pdf-2|12",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|GRMN/2006/page_68.pdf-2|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|PNC/2014/page_111.pdf-2|15",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|MRO/2013/page_39.pdf-1|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|SLG/2001/page_48.pdf-2|5",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|GS/2013/page_149.pdf-4|6",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|SLG/2001/page_48.pdf-2|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|UPS/2007/page_49.pdf-4|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|BLK/2017/page_121.pdf-2|12",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|AWK/2014/page_121.pdf-1|14",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|CME/2010/page_69.pdf-4|11",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|AES/2001/page_33.pdf-1|7",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|ETR/2011/page_17.pdf-1|6",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|STT/2011/page_69.pdf-2|5",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|UNP/2011/page_24.pdf-2|7",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|BLK/2014/page_120.pdf-1|3",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|DISCA/2011/page_49.pdf-3|8",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|ETFC/2007/page_18.pdf-2|1",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|UPS/2016/page_114.pdf-1|12",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|ILMN/2008/page_86.pdf-2|4",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|AMT/2012/page_144.pdf-2|11",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|CME/2010/page_69.pdf-4|9",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|BLL/2006/page_67.pdf-2|6",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|CME/2010/page_123.pdf-5|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|AWK/2014/page_121.pdf-3|9",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|GPN/2010/page_89.pdf-4|1",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|MRO/2003/page_45.pdf-1|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|UPS/2016/page_114.pdf-1|6",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|DRE/2005/page_30.pdf-2|6",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|UNP/2009/page_35.pdf-2|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|MO/2014/page_62.pdf-4|5",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|JPM/2015/page_82.pdf-1|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|APD/2018/page_30.pdf-2|10",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|MO/2014/page_62.pdf-4|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|FIS/2016/page_9.pdf-4|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|ETR/2011/page_17.pdf-1|1",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|UPS/2010/page_52.pdf-1|8",
+      "audit_who": "program_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|GS/2017/page_132.pdf-3|8",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|CME/2010/page_69.pdf-4|13",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|IP/2009/page_45.pdf-3|3",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|RSG/2010/page_57.pdf-1|1",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|AMT/2006/page_113.pdf-1|11",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|ANSS/2012/page_93.pdf-3|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|AMT/2007/page_127.pdf-3|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|SLG/2011/page_91.pdf-2|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|IP/2009/page_45.pdf-4|15",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|LMT/2012/page_73.pdf-2|9",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|MRK/2013/page_3.pdf-2|1",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|FIS/2016/page_31.pdf-1|8",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|AAL/2015/page_114.pdf-1|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|STT/2014/page_54.pdf-2|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|GPN/2010/page_89.pdf-4|5",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|BLL/2006/page_67.pdf-4|10",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|CB/2008/page_229.pdf-3|6",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|GS/2012/page_189.pdf-1|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|NWS/2017/page_119.pdf-2|3",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|GPN/2010/page_89.pdf-4|11",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|UPS/2007/page_49.pdf-4|5",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|ETR/2017/page_372.pdf-1|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|CME/2017/page_89.pdf-3|6",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|UPS/2016/page_114.pdf-1|12",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|ETR/2011/page_17.pdf-3|3",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|STT/2014/page_54.pdf-2|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|BLL/2006/page_67.pdf-4|9",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|IPG/2006/page_77.pdf-3|13",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2007/page_29.pdf-3|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|CDNS/2015/page_30.pdf-3|3",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|FIS/2017/page_64.pdf-3|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "qualitative_approx",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|MO/2014/page_62.pdf-4|8",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|IP/2009/page_45.pdf-4|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|STT/2011/page_69.pdf-1|18",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|LKQ/2016/page_87.pdf-1|7",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|MRO/2013/page_39.pdf-1|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|ANSS/2012/page_93.pdf-3|0",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|FBHS/2017/page_83.pdf-2|3",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-astra|C/2009/page_243.pdf-2|1",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "gpt-6-sol|ILMN/2008/page_82.pdf-2|2",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "convention_pct_ratio",
+      "mode": "gate_keep_nonhard"
+    },
+    {
+      "uid": "opus-5-5|JKHY/2017/page_26.pdf-3|19",
+      "audit_who": "judge_right",
+      "prev_label": "supported",
+      "gated_label": "supported",
+      "still_supported": true,
+      "gate_class": "exact",
+      "mode": "gate_keep_nonhard"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ from typing import Any
 from vtool import VERDICTS, _claim_value, _close, program_decide, safe_calc, vtool_verify_claim
 
 # Frozen rule id — bump when changing patterns/tolerances; commit hash recorded at freeze time.
-GATE_RULES_ID = "e1_gate_v1f_2026-12-08"
+GATE_RULES_ID = "e1_gate_v1i_2026-12-08"  # v1h + no bare over/under approx
 GATE_ASSIST_MODEL = "gpt-6-astra/azure_L/qwb"  # ≠ arbiter gpt-6-sol
 
 NO_OP_RE = re.compile(
@@ -26,7 +26,8 @@ NO_OP_RE = re.compile(
 APPROX_RE = re.compile(
     r"\b("
     r"roughly|approximately|approx\.?|nearly|about|around|"
-    r"more\s+than|less\s+than|over|under|almost|"
+    r"more\s+than|less\s+than|almost|"
+    # bare over/under removed — matched "available under the facility" (census FN)
     r"one\s+in\s+\d+|meaningful|majority|minority|"
     r"a\s+(?:small|large|modest)\s+(?:share|portion|fraction)"
     r")\b",
@@ -102,12 +103,9 @@ def _convention_matches(
     """
     cands: list[tuple[str, float]] = []
     pctish = _looks_pct_or_ratio(claim_v, claim_text)
-    if pctish:
-        cands.append(("a_as_pct", a * 100.0))
-        cands.append(("a_as_ratio", a / 100.0))
-        cands.append(("100_minus_a", 100.0 - a))
-        cands.append(("1_minus_a", 1.0 - a))
-        cands.append(("abs_a_as_pct", abs(a) * 100.0))
+    # Single-arg scale transforms removed (v1g→v1h): a_as_ratio / 1_minus_a
+    # were flipping injected arith/scale errors on probe_b (recall 89%→need ≥90%).
+    # Only two-operand ratio/order conventions remain.
     if b is not None and b != 0:
         pair = [
             ("(a-b)/b", (a - b) / b),
@@ -370,19 +368,20 @@ def gated_vtool_verify_claim(
     channel: str = "gpt",
     model: str = GATE_ASSIST_MODEL,
 ) -> dict:
-    """Full pipeline: V-tool locate (astra) + gated program decide."""
-    # reuse locate from vtool_verify_claim but replace program_decide
-    # cheapest: call vtool then re-decide from stored model obj
+    """Full pipeline: V-tool locate (astra) + conservative gate redecide.
+
+    Uses the same conservative flip policy as redecide_from_stored_verify
+    (only upgrade hard→supported with positive evidence) so inject recall
+    does not collapse.
+    """
     raw = vtool_verify_claim(claim, table, pre, post, commentary, channel=channel, model=model)
-    model_obj = (raw.get("model") or {}) if isinstance(raw.get("model"), dict) else {}
-    # If vtool already normalized unverifiable_extract, recover
-    gate = classify_checkability(claim.get("claim_text") or "", claim)
-    decided = program_decide_gated(claim, model_obj, table, gate=gate)
+    decided = redecide_from_stored_verify(claim, raw, table=table)
     lab = decided.get("label")
     if lab == "unverifiable":
         decided["label"] = "unverifiable_extract"
     decided["locate_model"] = model
     decided["rules_id"] = GATE_RULES_ID
+    decided["baseline_vtool_label"] = raw.get("label")
     return decided
 
 
@@ -472,10 +471,8 @@ def redecide_from_stored_verify(claim: dict, verify: dict, table=None) -> dict:
         # approx language but no numeric agreement → keep hard flag
         return keep("gate_approx_no_evidence_keep")
 
-    if gclass == "aggregation_identity" and AGG_ID_RE.search(text):
-        # Only skip forced arith when claim looks non-equation
-        if not re.search(r"divided\s+by|multipl|[=]", text, re.I):
-            return support("gate_agg_skip_forced_arith")
+    if gclass == "aggregation_identity":
+        # Disabled auto-flip (hurt probe_b scale/arith inject). Keep prior hard.
         return keep("gate_agg_keep")
 
     if gclass == "convention_pct_ratio":

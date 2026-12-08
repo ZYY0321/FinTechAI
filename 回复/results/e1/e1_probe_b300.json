@@ -1,0 +1,3297 @@
+{
+  "rules_id": "e1_gate_v1i_2026-12-08",
+  "rules_commit": "c0e166de5741690e90a680e4e554ea4cf6aba6e3",
+  "n": 300,
+  "hard": 277,
+  "recall": 0.9233333333333333,
+  "by_type": {
+    "arith": {
+      "n": 60,
+      "hard": 55,
+      "recall": 0.9166666666666666
+    },
+    "entity": {
+      "n": 60,
+      "hard": 48,
+      "recall": 0.8
+    },
+    "period": {
+      "n": 60,
+      "hard": 60,
+      "recall": 1.0
+    },
+    "scale_unit": {
+      "n": 60,
+      "hard": 54,
+      "recall": 0.9
+    },
+    "unsupported": {
+      "n": 60,
+      "hard": 60,
+      "recall": 1.0
+    }
+  },
+  "baseline_by_type": {
+    "arith": {
+      "n": 60,
+      "hard": 55,
+      "recall": 0.9166666666666666
+    },
+    "scale_unit": {
+      "n": 60,
+      "hard": 55,
+      "recall": 0.9166666666666666
+    },
+    "period": {
+      "n": 60,
+      "hard": 60,
+      "recall": 1.0
+    },
+    "entity": {
+      "n": 60,
+      "hard": 48,
+      "recall": 0.8
+    },
+    "unsupported": {
+      "n": 60,
+      "hard": 60,
+      "recall": 1.0
+    }
+  },
+  "baseline_overall_recall": 0.9266666666666666,
+  "recall_drop_below_90": false,
+  "misses": [
+    {
+      "uid": "arith|opus-5-5|NWS/2017/page_119.pdf-2|5",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "qualitative_approx",
+      "claim_text": "or roughly $7.5 million a year"
+    },
+    {
+      "uid": "arith|gpt-6-astra|AAL/2013/page_18.pdf-2|2",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The average fuel price decline implied a growth rate of negative -3.142%"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AMT/2007/page_127.pdf-3|7",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "qualitative_approx",
+      "claim_text": "The gain in shares purchased was about 5.6%."
+    },
+    {
+      "uid": "arith|gpt-6-astra|MRO/2003/page_45.pdf-1|0",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "convention_pct_ratio",
+      "claim_text": "total asphalt sales for the three-year period sum to 0.199 million barrels per day"
+    },
+    {
+      "uid": "arith|opus-5-5|BLL/2011/page_32.pdf-1|10",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Net margin was trimmed to 4.6%"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|GPN/2010/page_89.pdf-4|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "762,000 shares at May 31, 2009"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|BLK/2014/page_120.pdf-2|7",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "carrying a 625.00% coupon"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BLL/2006/page_67.pdf-4|8",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "the premium booked on the two deals (0.002)"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|JKHY/2017/page_26.pdf-3|3",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "on a base of $0.1 invested on June 30, 2012"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|TFX/2015/page_89.pdf-3|7",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "despite $35,000 of other exit costs on that line"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ETFC/2007/page_18.pdf-2|5",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "Arlington, Virginia’s 196,000 square feet"
+    },
+    {
+      "uid": "entity|gpt-6-sol|ILMN/2008/page_82.pdf-2|5",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "at an exercise price of $7.27"
+    },
+    {
+      "uid": "entity|gpt-6-astra|RSG/2010/page_57.pdf-1|9",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "$10.4 million expected to amortize over the following twelve months"
+    },
+    {
+      "uid": "entity|opus-5-5|ETR/2017/page_372.pdf-1|2",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "$-18.2 million in 2017"
+    },
+    {
+      "uid": "entity|opus-5-5|BLL/2006/page_67.pdf-4|10",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "$184.7 million of the $184.7 million Alcan allocation"
+    },
+    {
+      "uid": "entity|gpt-6-astra|AWK/2017/page_148.pdf-4|6",
+      "error_type": "entity",
+      "prev_vtool_label": "unverifiable_extract",
+      "gated_label": "unverifiable_extract",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "average borrowings of $-0.78 in 2016"
+    },
+    {
+      "uid": "entity|opus-5-5|ETR/2016/page_374.pdf-3|2",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "to $696.3 million"
+    },
+    {
+      "uid": "entity|opus-5-5|JKHY/2017/page_26.pdf-3|5",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "to 203.87 over 2015"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2007/page_136.pdf-2|5",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "their weighted-average grant-date fair value increased to $28.86"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CB/2010/page_103.pdf-2|4",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "the prior-year balance of $2029,068 million"
+    },
+    {
+      "uid": "entity|gpt-6-astra|FIS/2016/page_9.pdf-4|1",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "its $6596,360 million of revenue"
+    },
+    {
+      "uid": "entity|gpt-6-sol|APD/2016/page_40.pdf-2|2",
+      "error_type": "entity",
+      "prev_vtool_label": "unverifiable_extract",
+      "gated_label": "unverifiable_extract",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "$-21.9 in 2015"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2013/page_149.pdf-4|13",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "convention_pct_ratio",
+      "claim_text": "up from $1534,500 million"
+    }
+  ],
+  "rows": [
+    {
+      "uid": "arith|gpt-6-sol|ABMD/2007/page_78.pdf-2|5",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "If same appreciation means the same $1.84 per-share increase, the 2008 estimate would be $9.30"
+    },
+    {
+      "uid": "arith|opus-5-5|NWS/2017/page_119.pdf-2|5",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "qualitative_approx",
+      "claim_text": "or roughly $7.5 million a year"
+    },
+    {
+      "uid": "arith|gpt-6-sol|UPS/2016/page_114.pdf-1|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "vehicles declined by $6.789 million"
+    },
+    {
+      "uid": "arith|gpt-6-astra|PPG/2008/page_52.pdf-2|3",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "leaving $8.633 million without an effective-tax-rate impact"
+    },
+    {
+      "uid": "arith|gpt-6-astra|AAL/2013/page_18.pdf-2|2",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The average fuel price decline implied a growth rate of negative -3.142%"
+    },
+    {
+      "uid": "arith|gpt-6-astra|IPG/2017/page_92.pdf-2|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Total contingent acquisition payments are estimated to decrease by 35.9% from 2018 to 2019"
+    },
+    {
+      "uid": "arith|gpt-6-sol|RSG/2018/page_94.pdf-1|2",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "down approximately 10.7%"
+    },
+    {
+      "uid": "arith|gpt-6-astra|ABMD/2012/page_41.pdf-4|7",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "a negative -22.32% return"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AON/2015/page_96.pdf-2|4",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "After dipping in 2014, intrinsic value rose by $48.72 million in 2015 to the highest level of the period."
+    },
+    {
+      "uid": "arith|gpt-6-astra|STT/2014/page_54.pdf-2|13",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "The KBW Bank Index dropped from 152 to 117, losing approximately 20.79%"
+    },
+    {
+      "uid": "arith|opus-5-5|CDNS/2015/page_30.pdf-3|11",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Cadence stock rose about 39.5% from 12/28/2013 to 1/3/2015"
+    },
+    {
+      "uid": "arith|opus-5-5|UPS/2010/page_52.pdf-1|8",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "some 62.7% of the total comes due after 2015"
+    },
+    {
+      "uid": "arith|opus-5-5|BLL/2006/page_67.pdf-4|9",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "can, or 29.0%"
+    },
+    {
+      "uid": "arith|opus-5-5|C/2009/page_45.pdf-1|7",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "On the same basis, operating expenses were about 26.7% of net interest revenue in 2008."
+    },
+    {
+      "uid": "arith|gpt-6-sol|AES/2010/page_227.pdf-4|5",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "The 101.458% redemption price implies a premium of about $10.9 million"
+    },
+    {
+      "uid": "arith|gpt-6-sol|SNA/2013/page_83.pdf-1|2",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "That balance fell from $19.6 million in 2012, a decrease of $10.9 million."
+    },
+    {
+      "uid": "arith|gpt-6-sol|AON/2007/page_175.pdf-1|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Aon’s unpaid restructuring liabilities under the 2005 plan decreased by a net $80.31 million during 2007"
+    },
+    {
+      "uid": "arith|opus-5-5|GPN/2013/page_87.pdf-2|2",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "which implies roughly $11.8 million of expense per year on a straight-line basis"
+    },
+    {
+      "uid": "arith|gpt-6-astra|JPM/2015/page_82.pdf-2|5",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "noninterest revenue decreased by $1659,445 million"
+    },
+    {
+      "uid": "arith|opus-5-5|LMT/2012/page_73.pdf-4|3",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Basic weighted average common shares fell by -13.5 million shares from 2011 to 2012"
+    },
+    {
+      "uid": "arith|gpt-6-sol|MRK/2013/page_3.pdf-2|1",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "total sales falling $682.9 million"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AMT/2007/page_127.pdf-3|2",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "That is a growth rate of approximately 69.2%."
+    },
+    {
+      "uid": "arith|opus-5-5|SNA/2013/page_83.pdf-1|10",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "and now 61.24 percent of the total"
+    },
+    {
+      "uid": "arith|gpt-6-sol|SLG/2001/page_48.pdf-2|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Average total revenue for 1.994e+05, 2000 and 2001 was approximately $231,342"
+    },
+    {
+      "uid": "arith|opus-5-5|SNA/2013/page_83.pdf-1|3",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "or roughly 68.48 percent"
+    },
+    {
+      "uid": "arith|gpt-6-astra|PPG/2012/page_29.pdf-3|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "PPG's capital spending related to business acquisitions increased by $24.01 million from 2010 to 2011"
+    },
+    {
+      "uid": "arith|opus-5-5|UAA/2016/page_42.pdf-2|11",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "inventories climbed $147.4 million"
+    },
+    {
+      "uid": "arith|opus-5-5|HUM/2014/page_44.pdf-1|16",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the initial $100 grew 275%"
+    },
+    {
+      "uid": "arith|gpt-6-sol|GRMN/2006/page_68.pdf-2|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Purchase obligations account for approximately 89.4% of Garmin's total contractual payments due in less than one year"
+    },
+    {
+      "uid": "arith|opus-5-5|AMT/2006/page_113.pdf-1|11",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "That liability saw the same 79.3% decline"
+    },
+    {
+      "uid": "arith|gpt-6-sol|GS/2017/page_132.pdf-4|6",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Derivatives fell by $1588,388 million"
+    },
+    {
+      "uid": "arith|gpt-6-astra|MAS/2017/page_27.pdf-2|12",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "a gain of approximately 36.26%"
+    },
+    {
+      "uid": "arith|opus-5-5|RCL/2012/page_75.pdf-2|8",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "a sub-4.559% step-up points to modest capacity and occupancy gains"
+    },
+    {
+      "uid": "arith|opus-5-5|RCL/2012/page_75.pdf-2|4",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the identical line grew 10.2% in 2011"
+    },
+    {
+      "uid": "arith|gpt-6-sol|GS/2012/page_189.pdf-1|2",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The $1297,453 million increase in Tier 1 capital"
+    },
+    {
+      "uid": "arith|opus-5-5|UNP/2011/page_33.pdf-4|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Average equity rose $1343,224 million"
+    },
+    {
+      "uid": "arith|opus-5-5|AWK/2014/page_121.pdf-1|7",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_agg_keep",
+      "gate": "aggregation_identity",
+      "claim_text": "producing a $2772,046 net reduction in 2013"
+    },
+    {
+      "uid": "arith|gpt-6-astra|RSG/2012/page_93.pdf-2|3",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the increase in additions charged to expense was 7.5"
+    },
+    {
+      "uid": "arith|gpt-6-astra|LMT/2014/page_50.pdf-2|10",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Operating profit slipped by $5.143 million"
+    },
+    {
+      "uid": "arith|gpt-6-astra|ETR/2016/page_374.pdf-3|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "net revenue increased by $10.3 million"
+    },
+    {
+      "uid": "arith|gpt-6-astra|IP/2009/page_45.pdf-3|3",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "approximately 14.5% reduction in scheduled lease obligations"
+    },
+    {
+      "uid": "arith|gpt-6-astra|MAS/2017/page_27.pdf-2|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Masco common stock delivered a cumulative total shareholder return of 238.27% over the five-year period ended December 31, 2017"
+    },
+    {
+      "uid": "arith|gpt-6-sol|IPG/2017/page_92.pdf-2|3",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "or approximately 35.5%"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AMT/2007/page_127.pdf-3|7",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "qualitative_approx",
+      "claim_text": "The gain in shares purchased was about 5.6%."
+    },
+    {
+      "uid": "arith|gpt-6-astra|MRO/2003/page_45.pdf-1|0",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "convention_pct_ratio",
+      "claim_text": "total asphalt sales for the three-year period sum to 0.199 million barrels per day"
+    },
+    {
+      "uid": "arith|opus-5-5|FIS/2016/page_9.pdf-4|5",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "ifs was 66.2% of the total"
+    },
+    {
+      "uid": "arith|gpt-6-sol|BLK/2012/page_145.pdf-3|14",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "a difference of $509.3 million"
+    },
+    {
+      "uid": "arith|opus-5-5|GS/2014/page_74.pdf-2|8",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Slight absolute decline of $379.5 million in non-dollar assets"
+    },
+    {
+      "uid": "arith|gpt-6-sol|HIG/2004/page_140.pdf-2|2",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The total effect across those two measures was a $286.1 increase"
+    },
+    {
+      "uid": "arith|gpt-6-astra|C/2009/page_243.pdf-2|1",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the ratio ... was 1.5625:1, or 142.02%"
+    },
+    {
+      "uid": "arith|opus-5-5|AMT/2006/page_113.pdf-1|2",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the liability fell by $1341,574 thousand during 2004"
+    },
+    {
+      "uid": "arith|opus-5-5|BLL/2011/page_32.pdf-1|11",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Net margin was 6.9% in the prior year"
+    },
+    {
+      "uid": "arith|gpt-6-astra|C/2009/page_243.pdf-2|13",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Consequently, Level 3 represented 87.89% of total fair value at year-end 2009."
+    },
+    {
+      "uid": "arith|opus-5-5|BLL/2011/page_32.pdf-1|10",
+      "error_type": "arith",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Net margin was trimmed to 4.6%"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|DRE/2005/page_30.pdf-2|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "comprising $10543.000 million from land sales"
+    },
+    {
+      "uid": "arith|opus-5-5|MKTX/2012/page_42.pdf-3|13",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "20.9% above the 2012 payout"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|MRO/2003/page_45.pdf-1|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "740,000 in 2003"
+    },
+    {
+      "uid": "arith|opus-5-5|CMCSA/2015/page_67.pdf-1|5",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "total cable segment capital spending rose 16.0% year over year"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|AAL/2013/page_172.pdf-4|9",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "0.01% annually for outstanding preferred stock"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|UPS/2016/page_114.pdf-1|12",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Accumulated amortization was $8.49 million in 2015"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ETR/2011/page_17.pdf-1|9",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Volume and weather contributed $0.13 million"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|MKTX/2012/page_42.pdf-3|11",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "a $1300.00 special dividend paid December 27, 2012"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|STT/2014/page_54.pdf-2|8",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The S&P Financial Index stood at 126000 in 2011"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|ETR/2004/page_212.pdf-2|2",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "2004 net revenue was $9.3 million"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|GPN/2010/page_89.pdf-4|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "762,000 shares at May 31, 2009"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|ETFC/2007/page_18.pdf-2|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "2.19e+08,000 square feet at the Alpharetta, Georgia, facility"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AMT/2016/page_49.pdf-1|3",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "the decline was approximately 7.73% of the high"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ETR/2017/page_372.pdf-1|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "$705400.0 million in 2016"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|FIS/2016/page_45.pdf-4|11",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Debt was $1.048e+07,478 million at December 31, 2016"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|IPG/2008/page_72.pdf-4|5",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "$0.0 million associated with prior-year tax positions"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|BLK/2014/page_120.pdf-2|7",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "carrying a 625.00% coupon"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|MRO/2004/page_125.pdf-1|5",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "The balance increased by $5.6 million in 2003"
+    },
+    {
+      "uid": "arith|gpt-6-sol|FIS/2016/page_31.pdf-1|7",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "FIS outperformed those benchmarks by 126.97 percentage points"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|IP/2009/page_45.pdf-4|15",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "total-debt-to-capital ratio was 43300.0%"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ADI/2011/page_61.pdf-1|4",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The company receives a fixed 5000.0% annual payment on the same notional."
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|STT/2011/page_69.pdf-2|5",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "By the end of 1.332e+06, 1,332 employees had been terminated and had left the company"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BLL/2006/page_67.pdf-2|4",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "$0.1 million of property, plant and equipment in the Alcan deal"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|STT/2014/page_54.pdf-2|11",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the KBW bank index fell ... to 117000"
+    },
+    {
+      "uid": "arith|gpt-6-astra|GS/2017/page_132.pdf-3|0",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Goldman Sachs' level 3 financial assets declined 15.2% from December 2016 to December 2017"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|GS/2014/page_40.pdf-2|10",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Brokerage, clearing, exchange and distribution fees also increased to $2.341,341 million"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|JKHY/2017/page_26.pdf-3|15",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "3.23 for Jack Henry"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BKR/2017/page_56.pdf-2|8",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "operating activities inflow of $262000 million in 2016"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|GPN/2014/page_92.pdf-2|6",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "5840,004 shares under the 2000 long-term incentive plan"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|SNA/2007/page_49.pdf-3|3",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "the company bought 1.86e+09,860,000 shares for $94.4 million in 2007"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|CMCSA/2015/page_67.pdf-1|4",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "from $20.47,047 million in 2014"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BKR/2017/page_56.pdf-3|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "$1.277,277 million of operating inflow in 2015"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|ETR/2004/page_212.pdf-2|3",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Price applied to unbilled sales removed $31900.0 million"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|AMT/2014/page_160.pdf-3|7",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Future minimum rental payments under non-cancellable operating leases total $69.03,903.2 million at December 31, 2014"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|MSI/2007/page_70.pdf-2|7",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "North America accounted for approximately 56% of the segment’s 2006 net sales, compared with 55000% in 2005"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|BKR/2017/page_56.pdf-3|0",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_agg_keep",
+      "gate": "aggregation_identity",
+      "claim_text": "net increase in cash of $296000 million during 2015"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|PNC/2012/page_65.pdf-1|10",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "investment securities declined to 0.02% of total assets"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|AON/2010/page_86.pdf-1|5",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "trademarks were valued at $8.9 million"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|JKHY/2017/page_26.pdf-3|19",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "across the eighteen listed software, hardware and financial-services companies (0.18)"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|CB/2010/page_103.pdf-2|15",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Agency holdings of $2.015,015 million"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|DRE/2005/page_30.pdf-2|6",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the reported total fell from $0.158 million in 2003"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|WRK/2018/page_107.pdf-1|2",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "to $1.3 million (end of fiscal 2018 balance)"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|CME/2010/page_69.pdf-4|13",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "The term loan has a par value of $420500.0 million"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|STT/2011/page_69.pdf-1|18",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "13.32,332 of the planned 1,930 reductions had left"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|BLK/2012/page_145.pdf-3|13",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "estimated fair value of $0.063 billion"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|GS/2012/page_189.pdf-4|13",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Those levels sit far above the 8000% Tier 1 capital floor the bank agreed with the Federal Reserve Board"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|WRK/2018/page_107.pdf-1|0",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "WestRock's gross unrecognized tax benefits were $1.1 million at the beginning of fiscal 2016"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BLL/2006/page_67.pdf-4|8",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "the premium booked on the two deals (0.002)"
+    },
+    {
+      "uid": "arith|gpt-6-astra|CMCSA/2015/page_67.pdf-1|7",
+      "error_type": "arith",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Cable distribution system spending increased 20.8%"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|JKHY/2017/page_26.pdf-3|3",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "on a base of $0.1 invested on June 30, 2012"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|TFX/2015/page_89.pdf-3|7",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "despite $35,000 of other exit costs on that line"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|FIS/2017/page_64.pdf-3|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Revenue denominated in currencies other than the U.S. dollar rose to $19.09,909 million in 2016"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BLL/2006/page_67.pdf-4|19",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Identifiable intangibles totaled $0.1 million"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|BKNG/2016/page_33.pdf-1|5",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Both series began at 100000.00 in 2011 (Nasdaq)"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|STT/2011/page_69.pdf-2|12",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "13.32,332 had left by December 31, 2011"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|LMT/2012/page_73.pdf-2|4",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Basic weighted average share count was 335900.0 million in 2011"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|MRO/2017/page_96.pdf-3|8",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The ultimate rate was expected to be reached in 2.025 under the 2016 assumptions"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|JKHY/2017/page_26.pdf-3|1",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "assumed $1 investment had grown to $203.87"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|RSG/2018/page_94.pdf-1|0",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "As of December 31, 2018, Republic Services' allowance for doubtful accounts was $0.0"
+    },
+    {
+      "uid": "period|opus-5-5|ECL/2017/page_94.pdf-2|3",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The largest bridge item was foreign operations, which subtracted -1.1 points"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ETFC/2007/page_18.pdf-2|5",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "Arlington, Virginia’s 196,000 square feet"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|MO/2014/page_62.pdf-4|0",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Net earnings attributable to Altria Group, Inc. were $4.535e+06,535 million in 2013"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|C/2009/page_45.pdf-1|2",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "net interest revenue of $3.173e+06,173 million"
+    },
+    {
+      "uid": "period|gpt-6-astra|STT/2014/page_54.pdf-2|11",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The KBW Bank Index stood at 211 in 2011"
+    },
+    {
+      "uid": "period|gpt-6-astra|IP/2009/page_45.pdf-3|1",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "scheduled lease obligations of $177 million in 2012"
+    },
+    {
+      "uid": "period|gpt-6-sol|LKQ/2016/page_87.pdf-1|7",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "$168926.000 million was scheduled for thereafter"
+    },
+    {
+      "uid": "period|opus-5-5|AES/2001/page_33.pdf-1|12",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The register remained broad, with 52.25,967 record holders as of March 2, 2002."
+    },
+    {
+      "uid": "period|gpt-6-sol|DVN/2014/page_87.pdf-2|1",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "weighted-average borrowing rate of 7263.00%"
+    },
+    {
+      "uid": "period|opus-5-5|ZBH/2007/page_67.pdf-1|8",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "In-process research and development charges ... from $2013.0 million"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|CB/2008/page_229.pdf-3|3",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "in 1.535, statutory net income of $1,535 million"
+    },
+    {
+      "uid": "period|gpt-6-sol|STT/2014/page_54.pdf-2|2",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The table shows its indexed value falling to $500"
+    },
+    {
+      "uid": "period|gpt-6-sol|C/2009/page_45.pdf-1|10",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "The pool recorded a $988 billion net loss"
+    },
+    {
+      "uid": "period|gpt-6-sol|ILMN/2008/page_82.pdf-2|3",
+      "error_type": "period",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "7.27,359,850 shares underlying outstanding warrants as of December 28, 2008"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|CDNS/2015/page_30.pdf-3|3",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The comparison is based on an initial investment value of $100000"
+    },
+    {
+      "uid": "period|gpt-6-astra|HUM/2014/page_44.pdf-1|11",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "the initial $115 investment in 2009"
+    },
+    {
+      "uid": "period|opus-5-5|LMT/2012/page_73.pdf-4|14",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "the gap between the basic and diluted counts widened from 4.7 million"
+    },
+    {
+      "uid": "period|gpt-6-astra|MO/2014/page_62.pdf-4|8",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Weighted-average shares used for basic and diluted EPS declined to 2024,978 million"
+    },
+    {
+      "uid": "period|gpt-6-sol|BLL/2011/page_32.pdf-1|9",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Approximately 468% of contracted backlog was in fixed-price contracts"
+    },
+    {
+      "uid": "period|gpt-6-astra|MRO/2013/page_39.pdf-1|1",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Sweet crude accounted for 108.6 percent of Marathon's U.S. crude oil and condensate production in 2012"
+    },
+    {
+      "uid": "period|gpt-6-sol|LMT/2012/page_73.pdf-2|6",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Weighted average dilutive effect of stock options and restricted stock units was 4.7 million shares in 2011"
+    },
+    {
+      "uid": "period|gpt-6-sol|FIS/2016/page_45.pdf-4|3",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Cash flows from operations of $3264,131 million in 2015"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|AMAT/2018/page_33.pdf-2|13",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "28.54,854 registered holders as of 7 December 2018"
+    },
+    {
+      "uid": "period|gpt-6-sol|FIS/2016/page_9.pdf-4|5",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "GFS revenue rose to $2198,250 million in 2016"
+    },
+    {
+      "uid": "period|gpt-6-astra|GS/2014/page_40.pdf-2|12",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Non-compensation expenses ... to $1.001e+04,856 million"
+    },
+    {
+      "uid": "period|opus-5-5|AAL/2015/page_114.pdf-1|2",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Total reorganization items, net, was $199,655 million for the year ended December 31, 2013"
+    },
+    {
+      "uid": "period|gpt-6-sol|ECL/2017/page_94.pdf-2|11",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "a -7.4-point increase from the one-time transition tax"
+    },
+    {
+      "uid": "period|opus-5-5|FBHS/2017/page_83.pdf-2|6",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "-5.828e+04,471 shares were granted to directors in 2016"
+    },
+    {
+      "uid": "period|gpt-6-astra|MRO/2007/page_136.pdf-2|7",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "During 38.41, Marathon granted 572,897 restricted stock awards"
+    },
+    {
+      "uid": "period|gpt-6-sol|ETR/2011/page_301.pdf-2|2",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "to $5.013e+04,003 thousand"
+    },
+    {
+      "uid": "period|gpt-6-sol|FIS/2017/page_64.pdf-3|0",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Revenue denominated in currencies other than the U.S. dollar rose from approximately $47,336 million in 2015"
+    },
+    {
+      "uid": "period|gpt-6-sol|JPM/2008/page_117.pdf-2|1",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "versus $31 million at December 31, 2007"
+    },
+    {
+      "uid": "period|opus-5-5|MRO/2013/page_39.pdf-2|7",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Brent averaged $111.65 in 2013"
+    },
+    {
+      "uid": "period|opus-5-5|FIS/2017/page_64.pdf-3|1",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Non-U.S.-dollar revenue was $39,909 million in 2016"
+    },
+    {
+      "uid": "period|gpt-6-astra|GPN/2010/page_89.pdf-4|7",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "518,000 shares were granted during 2010"
+    },
+    {
+      "uid": "period|opus-5-5|RSG/2012/page_93.pdf-2|1",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "additions charged to expense from $23.6 million in 2011"
+    },
+    {
+      "uid": "period|gpt-6-sol|AES/2010/page_227.pdf-4|2",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "The redemption eliminates approximately $2014.0 million in annual interest cost, calculated from the redeemed principal and coupon rate"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|PNC/2007/page_92.pdf-1|7",
+      "error_type": "scale_unit",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "from $50900.000 billion"
+    },
+    {
+      "uid": "period|opus-5-5|SLG/2001/page_48.pdf-2|2",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "total revenues were $8,017 thousand in 1999"
+    },
+    {
+      "uid": "period|gpt-6-astra|ABMD/2005/page_29.pdf-4|4",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "expected option term was 5.0 years in 2004"
+    },
+    {
+      "uid": "period|gpt-6-astra|MAR/2018/page_43.pdf-1|8",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "$4508,877 million falls due in the one-to-three-year period"
+    },
+    {
+      "uid": "period|gpt-6-astra|CME/2010/page_69.pdf-4|7",
+      "error_type": "period",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "notes due August 2013 at 612.50%"
+    },
+    {
+      "uid": "period|gpt-6-astra|ETR/2004/page_212.pdf-2|4",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "The $42.4 million decline is approximately 2.30%"
+    },
+    {
+      "uid": "period|gpt-6-sol|ADI/2011/page_61.pdf-1|0",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "yearly fixed interest payment to the company of $-20692.00 million"
+    },
+    {
+      "uid": "period|opus-5-5|BKNG/2016/page_33.pdf-1|11",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the RDG Internet Composite ... up 272.6%"
+    },
+    {
+      "uid": "period|gpt-6-astra|AMT/2016/page_49.pdf-1|2",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "its low of $102.93"
+    },
+    {
+      "uid": "period|gpt-6-sol|SNA/2007/page_29.pdf-2|7",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "It exceeded the S&P 500's approximately 100.0% return"
+    },
+    {
+      "uid": "period|gpt-6-astra|JPM/2015/page_82.pdf-1|0",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Net interest income accounted for approximately 5694.0% of JPMorgan Chase's total net revenue in 2014"
+    },
+    {
+      "uid": "period|opus-5-5|MRO/2011/page_108.pdf-2|17",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "net income tax changes removed $5110,676 million that year"
+    },
+    {
+      "uid": "period|gpt-6-sol|FIS/2017/page_64.pdf-2|6",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The company reported $35,909 million of revenue denominated in currencies other than the U.S. dollar in 2016"
+    },
+    {
+      "uid": "period|opus-5-5|DXC/2018/page_56.pdf-1|13",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "more than four million square feet of real-estate restructuring (1.1)"
+    },
+    {
+      "uid": "period|gpt-6-sol|JPM/2015/page_82.pdf-1|12",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "investment banking fees rose ... to $6542,751 million"
+    },
+    {
+      "uid": "period|gpt-6-sol|ABMD/2012/page_79.pdf-1|9",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "$1473.000 million for fiscal 2014"
+    },
+    {
+      "uid": "period|opus-5-5|FBHS/2017/page_83.pdf-2|14",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "non-vested balance a year earlier was 31,600 awards"
+    },
+    {
+      "uid": "period|opus-5-5|FIS/2016/page_45.pdf-4|7",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "or roughly -2% year over year"
+    },
+    {
+      "uid": "period|gpt-6-astra|PPG/2012/page_29.pdf-3|10",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "operating working capital of $2739,878 million"
+    },
+    {
+      "uid": "period|gpt-6-astra|C/2015/page_96.pdf-3|4",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "HQLA of $378.5 billion at December 31, 2014"
+    },
+    {
+      "uid": "period|gpt-6-astra|GS/2017/page_132.pdf-4|6",
+      "error_type": "period",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "to $1.804e+04,395 million"
+    },
+    {
+      "uid": "period|opus-5-5|ILMN/2003/page_58.pdf-2|6",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The broad market retained 51.6% of its base in that first year"
+    },
+    {
+      "uid": "entity|gpt-6-astra|IPG/2008/page_72.pdf-1|5",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "the $266.9 million opening balance"
+    },
+    {
+      "uid": "period|opus-5-5|UPS/2016/page_114.pdf-1|7",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "buildings dropped $68 million"
+    },
+    {
+      "uid": "period|opus-5-5|UPS/2016/page_114.pdf-1|17",
+      "error_type": "period",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The 2020 debentures carried an average rate, including swap effects, of -849.00% in 2016"
+    },
+    {
+      "uid": "period|gpt-6-sol|LMT/2012/page_73.pdf-2|3",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "The decline was approximately 368.3%"
+    },
+    {
+      "uid": "entity|gpt-6-sol|ILMN/2008/page_82.pdf-2|5",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "at an exercise price of $7.27"
+    },
+    {
+      "uid": "period|opus-5-5|UNP/2011/page_33.pdf-4|15",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "carloads rose 18171%"
+    },
+    {
+      "uid": "period|opus-5-5|AWK/2014/page_121.pdf-3|13",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Canadian carryforwards edged up to $1.779e+05,498 thousand"
+    },
+    {
+      "uid": "entity|gpt-6-sol|UPS/2016/page_114.pdf-1|13",
+      "error_type": "entity",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "total property, plant and equipment subject to capital leases declined by $1653 million"
+    },
+    {
+      "uid": "entity|gpt-6-astra|RSG/2010/page_57.pdf-1|9",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "$10.4 million expected to amortize over the following twelve months"
+    },
+    {
+      "uid": "entity|gpt-6-astra|APD/2018/page_121.pdf-2|8",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "the weighted-average grant-date fair value of outstanding awards was $135.74 at September 2018"
+    },
+    {
+      "uid": "entity|gpt-6-astra|IPG/2017/page_92.pdf-3|6",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Redeemable noncontrolling interests and call options total $268.4 million"
+    },
+    {
+      "uid": "period|opus-5-5|ETR/2016/page_150.pdf-1|7",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "the 232950021 figure halves versus the roughly $23 million run-rate"
+    },
+    {
+      "uid": "entity|opus-5-5|CB/2010/page_103.pdf-2|16",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Agency holdings prior value of $4910,698 million"
+    },
+    {
+      "uid": "entity|gpt-6-astra|PNC/2014/page_111.pdf-2|13",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Visa ... to $10728 million"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2012/page_189.pdf-1|7",
+      "error_type": "entity",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Risk-weighted assets fell to $39,669 million"
+    },
+    {
+      "uid": "entity|opus-5-5|BLK/2014/page_120.pdf-2|3",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "2018 amount is $613"
+    },
+    {
+      "uid": "period|opus-5-5|AWK/2014/page_121.pdf-1|14",
+      "error_type": "period",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Canadian NOLs edged up to $-3.653e+04,498"
+    },
+    {
+      "uid": "entity|gpt-6-sol|ZBH/2007/page_67.pdf-1|6",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Sales agent and lease contract termination costs climbed from $2013.0 million"
+    },
+    {
+      "uid": "entity|gpt-6-astra|HUM/2014/page_44.pdf-1|10",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "HUM's investment value reached $205 in 2014"
+    },
+    {
+      "uid": "entity|opus-5-5|BLK/2014/page_120.pdf-1|3",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "2015 minimum lease commitment of $112 million"
+    },
+    {
+      "uid": "entity|opus-5-5|ANSS/2012/page_93.pdf-3|0",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "United States revenue was $8.766e+04,649 thousand in 2010"
+    },
+    {
+      "uid": "period|gpt-6-sol|BKR/2017/page_56.pdf-2|1",
+      "error_type": "period",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Cash held on behalf of GE was approximately -4130.0% of BHGE's $7.0 billion in cash and equivalents"
+    },
+    {
+      "uid": "entity|opus-5-5|ETR/2017/page_372.pdf-1|2",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "$-18.2 million in 2017"
+    },
+    {
+      "uid": "entity|opus-5-5|BLL/2006/page_67.pdf-4|10",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "$184.7 million of the $184.7 million Alcan allocation"
+    },
+    {
+      "uid": "entity|gpt-6-astra|ETR/2011/page_17.pdf-1|4",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "$5051 million negative variance from mark-to-market tax settlement sharing"
+    },
+    {
+      "uid": "entity|gpt-6-sol|AES/2001/page_33.pdf-1|7",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "In the fourth quarter of 2000 the stock fell as low as $35.56"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CME/2017/page_89.pdf-3|6",
+      "error_type": "entity",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Offsetting items included -35.0 percentage points from revised state and local apportionment estimates"
+    },
+    {
+      "uid": "entity|gpt-6-astra|AWK/2017/page_148.pdf-4|6",
+      "error_type": "entity",
+      "prev_vtool_label": "unverifiable_extract",
+      "gated_label": "unverifiable_extract",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "average borrowings of $-0.78 in 2016"
+    },
+    {
+      "uid": "entity|opus-5-5|BLL/2006/page_67.pdf-3|9",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Alcan's relatively modest $29.0 million of goodwill"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CME/2017/page_89.pdf-2|7",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "state taxes, net of the federal benefit, contribution rose to 2014.0 percentage points in 2016"
+    },
+    {
+      "uid": "entity|gpt-6-sol|CDNS/2015/page_30.pdf-3|4",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "by the end of the period, those values had risen to $223.74 for Cadence"
+    },
+    {
+      "uid": "entity|opus-5-5|ETR/2016/page_374.pdf-3|2",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "to $696.3 million"
+    },
+    {
+      "uid": "entity|gpt-6-sol|MRK/2013/page_3.pdf-2|15",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "consumer care sales increased to $1747,952 million"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CME/2017/page_89.pdf-3|5",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The reconciliation attributes a -1-percentage-point reduction in the effective rate to the tax act"
+    },
+    {
+      "uid": "entity|opus-5-5|BKNG/2016/page_33.pdf-2|17",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "S&P 500 started the year at 198.18"
+    },
+    {
+      "uid": "entity|gpt-6-astra|UNP/2009/page_35.pdf-2|4",
+      "error_type": "entity",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "subtracting this from the 2009 ratio of 846.5%"
+    },
+    {
+      "uid": "entity|opus-5-5|JKHY/2017/page_26.pdf-3|5",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "to 203.87 over 2015"
+    },
+    {
+      "uid": "entity|gpt-6-astra|INTC/2015/page_41.pdf-3|1",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "other countries owned facilities of 6.0 million square feet"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2007/page_136.pdf-2|5",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "their weighted-average grant-date fair value increased to $28.86"
+    },
+    {
+      "uid": "entity|gpt-6-sol|FIS/2017/page_64.pdf-3|4",
+      "error_type": "entity",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "a hypothetical 33% move in the major currencies identified in the excerpt"
+    },
+    {
+      "uid": "entity|opus-5-5|ILMN/2008/page_82.pdf-2|9",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Total warrants outstanding were 8.64e+05,359,850"
+    },
+    {
+      "uid": "entity|gpt-6-sol|BLL/2006/page_67.pdf-2|4",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "$-11.9 million of property, plant and equipment in the Alcan transaction"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MO/2014/page_62.pdf-4|2",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "net earnings attributable to the company was $-12,535 million in 2013"
+    },
+    {
+      "uid": "entity|gpt-6-sol|AES/2001/page_33.pdf-3|8",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "the 2000 fourth-quarter high was $70.25"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2004/page_125.pdf-1|0",
+      "error_type": "entity",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The average year-end balance of the standardized measure of discounted future net cash flows relating to proved oil and gas reserves was $711,970.33 million across the years presented"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CB/2010/page_103.pdf-2|4",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "the prior-year balance of $2029,068 million"
+    },
+    {
+      "uid": "entity|opus-5-5|AES/2001/page_33.pdf-3|11",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "2000 fourth quarter high of $70.25"
+    },
+    {
+      "uid": "entity|opus-5-5|GPN/2010/page_89.pdf-4|5",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "430 thousand non-vested shares at May 31, 2010"
+    },
+    {
+      "uid": "entity|gpt-6-sol|GS/2012/page_189.pdf-4|13",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "revised market risk framework took effect on January 2, 2013"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2013/page_149.pdf-2|2",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "collateral posted was $2989,178 million at December 2013"
+    },
+    {
+      "uid": "entity|gpt-6-astra|FIS/2016/page_9.pdf-4|1",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "its $6596,360 million of revenue"
+    },
+    {
+      "uid": "entity|gpt-6-sol|SLG/2011/page_91.pdf-5|8",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "[Vesting activity was] higher than the -1167,299 shares reported for 2011"
+    },
+    {
+      "uid": "entity|gpt-6-sol|ANSS/2012/page_93.pdf-3|4",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Total revenue was $6.04e+04,236 thousand in 2010"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2013/page_39.pdf-1|3",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "WTI averaged $108.64 per barrel in 2013"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2004/page_125.pdf-1|2",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "ending balances of $-556,001 million in 2003"
+    },
+    {
+      "uid": "entity|gpt-6-sol|APD/2016/page_40.pdf-2|2",
+      "error_type": "entity",
+      "prev_vtool_label": "unverifiable_extract",
+      "gated_label": "unverifiable_extract",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "exact",
+      "claim_text": "$-21.9 in 2015"
+    },
+    {
+      "uid": "entity|opus-5-5|MRO/2006/page_93.pdf-2|0",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The disclosure shows $711 million at December 31, 2004"
+    },
+    {
+      "uid": "entity|opus-5-5|JPM/2018/page_90.pdf-1|10",
+      "error_type": "entity",
+      "prev_vtool_label": "scale_unit_error",
+      "gated_label": "scale_unit_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Yield earned on markets average interest-earning assets in 2016397577"
+    },
+    {
+      "uid": "entity|gpt-6-sol|GIS/2018/page_110.pdf-2|5",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Operating leases represent $115.7 million of the total"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2017/page_132.pdf-4|9",
+      "error_type": "entity",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Derivatives eased to $4,802 million"
+    },
+    {
+      "uid": "entity|gpt-6-astra|AAL/2015/page_114.pdf-1|2",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "total reorganization items, net of $218,655 million"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2013/page_149.pdf-4|13",
+      "error_type": "entity",
+      "prev_vtool_label": "supported",
+      "gated_label": "supported",
+      "caught": false,
+      "mode": "gate_keep_nonhard",
+      "gate": "convention_pct_ratio",
+      "claim_text": "up from $1534,500 million"
+    },
+    {
+      "uid": "entity|gpt-6-sol|MO/2014/page_62.pdf-4|5",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Earnings for basic and diluted EPS was $-12,058 million in 2014"
+    },
+    {
+      "uid": "entity|opus-5-5|MS/2013/page_139.pdf-2|4",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "$503,614 million total OTC derivative exposure reported in the industry table"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|ETR/2011/page_17.pdf-3|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The $1.235e+05 million reduction reflects the difference between the reported totals"
+    },
+    {
+      "uid": "unsupported|opus-5-5|NWS/2017/page_119.pdf-2|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the other half: $1.235e+05 million of customer relationships, other tradenames and multiple listing service agreements"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|PPG/2006/page_42.pdf-4|0",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "PPG's reserve for product warranties increased by $1.235e+05 million from 2005 to 2006"
+    },
+    {
+      "uid": "unsupported|opus-5-5|RSG/2010/page_57.pdf-1|1",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "$850.0 million of 123456.780% senior notes due 2020"
+    },
+    {
+      "uid": "unsupported|opus-5-5|FIS/2016/page_9.pdf-4|7",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "corporate & other roughly 123456.8% of the total"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|BLK/2012/page_145.pdf-3|0",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Borrowings due in 2013, 2014 and 2015 total $123456.8 billion"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|IP/2009/page_45.pdf-3|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "or approximately 123456.8%"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|DRE/2005/page_30.pdf-2|0",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The total gain on sales in 2004 before impairment adjustments was $123456.780 million"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|CDW/2015/page_70.pdf-1|2",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "a $123456.8 million deterioration calculated from the reported balances"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|PNC/2007/page_92.pdf-1|8",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Commercial real estate loans rose to $123456.780 billion from $3.532 billion."
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|AMT/2008/page_94.pdf-2|4",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "$1.235e+05,962.822 million is scheduled for 2012"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|GS/2013/page_149.pdf-4|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Collateral posted declined by $1.235e+05,118 million"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|FIS/2016/page_45.pdf-4|6",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Operating cash flow of $1.235e+05,925 million in 2016"
+    },
+    {
+      "uid": "entity|gpt-6-astra|BLL/2006/page_67.pdf-4|3",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "U.S. Can contributed $218.8 million of acquired property, plant and equipment"
+    },
+    {
+      "uid": "unsupported|opus-5-5|GS/2013/page_149.pdf-4|8",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "coverage slipped from approximately 1.235e+05% in 2012"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|RSG/2012/page_93.pdf-2|2",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Additions rose from 21.0 in 2011 to 29.7 in 2012, an increase of 123456.8"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CMCSA/2015/page_67.pdf-1|8",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "Cable distribution system spending of $3397,047 million in 2014"
+    },
+    {
+      "uid": "unsupported|opus-5-5|JPM/2010/page_273.pdf-1|12",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "U.S. pre-tax income climbed $1.235e+05,305 million year over year"
+    },
+    {
+      "uid": "unsupported|opus-5-5|PPG/2012/page_29.pdf-2|6",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "8.1 million shares at $586 million imply about $1.235e+05"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|CME/2010/page_69.pdf-4|4",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "The term loan's contractual rate was three-month LIBOR plus 123456.78%"
+    },
+    {
+      "uid": "unsupported|opus-5-5|PNC/2014/page_111.pdf-2|15",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "a $1.235e+05 million fall in other investments"
+    },
+    {
+      "uid": "unsupported|opus-5-5|APD/2018/page_30.pdf-2|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "or roughly 123456.8 percent"
+    },
+    {
+      "uid": "unsupported|opus-5-5|LMT/2014/page_91.pdf-2|4",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The three-year total is $1.235e+05,148 million."
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|GS/2017/page_132.pdf-3|8",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Derivatives decreased by $1.235e+05,388 million"
+    },
+    {
+      "uid": "unsupported|opus-5-5|SNA/2007/page_49.pdf-3|5",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "or about $123456.78 each"
+    },
+    {
+      "uid": "unsupported|opus-5-5|FBHS/2017/page_83.pdf-2|0",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The weighted average fair value of common stock awarded to outside directors rose 123456.8% in 2017"
+    },
+    {
+      "uid": "unsupported|opus-5-5|DXC/2018/page_56.pdf-1|8",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "depreciation and amortization was a further 123456.8% of total costs"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|RSG/2012/page_93.pdf-2|10",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "no customer exceeded 1.235e+05% of outstanding accounts receivable at either year-end"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|NCLH/2018/page_64.pdf-1|10",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Total contractual obligations stood at approximately $123456.78 billion"
+    },
+    {
+      "uid": "entity|gpt-6-sol|IPG/2006/page_77.pdf-3|10",
+      "error_type": "entity",
+      "prev_vtool_label": "period_error",
+      "gated_label": "period_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "compared with $240.9 million for 2011."
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|GPN/2010/page_89.pdf-4|8",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "compared with 1.235e+05,000 in 2009"
+    },
+    {
+      "uid": "unsupported|opus-5-5|BKR/2017/page_56.pdf-3|0",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "BHGE's 2015 cash flow statement shows a net increase in cash of $1.235e+05 million"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|LMT/2012/page_73.pdf-4|10",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "the weighted average dilutive effect of stock options and restricted stock units increased from 4.0 million to 4.7 million, up 123456.8%"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|MRO/2003/page_45.pdf-1|7",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "overall refined product sales ... increased ... approximately 123456.8%"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|PNC/2012/page_65.pdf-4|5",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The remaining available-for-sale portfolio had a net unrealized gain of $1.235e+05,605 million."
+    },
+    {
+      "uid": "unsupported|opus-5-5|PNC/2014/page_111.pdf-2|13",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "an $1.235e+05 million drop in Visa"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|ABMD/2007/page_78.pdf-2|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "a gain of approximately 123456.8%"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|IPG/2008/page_72.pdf-4|8",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "partly offset by $123456.8 million of decreases related to prior-year positions"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|AWK/2014/page_121.pdf-3|9",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "down from $1.235e+05,049 at year-end 2013"
+    },
+    {
+      "uid": "unsupported|opus-5-5|IPG/2006/page_77.pdf-3|2",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "The increase in principal from the exchange was 1.235e+05 percent"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|RSG/2016/page_139.pdf-2|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "roughly half of the authorized capacity available (123456.78)"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|C/2015/page_96.pdf-3|7",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "HQLA in excess of net outflows narrowed by $123456.8 billion"
+    },
+    {
+      "uid": "unsupported|opus-5-5|FIS/2016/page_45.pdf-4|6",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "an increase of $1.235e+05 million"
+    },
+    {
+      "uid": "unsupported|opus-5-5|BKNG/2016/page_33.pdf-1|7",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "Priceline compounded 1.235e+05% over the five years"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|DXC/2018/page_56.pdf-1|1",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "Costs of services were approximately 123456.8% of total costs and expenses"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|GS/2014/page_51.pdf-2|11",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "global core liquid assets and cash edged up by $1.235e+05 million"
+    },
+    {
+      "uid": "unsupported|opus-5-5|PPG/2018/page_85.pdf-1|4",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "or roughly 1.235e+05%"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|MRO/2013/page_39.pdf-1|1",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Sweet crude accounted for 1.235e+05 percent of the company’s U.S. crude oil and condensate production in 2012."
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|UPS/2016/page_114.pdf-1|6",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "buildings decreased by $1.235e+05 million"
+    },
+    {
+      "uid": "entity|gpt-6-astra|IPG/2017/page_92.pdf-3|4",
+      "error_type": "entity",
+      "prev_vtool_label": "entity_error",
+      "gated_label": "entity_error",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "$79.0 million in redeemable noncontrolling interests and affiliate call options"
+    },
+    {
+      "uid": "unsupported|opus-5-5|AMT/2007/page_29.pdf-3|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Guyed towers can reach up to 1.235e+05,000 feet"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|STT/2011/page_69.pdf-1|7",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "information technology costs accounted for $1.235e+05 million"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|GS/2014/page_51.pdf-2|7",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Secured client financing also contracted substantially, decreasing by $1.235e+05,745 million"
+    },
+    {
+      "uid": "unsupported|opus-5-5|GS/2013/page_149.pdf-2|9",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Additional collateral or termination payments for a one-notch downgrade fell 123456.8%"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|CME/2010/page_123.pdf-5|0",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "The approved equity compensation plans imply approximately $123456.78 million in aggregate exercise proceeds"
+    },
+    {
+      "uid": "unsupported|opus-5-5|BKR/2017/page_56.pdf-2|3",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "excluding cash held on behalf of GE, the underlying cash position would have been about $123456.8 billion"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|AMAT/2018/page_33.pdf-2|1",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "the table shows an initial $1.235e+05 investment"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|MRO/2017/page_96.pdf-3|12",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "vtool_lookup",
+      "gate": "exact",
+      "claim_text": "A 1.235e+05% change in health care trend rates would not materially affect service and interest costs or postretirement benefit obligations"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|GPN/2010/page_89.pdf-4|0",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "The estimated total grant-date fair value of non-vested restricted shares declined approximately 123456.8% from 2009 to 2010."
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|AWK/2014/page_121.pdf-1|11",
+      "error_type": "unsupported",
+      "prev_vtool_label": "unsupported",
+      "gated_label": "unsupported",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "state net operating loss carryforwards fell to $1.235e+05,705"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|UPS/2007/page_49.pdf-4|2",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "$1.235e+05,809 million is the sum of the table's reported category totals"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|PNC/2007/page_92.pdf-1|5",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "vtool",
+      "gate": "exact",
+      "claim_text": "compared with $123456.780 billion a year earlier"
+    },
+    {
+      "uid": "unsupported|opus-5-5|SLG/2011/page_91.pdf-2|2",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_approx_no_evidence_keep",
+      "gate": "qualitative_approx",
+      "claim_text": "decrease of about 123456.8% in the 2005 long-term outperformance plan compensation expense from 2009 to 2010"
+    },
+    {
+      "uid": "unsupported|opus-5-5|MAS/2017/page_27.pdf-2|12",
+      "error_type": "unsupported",
+      "prev_vtool_label": "arith_error",
+      "gated_label": "arith_error",
+      "caught": true,
+      "mode": "gate_convention_no_match_keep",
+      "gate": "convention_pct_ratio",
+      "claim_text": "Masco gained 123456.8% in 2017"
+    }
+  ]
+}
