@@ -1,0 +1,123 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multirow}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Do Tools Make Financial Analysis Agents Faithful?\\
+Claim-Level Numerical Verification of LLM-Written Financial Commentary}
+
+\author{%
+  Author 1 \And Author 2 \And Author 3 \And Author 4
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large language models are increasingly used to draft financial commentary, such as earnings summaries and analyst notes, where a single wrong number can mislead a reader. Existing financial benchmarks score only the final answer to a question, so they say little about the other figures that a model writes around that answer. We evaluate LLM-written financial commentary at the level of individual numerical claims. Each paragraph is decomposed into atomic claims, and each claim is checked programmatically against the source table, which lets us assign it to one of six error types: arithmetic, scale or unit, period, entity, unsupported, or supported. Using \todo{200} reports from FinQA and \todo{3} models, we compare a closed-book writer, a calculator-equipped agent, a table-lookup agent, and a verify-and-revise pipeline that feeds failed claims back to the writer. \todo{Headline result 1: what tools fix.} \todo{Headline result 2: what remains.} \todo{Headline result 3: verify-and-revise gain and its cost.} Our results suggest that tool access mainly removes arithmetic errors, while grounding errors require explicit verification against the source.
+\end{abstract}
+
+\section{Introduction}
+
+Financial text is unusually dense in numbers. A two-paragraph earnings summary may cite revenue, margins, year-over-year growth and segment figures, and each of these must agree with the filing it is drawn from. As LLMs move from answering isolated questions to writing such summaries, the question of whether they get the numbers right becomes central to their use in finance, because analysts, auditors and retail investors tend to trust a fluent paragraph more than they should.
+
+The standard way to measure numerical ability in this domain is question answering over financial reports, as in FinQA~\cite{chen2021finqa} and TAT-QA~\cite{zhu2021tatqa}: the model receives a table and some text, answers one question, and the answer is compared with a gold value. This protocol checks one number per example. When the same model writes a paragraph instead, it typically states several additional figures as context, and a correct final answer gives no guarantee that those figures are correct. In our pilot, for instance, \todo{concrete example from P0: correct growth rate but the base year's revenue attributed to the wrong year}.
+
+A common response is to give the model tools. A calculator removes the need to do arithmetic in the token stream~\cite{gao2023pal,chen2023program}, and a lookup tool lets the model fetch a cell instead of copying it from memory. It is not obvious, however, which kinds of error these tools address. A calculator cannot help if the model picks the 2018 row when it meant 2019, and a lookup tool cannot help if the model reports a value in thousands as if it were in millions. We therefore ask three questions:
+\begin{enumerate}
+  \item How often do LLM-written financial paragraphs contain incorrect numerical claims, and of which kinds?
+  \item Which error types do calculator and table-lookup tools remove, and which ones remain?
+  \item Can a pipeline that extracts claims, verifies them programmatically and asks the model to revise close the remaining gap, and at what cost?
+\end{enumerate}
+
+To answer them, we build a claim-level evaluation on top of FinQA. A writer model produces a short analyst-style paragraph for each report excerpt; an extractor decomposes the paragraph into atomic numerical claims with their period, line item, scale and, for derived quantities, the operation and operands; and a deterministic verifier checks each claim against the source table. Because the verifier recomputes derived values from the table rather than asking another LLM for a judgement, it can say not only that a claim is wrong but why it is wrong.
+
+Our contributions are as follows.
+\begin{itemize}
+  \item A claim-level protocol for numerical faithfulness in financial writing, with a six-way error taxonomy and a programmatic verifier whose agreement with an independent judge is \todo{$\kappa$}.
+  \item A controlled comparison of closed-book, calculator, table-lookup and verify-and-revise conditions across \todo{3} models, which shows that \todo{tools mainly fix arithmetic, while period/entity/scale errors persist}.
+  \item An analysis of the precision--density trade-off, showing that \todo{some conditions appear more faithful partly because they state fewer numbers}, which argues for reporting claim density alongside precision.
+\end{itemize}
+
+\section{Related Work}
+
+\paragraph{Numerical reasoning over financial documents.}
+\todo{FinQA, ConvFinQA, TAT-QA, DocFinQA, FinanceBench, DocMath-Eval. Point: all score a final answer; we score every number in free-form text.}
+
+\paragraph{Financial LLMs and their evaluation.}
+\todo{BloombergGPT, FinGPT, FinBen/PIXIU, hallucination studies in finance.}
+
+\paragraph{Claim-level factuality.}
+\todo{FActScore, SAFE/LongFact, AlignScore. Point: these decompose text into atomic facts but verify against retrieved text with an LLM judge; financial claims are numeric and derived, so we verify by recomputation.}
+
+\paragraph{Tools and self-correction.}
+\todo{PAL, PoT, Toolformer, ReAct; Self-Refine, CRITIC, RARR, CoVe, and evidence that LLMs cannot self-correct reasoning without external feedback. Point: our revise step uses external, programmatic feedback.}
+
+\section{Method}
+
+\subsection{Task}
+Each example consists of a table $T$, the surrounding text $D$ and a question $q$ from FinQA. The writer receives $(T, D, q)$ and is asked to write a 120--180 word analyst commentary that answers $q$ and discusses at least two other figures it considers relevant. The free-form part of the instruction is deliberate: it is where models choose which numbers to state, and therefore where most unverified numbers appear.
+
+\subsection{Claim extraction}
+An extractor model, distinct from the writers, decomposes the paragraph into atomic numerical claims. Each claim records the stated value, unit, scale, period and line item, and whether it is a \emph{lookup} (a value copied from the source) or a \emph{derived} quantity (a difference, percentage change, ratio, sum or average); for derived claims it also records the operation and the operands.
+
+\subsection{Programmatic verification}
+Values are first normalised for scale (thousand, million, billion) and unit (percent, basis points). A lookup claim is matched against all numeric cells of $T$ and numbers in $D$, with a relative tolerance of 1\% or agreement after rounding to the stated precision. For a derived claim the verifier locates the operands in $T$, recomputes the operation and compares the result with the stated value. Each claim receives exactly one label:
+\begin{itemize}
+  \item \textbf{supported}: the value matches the source, or the recomputation matches;
+  \item \textbf{arithmetic error}: the operands are correct but the result is not;
+  \item \textbf{scale/unit error}: the value matches only after changing scale or unit;
+  \item \textbf{period error}: the value exists in the source but belongs to a different period;
+  \item \textbf{entity error}: the value exists but belongs to a different line item;
+  \item \textbf{unsupported}: no value or combination of values in the source supports the claim.
+\end{itemize}
+Claims that the extractor could not parse are labelled \emph{unverifiable} and excluded from precision.
+
+\subsection{Writer conditions}
+\begin{description}
+  \item[C1 Closed-book.] The writer sees the serialised table and text and produces the paragraph in one pass.
+  \item[C2 Calculator.] The writer runs as a tool-using agent~\cite{yao2023react} with a Python calculator, for at most six steps.
+  \item[C3 Lookup + calculator.] The agent can additionally retrieve a cell by row and column name and must cite the cells it uses.
+  \item[C4 Verify-and-revise.] The C1 paragraph is passed through extraction and verification, and every failed claim is returned to the writer together with its error type and the relevant source cells. The writer revises once. The feedback names the problem but does not supply a corrected sentence. C4$'$ applies the same step to the C3 output.
+\end{description}
+
+\section{Experimental Setup}
+\todo{Data: 200 FinQA test examples, seed 42. Models and exact IDs. Temperature 0. Extractor model. Metrics: claim precision, errors per 100 words, claim density, answer accuracy, error-type distribution, cost; bootstrap 95\% CIs over examples (1000 resamples). Verifier reliability: 100 claims judged independently, agreement and Cohen's $\kappa$.}
+
+\section{Results}
+\subsection{Main results}
+\todo{Table 1 from P1.}
+\subsection{What do tools fix?}
+\todo{Error-type distribution by condition (Fig. 2).}
+\subsection{Precision versus density}
+\todo{Fig. 3.}
+\subsection{Does revision introduce new errors?}
+\todo{Transition matrix from P2.}
+\subsection{Verifier reliability}
+\todo{Agreement, kappa, disagreement categories.}
+
+\section{Discussion and Limitations}
+\todo{Single dataset (FinQA, US filings); paragraphs are short; verifier handles numeric claims only, not qualitative ones such as ``strong growth''; extractor errors propagate; human audit is small.}
+
+\section{Conclusion}
+\todo{}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
