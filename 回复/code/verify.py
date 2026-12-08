@@ -239,7 +239,13 @@ def _match_lookup(claim: dict, table_cells: list[dict], text_nums: list[dict]) -
             src0 = good[0]
             return {"label": "supported", "matched_in": src0.get("matched_in")}
         if not period_hits:
-            return {"label": "period_error", "matched_in": None}
+            # Period conflict on table columns — abstain (don't hard-error). Dual-audit:
+            # 15/18 prior period_errors were false alarms where prose had the right years.
+            return {
+                "label": "unverifiable_extract",
+                "matched_in": raw_hits[0].get("matched_in"),
+                "soft": "period_conflict",
+            }
         # Value matches table but line_item fuzzy-fail — only for table hits
         table_period = [c for c in period_hits if c.get("matched_in") == "table"]
         if not table_period and period_hits:

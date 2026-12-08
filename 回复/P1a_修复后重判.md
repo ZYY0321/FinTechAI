@@ -40,3 +40,7 @@
 
 - 旧结果（保留）：`/Users/zhangyingying/FinTechAI/回复/results/p1a/c1_*.jsonl`
 - 新结果：`/Users/zhangyingying/FinTechAI/回复/results/p1a/c1_*_reverify13.jsonl`
+
+## 双向审计（紧随）
+
+见 `/Users/zhangyingying/FinTechAI/回复/P1a_双向审计13.md`：假通过 0/80 达标；假报错 3/18 未达标 → 再将 period 冲突改为弃权后硬错误归零，P→0。

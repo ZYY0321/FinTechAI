@@ -1,0 +1,6 @@
+{
+  "n_error_pool": 18,
+  "n_error_audited": 18,
+  "n_supported_audited": 80,
+  "note": "error pool <80 after fix13; audit all hard-errors"
+}

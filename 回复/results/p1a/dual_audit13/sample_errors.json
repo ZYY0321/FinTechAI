@@ -1,0 +1,506 @@
+[
+  {
+    "uid": "gpt-6-astra|FIS/2017/page_64.pdf-3|2",
+    "writer": "gpt-6-astra",
+    "id": "FIS/2017/page_64.pdf-3",
+    "claim_index": 2,
+    "claim": {
+      "claim_text": "to $1,909 million",
+      "value": 1909,
+      "unit": "$ million",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "Revenue denominated in non-U.S. currencies",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Revenue denominated in non-U.S. currencies increased approximately 42.9% from 2015 to 2016, rising from $1,336 million to $1,909 million. This represents a substantial expansion in the revenue base exposed to currency translation, although the excerpt does not identify the underlying drivers of that growth.\n\nCurrency sensitivity also increased. A simultaneous 10% move in the specified exchange rates would have increased or decreased reported revenue by $129 million in 2016, versus $106 million in 2015. Sterling represented the largest individual sensitivity in 2016 at $47 million, followed by the euro at $38 million.\n\nActual foreign-exchange movements had a $100 million unfavorable revenue impact in 2016, compared with a $16 million favorable impact in 2017. The corresponding earnings impacts were $10 million unfavorable and $2 million favorable, respectively. Importantly, local-currency expenses help offset local-currency revenue exposure, reducing economic risk even though reported revenue remains sensitive to translation."
+  },
+  {
+    "uid": "gpt-6-astra|FIS/2016/page_45.pdf-4|7",
+    "writer": "gpt-6-astra",
+    "id": "FIS/2016/page_45.pdf-4",
+    "claim_index": 7,
+    "claim": {
+      "claim_text": "operating cash flow subsequently rebounded to $1,925 million in 2016",
+      "value": 1925,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "operating cash flow",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Cash flows from operations declined approximately 2.9% from 2014 to 2015, falling from $1,165 million to $1,131 million. The $34 million decrease was primarily attributable to an $88 million income tax payment related to the sale of gaming-industry assets and lower net earnings, partially offset by working-capital changes.\n\nCash generation weakened as capital expenditures increased to $415 million in 2015 from $372 million in 2014, adding to investment-related cash demands. However, operating cash flow subsequently rebounded to $1,925 million in 2016, an increase of $794 million, primarily reflecting higher earnings and noncash depreciation and amortization add-backs associated with a full year of SunGard operations.\n\nLiquidity remains important: year-end cash of $683 million compared with $1,068 million of contractual payments due within a year. Approximately $470 million of that cash was held abroad and generally subject to taxation upon repatriation. Management nevertheless expected cash balances and operating cash generation to cover operating requirements, capital expenditures and mandatory debt service."
+  },
+  {
+    "uid": "gpt-6-sol|SLG/2001/page_48.pdf-2|1",
+    "writer": "gpt-6-sol",
+    "id": "SLG/2001/page_48.pdf-2",
+    "claim_index": 1,
+    "claim": {
+      "claim_text": "Annual revenue rose from $206,017 in 1999",
+      "value": 206017,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "1999",
+      "line_item": "Annual revenue",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Average total revenue for 1999, 2000 and 2001 was approximately $231,342, with all dollar amounts stated in thousands. Annual revenue rose from $206,017 in 1999 to $230,323 in 2000 and $257,685 in 2001, putting the final year $51,668 above the first.\n\nReal estate remained the principal revenue source, contributing $240,316 in 2001, up from $200,751 in 1999. Structured finance revenue also increased, from $5,266 to $17,369 over the same period. The company’s total net operating income rose from $48,966 in 1999 to $63,607 in 2001, a gain of $14,641. Together, these figures point to growth in both reported segments, although real estate accounted for the much larger share of revenue throughout the period."
+  },
+  {
+    "uid": "gpt-6-sol|SLG/2001/page_48.pdf-2|6",
+    "writer": "gpt-6-sol",
+    "id": "SLG/2001/page_48.pdf-2",
+    "claim_index": 6,
+    "claim": {
+      "claim_text": "Real estate ... up from $200,751 in 1999",
+      "value": 200751,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "1999",
+      "line_item": "Real estate revenue",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Average total revenue for 1999, 2000 and 2001 was approximately $231,342, with all dollar amounts stated in thousands. Annual revenue rose from $206,017 in 1999 to $230,323 in 2000 and $257,685 in 2001, putting the final year $51,668 above the first.\n\nReal estate remained the principal revenue source, contributing $240,316 in 2001, up from $200,751 in 1999. Structured finance revenue also increased, from $5,266 to $17,369 over the same period. The company’s total net operating income rose from $48,966 in 1999 to $63,607 in 2001, a gain of $14,641. Together, these figures point to growth in both reported segments, although real estate accounted for the much larger share of revenue throughout the period."
+  },
+  {
+    "uid": "gpt-6-sol|FIS/2017/page_64.pdf-2|6",
+    "writer": "gpt-6-sol",
+    "id": "FIS/2017/page_64.pdf-2",
+    "claim_index": 6,
+    "claim": {
+      "claim_text": "The company reported $1,909 million of revenue denominated in currencies other than the U.S. dollar in 2016",
+      "value": 1909,
+      "unit": "million",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "revenue denominated in currencies other than the U.S. dollar",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "The euro would account for approximately 29.5% of the total modeled increase or decrease in 2016 reported revenue: $38 million of the $129 million total under the excerpt’s assumed simultaneous 10% exchange-rate move. That makes the euro the second-largest of the four listed currency exposures, behind pound sterling at $47 million and ahead of the Brazilian real at $32 million.\n\nThe modeled sensitivity should not be confused with the actual currency impact. The company reported $1,909 million of revenue denominated in currencies other than the U.S. dollar in 2016, while changes in the dollar versus the preceding year had an unfavorable $100 million effect on revenue and an unfavorable $10 million effect on net earnings. Although exchange-rate movements affect reported results, the company notes that its international revenues and expenses are generally denominated in local currencies, reducing its economic exposure in those markets."
+  },
+  {
+    "uid": "gpt-6-sol|FIS/2017/page_64.pdf-3|1",
+    "writer": "gpt-6-sol",
+    "id": "FIS/2017/page_64.pdf-3",
+    "claim_index": 1,
+    "claim": {
+      "claim_text": "Revenue denominated in currencies other than the U.S. dollar rose to $1,909 million in 2016",
+      "value": 1909,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "Revenue denominated in currencies other than the U.S. dollar",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Revenue denominated in currencies other than the U.S. dollar rose from approximately $1,336 million in 2015 to $1,909 million in 2016, an increase of $573 million, or approximately 42.9%. This growth increased the company’s exposure to exchange-rate movements: a hypothetical 10% move in the major currencies identified in the excerpt would have changed reported revenue by $129 million in 2016, compared with $106 million in 2015. The pound sterling accounted for the largest currency-specific sensitivity in 2016, at $47 million.\n\nNon-U.S.-currency revenue subsequently declined to approximately $1,830 million in 2017. The company reported a $100 million unfavorable currency impact on revenue in 2016, followed by a $16 million favorable impact in 2017. These reported impacts differ from the hypothetical sensitivities; they reflect currency movements during each year relative to the preceding year. Local-currency expenses help reduce the economic exposure of the company’s international operations."
+  },
+  {
+    "uid": "gpt-6-sol|FIS/2016/page_45.pdf-4|6",
+    "writer": "gpt-6-sol",
+    "id": "FIS/2016/page_45.pdf-4",
+    "claim_index": 6,
+    "claim": {
+      "claim_text": "Operating cash flow of $1,925 million in 2016",
+      "value": 1925,
+      "unit": "million",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "operating cash flow",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Cash flows from operations fell by approximately 2.9% from 2014 to 2015, declining $34 million from $1,165 million to $1,131 million. The excerpt attributes the decrease primarily to an $88 million income-tax payment related to the sale of check warranty contracts and other gaming-industry assets, as well as lower net earnings. Changes in working capital partly offset those pressures.\n\nOperating cash flow then rose $794 million to $1,925 million in 2016, primarily reflecting higher earnings after adjustments for noncash depreciation and amortization, with Sungard operations included for the full year. Capital expenditures also increased, from $372 million in 2014 to $415 million in 2015 and $616 million in 2016. At December 31, 2016, cash and cash equivalents were $683 million, compared with debt of $10,478 million. Management expects cash balances and operating cash flow over the next twelve months to cover operating requirements, capital expenditures and mandatory debt service."
+  },
+  {
+    "uid": "opus-5-5|SLG/2001/page_48.pdf-2|2",
+    "writer": "opus-5-5",
+    "id": "SLG/2001/page_48.pdf-2",
+    "claim_index": 2,
+    "claim": {
+      "claim_text": "total revenues were $206,017 thousand in 1999",
+      "value": 206017,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "1999",
+      "line_item": "total revenues",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "SL Green's total revenues were $257,685 thousand in 2001, $230,323 thousand in 2000 and $206,017 thousand in 1999, which gives an average of roughly $231,342 thousand — about $231.3 million — across the three years. Growth was steady rather than explosive: 2001 revenues rose 11.9% over 2000, which itself was up 11.8% on 1999.\n\nThe mix shifted noticeably. Real estate assets supplied $240,316 thousand of 2001 revenue versus $217,052 th"
+  },
+  {
+    "uid": "opus-5-5|STT/2011/page_69.pdf-1|19",
+    "writer": "opus-5-5",
+    "id": "STT/2011/page_69.pdf-1",
+    "claim_index": 19,
+    "claim": {
+      "claim_text": "the planned 1,930 reductions",
+      "value": 1930,
+      "unit": "employees",
+      "scale": "none",
+      "period": "2010-2011",
+      "line_item": "planned reductions",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Of the $289 million in aggregate restructuring charges recorded through 2011, $156 million — roughly 54% — was booked in 2010, with the remaining $133 million, or about 46%, falling in 2011. That 2010 figure alone equals approximately 39% of the low end of the $400 million to $450 million in pre-tax charges the company expects to incur over the four-year period ending December 31, 2014.\n\nEmployee-related costs dominated the mix at $190 million, or 66% of the $289 million booked, split between $105 million in 2010 and $85 million in 2011; real estate consolidation contributed $58 million and information technology $41 million, all of the latter recorded in 2011. Headcount execution tracks the charge pattern: 1,400 employees, about 5% of the global workforce, were notified in 2010, and by December 31, 2011, 1,332 of the planned 1,930 reductions had left, including 782 during 2011 — a year in which roughly $86 million of annual pre-tax, run-rate expense savings had already been achieved."
+  },
+  {
+    "uid": "opus-5-5|AMT/2006/page_113.pdf-1|7",
+    "writer": "opus-5-5",
+    "id": "AMT/2006/page_113.pdf-1",
+    "claim_index": 7,
+    "claim": {
+      "claim_text": "Lease terminations and other facility closing costs had $131 thousand of expense",
+      "value": 131,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "2005 expense",
+      "line_item": "lease terminations and other facility closing costs",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "In 2004 the employee separations liability fell from $2,239 thousand at January 1 to $665 thousand at December 31, a reduction of $1,574 thousand — a decline of roughly 70.3%.\n\nThe mechanics behind that move matter more than the headline: the company recorded only $823 thousand of expense against $2,397 thousand of cash payments, so payments ran about 2.9x the charge and the line was worked down faster than it was replenished. Lease terminations and other facility closing costs behaved similarly, with $131 thousand of expense against $888 thousand of payments, taking that liability from $1,450 thousand to $431 thousand — the same 70.3% decline. In aggregate, the accrued restructuring liability dropped from $3,689 thousand to $1,096 thousand on $692 thousand of expense and $3,285 thousand of payments.\n\nThe wind-down continued afterward: employee separations expense turned negative in 2006 (a credit of $267 thousand) and that balance reached zero by December 31, 2006, with the total restructuring liability also extinguishing at zero."
+  },
+  {
+    "uid": "opus-5-5|AMT/2006/page_113.pdf-1|8",
+    "writer": "opus-5-5",
+    "id": "AMT/2006/page_113.pdf-1",
+    "claim_index": 8,
+    "claim": {
+      "claim_text": "Lease terminations and other facility closing costs had $888 thousand of payments",
+      "value": 888,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "2005 cash payments",
+      "line_item": "lease terminations and other facility closing costs",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "In 2004 the employee separations liability fell from $2,239 thousand at January 1 to $665 thousand at December 31, a reduction of $1,574 thousand — a decline of roughly 70.3%.\n\nThe mechanics behind that move matter more than the headline: the company recorded only $823 thousand of expense against $2,397 thousand of cash payments, so payments ran about 2.9x the charge and the line was worked down faster than it was replenished. Lease terminations and other facility closing costs behaved similarly, with $131 thousand of expense against $888 thousand of payments, taking that liability from $1,450 thousand to $431 thousand — the same 70.3% decline. In aggregate, the accrued restructuring liability dropped from $3,689 thousand to $1,096 thousand on $692 thousand of expense and $3,285 thousand of payments.\n\nThe wind-down continued afterward: employee separations expense turned negative in 2006 (a credit of $267 thousand) and that balance reached zero by December 31, 2006, with the total restructuring liability also extinguishing at zero."
+  },
+  {
+    "uid": "opus-5-5|AMT/2006/page_113.pdf-1|10",
+    "writer": "opus-5-5",
+    "id": "AMT/2006/page_113.pdf-1",
+    "claim_index": 10,
+    "claim": {
+      "claim_text": "Lease terminations and other facility closing costs liability ended at $431 thousand",
+      "value": 431,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "liability as of december 31 2005",
+      "line_item": "lease terminations and other facility closing costs",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "In 2004 the employee separations liability fell from $2,239 thousand at January 1 to $665 thousand at December 31, a reduction of $1,574 thousand — a decline of roughly 70.3%.\n\nThe mechanics behind that move matter more than the headline: the company recorded only $823 thousand of expense against $2,397 thousand of cash payments, so payments ran about 2.9x the charge and the line was worked down faster than it was replenished. Lease terminations and other facility closing costs behaved similarly, with $131 thousand of expense against $888 thousand of payments, taking that liability from $1,450 thousand to $431 thousand — the same 70.3% decline. In aggregate, the accrued restructuring liability dropped from $3,689 thousand to $1,096 thousand on $692 thousand of expense and $3,285 thousand of payments.\n\nThe wind-down continued afterward: employee separations expense turned negative in 2006 (a credit of $267 thousand) and that balance reached zero by December 31, 2006, with the total restructuring liability also extinguishing at zero."
+  },
+  {
+    "uid": "opus-5-5|AMT/2008/page_107.pdf-2|0",
+    "writer": "opus-5-5",
+    "id": "AMT/2008/page_107.pdf-2",
+    "claim_index": 0,
+    "claim": {
+      "claim_text": "employee separations liability was $20,963 thousand at December 31, 2005",
+      "value": 20963,
+      "unit": "USD thousand",
+      "scale": "thousand",
+      "period": "liability as of december 31 2005",
+      "line_item": "employee separations",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "The employee separations liability dropped from $20,963 thousand at December 31, 2005 to $7,327 thousand at December 31, 2006, a reduction of $13,636 thousand, or approximately 65.0%. That is the clearest answer to the question: the balance fell by roughly two thirds in 2006.\n\nThe driver was cash, not the income statement. Expense recognized in 2006 was only $496 thousand, while cash payments of $12,389 thousand did the heavy lifting, supplemented by $1,743 thousand of \"other\" movements; those items reconcile the opening $20,963 thousand to the closing $7,327 thousand. The runoff continued at a similar pace afterward: the balance fell another 78.9% in 2007, from $7,327 thousand to $1,546 thousand, on $6,110 thousand of payments against just $633 thousand of expense. In 2008 the remaining $1,546 thousand was cleared by $1,901 thousand of cash payments, $284 thousand of expense and a positive $71 thousand \"other\" item, leaving a zero balance, consistent with the note's statement that all merger related liabilities had been paid by December 31, 2008."
+  },
+  {
+    "uid": "opus-5-5|FBHS/2017/page_83.pdf-2|7",
+    "writer": "opus-5-5",
+    "id": "FBHS/2017/page_83.pdf-2",
+    "claim_index": 7,
+    "claim": {
+      "claim_text": "19,695 shares were granted to directors in 2015",
+      "value": 19695,
+      "unit": "shares",
+      "scale": "none",
+      "period": "2015",
+      "line_item": "shares granted to directors",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "The weighted average fair value of common stock awarded to outside directors rose 10.6% in 2017, from $57.37 to $63.43 per share; the 2016 figure was itself 24.2% above the $46.21 recorded in 2015. That increase occurred alongside a smaller award: 15,311 shares were granted to directors in 2017, down from 16,471 in 2016 and 19,695 in 2015, so total director compensation value grew more slowly than the per-share figure suggests.\n\nWithin the performance share table, 160,196 awards were granted at a weighted average grant-date fair value of $58.02, well above the $45.13 attached to the 95,183 awards that vested. The non-vested balance ended 2017 at 428,328 awards carrying a $52.35 fair value, versus 421,600 at $48.00 a year earlier. Remaining unrecognized pre-tax cost was approximately $6.8 million, to be recognized over 1.3 years, and $5.6 million of fair value vested during 2017 across 100,580 shares."
+  },
+  {
+    "uid": "opus-5-5|FIS/2017/page_64.pdf-3|1",
+    "writer": "opus-5-5",
+    "id": "FIS/2017/page_64.pdf-3",
+    "claim_index": 1,
+    "claim": {
+      "claim_text": "Non-U.S.-dollar revenue was $1,909 million in 2016",
+      "value": 1909,
+      "unit": "USD million",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "Non-U.S.-dollar revenue",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Non-U.S.-dollar revenue rose from $1,336 million in 2015 to $1,909 million in 2016, an increase of $573 million, or approximately 42.9%. The trend reversed the following year, when such revenue fell to $1,830 million in 2017, down $79 million, or roughly 4.1%, from 2016. The translation sensitivity table is consistent with that larger base: the estimated aggregate effect of a simultaneous 10% move in the major currencies was $129 million in 2016 versus $106 million in 2015, an increase of about 21.7%, edging up to $130 million in 2017. Within the table, pound sterling was the largest single exposure in 2016 at $47 million, up from $34 million in 2015, while the Brazilian real moved from $29 million to $32 million over the same period. Management also quantified the drag in the post-text, disclosing $100 million of unfavorable revenue impact and $10 million of unfavorable net earnings impact in 2016 from changes in the dollar, against a $16 million favorable revenue impact in 2017."
+  },
+  {
+    "uid": "opus-5-5|ECL/2017/page_94.pdf-2|16",
+    "writer": "opus-5-5",
+    "id": "ECL/2017/page_94.pdf-2",
+    "claim_index": 16,
+    "claim": {
+      "claim_text": "provisional transition-tax charge payable over eight years",
+      "value": 8,
+      "unit": "years",
+      "scale": "none",
+      "period": "2017",
+      "line_item": "provisional transition-tax charge",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "In 2016 the statutory U.S. federal rate was 35.0% while the effective income tax rate was 24.4%, a gap of 10.6 percentage points. The largest bridge item was foreign operations, which subtracted 8.0 points, reflecting the Dominican Republic free-zone exemption, Singapore's preferential 10% headquarters rate and 0% Jurong Island manufacturing rate, and the 15% Chinese high-tech rate available that year; the tax holidays alone were worth $6.4 million in 2016. The domestic manufacturing deduction (−2.0 points) and the R&D credit (−1.1 points) supplied most of the remainder, partly offset by state income taxes of 0.9 points and a 0.4-point worthless stock deduction. Worth flagging for 2017: none of that year's unusual items applied in 2016, whereas the one-time transition tax added 9.1 points and the deferred-tax effect of the federal rate change removed 18.2 points, pulling the 2017 effective rate down to 13.7% despite a $160.1 million provisional transition-tax charge payable over eight years."
+  },
+  {
+    "uid": "opus-5-5|FIS/2016/page_45.pdf-4|5",
+    "writer": "opus-5-5",
+    "id": "FIS/2016/page_45.pdf-4",
+    "claim_index": 5,
+    "claim": {
+      "claim_text": "Operating cash flow reached $1,925 million in 2016",
+      "value": 1925,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "operating cash flow",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Cash flows from operations fell 2.9% in 2015, from $1,165 million in 2014 to $1,131 million — a decline of $34 million, the exact figure the excerpt cites. Management attributes the drop primarily to an $88 million income tax payment relating to the sale of check warranty contracts and other gaming assets, plus lower net earnings, partially offset by working capital movements.\n\nThe more important story is the rebound. Operating cash flow reached $1,925 million in 2016, an increase of $794 million, or roughly 70% year over year, as net earnings rose after the add-back of non-cash depreciation and amortization and Sungard operations were included for a full year.\n\nCapital intensity is climbing at the same time: capital expenditures were $616 million in 2016, $415 million in 2015 and $372 million in 2014, with guidance of about 6%–7% of 2017 revenue. Against $683 million of cash and equivalents, debt of $10,478 million and $14,429 million of total contractual obligations — $1,068 million of it due within one year — leave the balance sheet with limited headroom."
+  },
+  {
+    "uid": "opus-5-5|ILMN/2008/page_86.pdf-2|6",
+    "writer": "opus-5-5",
+    "id": "ILMN/2008/page_86.pdf-2",
+    "claim_index": 6,
+    "claim": {
+      "claim_text": "Gross uncertain tax positions were $23,778 thousand at December 28, 2008",
+      "value": 23778,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "balance at december 31 2007",
+      "line_item": "balance at december 28 2008",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": [],
+      "verify": {
+        "label": "period_error",
+        "matched_in": null,
+        "mode": "lookup"
+      },
+      "label": "period_error"
+    },
+    "program_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "Retirement plan matching contributions grew sharply. Illumina's 401(k) contributions were $2.6 million in 2008 versus $1.4 million in 2007, an increase of $1.2 million, or roughly 85.7% — the strongest growth in the three-year disclosure, which also shows only $0.4 million in 2006. Since the contributions are discretionary, that pace reflects management choice rather than a formulaic obligation.\n\nThe tax disclosures show comparable movement. Gross uncertain tax positions rose from $21,376 thousand at December 31, 2007 to $23,778 thousand at December 28, 2008, a $2,402 thousand increase attributable entirely to current-year positions; $7.7 million of that balance would reduce the annual effective tax rate if recognized, and no interest or penalties had been accrued. Separately, the company realized $18.5 million of excess share-based compensation tax benefits, credited to additional paid-in capital, with $36.5 million still unrealized. Singapore tax holidays trimmed the tax provision by about $1.9 million, or $0.01 per diluted share."
+  }
+]
