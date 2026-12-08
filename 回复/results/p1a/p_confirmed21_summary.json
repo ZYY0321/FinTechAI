@@ -1,0 +1,78 @@
+{
+  "by_model": {
+    "gpt-6-astra": {
+      "n_ans": 99,
+      "P_unconfirmed": 0.1111111111111111,
+      "ci_unconfirmed": [
+        0.050505050505050504,
+        0.1717171717171717
+      ],
+      "P_confirmed": 0.030303030303030304,
+      "ci_confirmed": [
+        0.0,
+        0.0707070707070707
+      ],
+      "n_paras_with_confirmed_err": 3,
+      "err_types_on_ans_correct_paras": {
+        "unsupported": 4
+      },
+      "n_confirmed_claims_all": 5,
+      "confirmed_per_100w": 0.016424136911605297,
+      "n_words": 30443,
+      "answer_acc": 0.495
+    },
+    "gpt-6-sol": {
+      "n_ans": 91,
+      "P_unconfirmed": 0.03296703296703297,
+      "ci_unconfirmed": [
+        0.0,
+        0.07692307692307693
+      ],
+      "P_confirmed": 0.02197802197802198,
+      "ci_confirmed": [
+        0.0,
+        0.054945054945054944
+      ],
+      "n_paras_with_confirmed_err": 2,
+      "err_types_on_ans_correct_paras": {
+        "unsupported": 1,
+        "period_error": 1
+      },
+      "n_confirmed_claims_all": 2,
+      "confirmed_per_100w": 0.0072640104601750626,
+      "n_words": 27533,
+      "answer_acc": 0.455
+    },
+    "opus-5-5": {
+      "n_ans": 69,
+      "P_unconfirmed": 0.2028985507246377,
+      "ci_unconfirmed": [
+        0.11594202898550725,
+        0.30434782608695654
+      ],
+      "P_confirmed": 0.11594202898550725,
+      "ci_confirmed": [
+        0.043478260869565216,
+        0.2028985507246377
+      ],
+      "n_paras_with_confirmed_err": 8,
+      "err_types_on_ans_correct_paras": {
+        "period_error": 3,
+        "arith_error": 3,
+        "unsupported": 2
+      },
+      "n_confirmed_claims_all": 29,
+      "confirmed_per_100w": 0.11394444226160072,
+      "n_words": 25451,
+      "answer_acc": 0.345
+    }
+  },
+  "confirmed_n": 36,
+  "confirmed_labels": {
+    "unsupported": 11,
+    "period_error": 12,
+    "arith_error": 9,
+    "scale_unit_error": 3,
+    "entity_error": 1
+  }
+}
