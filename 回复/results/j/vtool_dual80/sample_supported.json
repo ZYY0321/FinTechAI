@@ -1,0 +1,2417 @@
+[
+  {
+    "uid": "gpt-6-astra|MAS/2017/page_27.pdf-2|12",
+    "writer": "gpt-6-astra",
+    "id": "MAS/2017/page_27.pdf-2",
+    "claim_index": 12,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Masco common stock delivered a cumulative total shareholder return of 218.46% over the five-year period ended December 31, 2017, compared with 106.49% for the S&P 500 Index. Masco therefore outperformed the benchmark by 111.97 percentage points. These returns reflect the excerpt’s assumption of an initial $100 investment on December 31, 2012, with dividends reinvested: the investment grew to $318.46 in Masco versus $206.49 in the S&P 500.\n\nThe outperformance also extended to the sector benchmarks. The S&P Industrials Index finished at $214.55, implying a cumulative return of 114.55%, while the S&P Consumer Durables & Apparel Index reached $164.39, representing a 64.39% return. Masco’s ending investment value thus substantially exceeded both sector comparators. Its performance strengthened notably in the final year, with the investment value rising from $227.08 in 2016 to $318.46 in 2017, a gain of approximately 40.24%. Overall, the table shows substantial historical total-return outperformance against both the broad market and the selected sector indices.",
+    "claim": {
+      "claim_text": "a gain of approximately 40.24%",
+      "value": 40.24,
+      "unit": "percent",
+      "scale": "percent",
+      "period": null,
+      "line_item": "gain",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "227.08",
+        "318.46"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 40.2413246433,
+      "claim_value": 40.24,
+      "formula": "(318.46 - 227.08) / 227.08 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|UPS/2007/page_49.pdf-4|2",
+    "writer": "gpt-6-astra",
+    "id": "UPS/2007/page_49.pdf-4",
+    "claim_index": 2,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "Pension fundings represent approximately 12.03% of total expected cash outflows for contractual obligations and commitments as of December 31, 2007. This is calculated by dividing reported total pension fundings of $3,465 million by $28,809 million, the sum of the table’s reported category totals.\n\nDebt is the largest contractual cash requirement, with principal obligations of $10,527 million and interest payments of $8,026 million. Together, these substantially outweigh pension funding needs, highlighting the importance of sustained cash generation to service financing commitments. Pension payments are also unevenly distributed: expected funding rises from $101 million in 2008 to $824 million in 2009 and reaches $859 million in 2012.\n\nManagement intends to meet these obligations through operating cash flow. The disclosed $7.0 billion revolving credit facility had no outstanding borrowings at year-end, providing liquidity flexibility, although its October 2008 expiration creates a near-term renewal consideration. Debt-interest estimates exclude the effects of interest-rate swaps.",
+    "claim": {
+      "claim_text": "$28,809 million is the sum of the table's reported category totals",
+      "value": 28809,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "sum of the table's reported category totals",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "sum",
+      "operands": [
+        "$ 619",
+        "$ 1782",
+        "$ 10527",
+        "$ 8026",
+        "$ 3828",
+        "$ 3465",
+        "$ 562"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 28809.0,
+      "claim_value": 28809.0,
+      "formula": "619 + 1782 + 10527 + 8026 + 3828 + 3465 + 562"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|GRMN/2006/page_68.pdf-2|0",
+    "writer": "gpt-6-sol",
+    "id": "GRMN/2006/page_68.pdf-2",
+    "claim_index": 0,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "Purchase obligations account for approximately 98.8% of Garmin’s total contractual payments due in less than one year: $265,409 out of $268,766. The table describes contractual payments rather than accounting expenses, so this percentage should not be interpreted as a share of total operating expenses.\n\nThe near-term concentration reflects the timing of purchase orders outstanding at December 30, 2006. All $265,409 of purchase obligations fall due within one year, and the excerpt says such orders are normally created and paid off within three months. Operating lease payments make up the remaining $3,357 due within one year. Looking beyond that period, the table shows $31,145 in total operating lease obligations, including $15,477 due after more than five years. Thus, while purchase commitments dominate the immediate payment schedule, leases account for all contractual payments shown after the first year.",
+    "claim": {
+      "claim_text": "Purchase obligations account for approximately 98.8% of Garmin's total contractual payments due in less than one year",
+      "value": 98.8,
+      "unit": "%",
+      "scale": "percent",
+      "period": "payments due by period less than 1 year",
+      "line_item": "total contractual payments due in less than one year",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "purchase obligations less than 1 year: $265,409",
+        "total less than 1 year: $268,766"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 98.75095808,
+      "claim_value": 98.8,
+      "formula": "265409 / 268766 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|GS/2013/page_149.pdf-4|6",
+    "writer": "gpt-6-astra",
+    "id": "GS/2013/page_149.pdf-4",
+    "claim_index": 6,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Goldman Sachs posted collateral of $18,178 million as of December 2013 and $24,296 million as of December 2012. The minimum across these reporting dates was therefore $18,178 million, in 2013. Collateral posted declined by $6,118 million, while net derivative liabilities under the relevant bilateral agreements fell from $27,885 million to $22,176 million, a reduction of $5,709 million. These liabilities are reported before applying posted collateral.\n\nThe downgrade sensitivities present a mixed liquidity picture. Additional collateral or termination payments associated with a one-notch downgrade decreased to $911 million from $1,534 million, indicating a smaller immediate requirement under that scenario. However, the corresponding requirement for a two-notch downgrade increased to $2,989 million from $2,500 million. Thus, lower reported derivative liabilities and collateral balances did not translate into uniformly lower downgrade-related funding exposure. The more severe downgrade scenario remained an important liquidity consideration, with potential calls rising despite the reduction in the underlying liability balance.",
+    "claim": {
+      "claim_text": "net derivative liabilities under the relevant bilateral agreements a reduction of $5,709 million",
+      "value": 5709,
+      "unit": "USD million",
+      "scale": "million",
+      "period": null,
+      "line_item": "net derivative liabilities under bilateral agreements reduction",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "net derivative liabilities under bilateral agreements as of december 2012",
+        "net derivative liabilities under bilateral agreements as of december 2013"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 5709.0,
+      "claim_value": 5709.0,
+      "formula": "27885 - 22176"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|STT/2011/page_69.pdf-2|5",
+    "writer": "gpt-6-sol",
+    "id": "STT/2011/page_69.pdf-2",
+    "claim_index": 5,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "State Street’s workforce before the restructuring program was approximately 28,000 employees, based on its disclosure that the 1,400 involuntary terminations initiated in 2010 represented about 5% of its global workforce. The estimate is approximate because the disclosed percentage is rounded.\n\nThe planned staff reductions subsequently reached 1,930 employees after the company identified a further 530 roles tied to expanded use of technology service providers. By the end of 2011, 1,332 employees had been terminated and had left the company, including 782 during 2011. The program had generated $289 million of restructuring charges through 2011, of which $190 million was employee-related. Management expects total pre-tax restructuring charges of approximately $400 million to $450 million through 2014.\n\nThe potential expense benefit is substantial: the company reported approximately $86 million of annual pre-tax run-rate savings in 2011 versus 2010 and expects approximately $600 million in annual pre-tax savings to be realized in 2015.",
+    "claim": {
+      "claim_text": "By the end of 2011, 1,332 employees had been terminated and had left the company",
+      "value": 1332,
+      "unit": "employees",
+      "scale": "none",
+      "period": "by the end of 2011",
+      "line_item": "employees terminated and had left the company",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|CME/2010/page_69.pdf-4|11",
+    "writer": "opus-5-5",
+    "id": "CME/2010/page_69.pdf-4",
+    "claim_index": 11,
+    "old_label": "unsupported",
+    "claim_type": "derived",
+    "commentary": "As of December 31, 2010, the fixed rate notes due February 2014 carried a par value of $750.0 million, compared with $420.5 million for the term loan due 2011. The 2014 notes were therefore the larger obligation, exceeding the term loan by $329.5 million, or roughly 1.8 times.\n\nThe cost difference is equally telling: the 2014 notes paid a fixed 5.75%, while the term loan paid three-month LIBOR plus 1.00%, which an interest rate swap effectively fixed at 4.72% from October 2008. Across the four instruments disclosed, par value totals $2,533.0 million, with the two $750.0 million notes due 2013 and 2014 each representing about 30% of that total. The $420.5 million term loan was one piece of a $1.4 billion senior credit facility that also housed a $945.5 million revolver; the facility was terminated on January 11, 2011, when the loan was repaid.",
+    "claim": {
+      "claim_text": "The $750.0 million notes due 2013 represent about 30% of total par value",
+      "value": 30,
+      "unit": "%",
+      "scale": "percent",
+      "period": null,
+      "line_item": "share of total par value",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "fixed rate notes due august 2013 interest equal to 5.40% ( 5.40 % )",
+        "par value total"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 29.6091590999,
+      "claim_value": 30.0,
+      "formula": "750.0 / (420.5 + 750.0 + 750.0 + 612.5) * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|SLG/2001/page_48.pdf-2|0",
+    "writer": "gpt-6-sol",
+    "id": "SLG/2001/page_48.pdf-2",
+    "claim_index": 0,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Average total revenue for 1999, 2000 and 2001 was approximately $231,342, with all dollar amounts stated in thousands. Annual revenue rose from $206,017 in 1999 to $230,323 in 2000 and $257,685 in 2001, putting the final year $51,668 above the first.\n\nReal estate remained the principal revenue source, contributing $240,316 in 2001, up from $200,751 in 1999. Structured finance revenue also increased, from $5,266 to $17,369 over the same period. The company’s total net operating income rose from $48,966 in 1999 to $63,607 in 2001, a gain of $14,641. Together, these figures point to growth in both reported segments, although real estate accounted for the much larger share of revenue throughout the period.",
+    "claim": {
+      "claim_text": "Average total revenue for 1999, 2000 and 2001 was approximately $231,342",
+      "value": 231342,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "1999-2001",
+      "line_item": "Average total revenue",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "avg",
+      "operands": [
+        "Annual revenue 1999 $206,017",
+        "Annual revenue 2000 $230,323",
+        "Annual revenue 2001 $257,685"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 231341.66666666666,
+      "claim_value": 231342.0,
+      "formula": "(206017 + 230323 + 257685) / 3"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|SLG/2001/page_48.pdf-2|5",
+    "writer": "gpt-6-sol",
+    "id": "SLG/2001/page_48.pdf-2",
+    "claim_index": 5,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "Average total revenue for 1999, 2000 and 2001 was approximately $231,342, with all dollar amounts stated in thousands. Annual revenue rose from $206,017 in 1999 to $230,323 in 2000 and $257,685 in 2001, putting the final year $51,668 above the first.\n\nReal estate remained the principal revenue source, contributing $240,316 in 2001, up from $200,751 in 1999. Structured finance revenue also increased, from $5,266 to $17,369 over the same period. The company’s total net operating income rose from $48,966 in 1999 to $63,607 in 2001, a gain of $14,641. Together, these figures point to growth in both reported segments, although real estate accounted for the much larger share of revenue throughout the period.",
+    "claim": {
+      "claim_text": "Real estate ... contributing $240,316 in 2001",
+      "value": 240316,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "2001",
+      "line_item": "Real estate revenue",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|BLK/2017/page_121.pdf-2|12",
+    "writer": "gpt-6-sol",
+    "id": "BLK/2017/page_121.pdf-2",
+    "claim_index": 12,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "At December 31, 2017, unamortized discount and debt issuance costs reduced the carrying amount of long-term borrowings by approximately 0.54%, or $27 million relative to the $5,041 million maturity amount. The resulting carrying value was $5,014 million, while fair value was $5,225 million, a $211 million premium to carrying value. That premium is worth noting when assessing the economic value of the debt rather than relying solely on its balance-sheet amount.\n\nThe debt schedule also shows a range of maturities. The notes due 2019 had a $999 million carrying value, compared with $693 million for the notes due 2027. The latter were issued in March 2017 at a 3.20% coupon, and their proceeds were used to repay $700 million of notes bearing a 6.25% coupon. Near-term liquidity appears supported by the $4.0 billion credit facility, which had no borrowings outstanding at year-end.",
+    "claim": {
+      "claim_text": "which had no borrowings outstanding at year-end",
+      "value": 0,
+      "unit": "USD",
+      "scale": "none",
+      "period": null,
+      "line_item": "borrowings outstanding under the credit facility",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|PNC/2014/page_111.pdf-2|15",
+    "writer": "opus-5-5",
+    "id": "PNC/2014/page_111.pdf-2",
+    "claim_index": 15,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Equity investment balances including unfunded commitments rose $168 million, from $10,560 million at December 31, 2013 to $10,728 million at December 31, 2014 — an increase of roughly 1.6%. The unfunded component moved the other way: commitments still to be funded fell $85 million, to $717 million from $802 million, and sit in other liabilities rather than in the investment balance itself.\n\nThe mix shifted more than the total. BlackRock, the largest single position, grew $325 million to $6,265 million from $5,940 million and was held on the equity method in roughly 35 million common stock equivalent shares; that gain alone exceeded the aggregate increase, offsetting a $41 million decline in private equity (to $1,615 million), an $81 million drop in Visa (to $77 million) and a $79 million fall in other investments (to $155 million). Tax credit investments provided the remaining support, up $44 million to $2,616 million. Within private equity, fair value holdings of $1.6 billion split into $1.1 billion direct and $0.5 billion held indirectly through funds, with unfunded private equity commitments down to $140 million from $164 million.",
+    "claim": {
+      "claim_text": "a $79 million fall in other investments",
+      "value": 79,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "other investments",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "other december 31 2013: $234 million",
+        "other december 31 2014: $155 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 79.0,
+      "claim_value": 79.0,
+      "formula": "234 - 155"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|CME/2017/page_40.pdf-5|7",
+    "writer": "gpt-6-sol",
+    "id": "CME/2017/page_40.pdf-5",
+    "claim_index": 7,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Yes. CME Group Inc. outperformed the S&P 500 over the five years ending December 31, 2017. With dividends reinvested, a $100 investment in CME at the start of the period grew to $370.32, compared with $208.14 for the index. That equates to cumulative returns of 270.32% and 108.14%, respectively—a 162.18-percentage-point advantage for CME.\n\nCME also finished ahead of its customized peer group, whose comparable investment reached $323.23. The lead was not uninterrupted: the peer group stood at $176.61 in 2013, versus $164.01 for CME. By 2016, however, CME’s investment value had reached $279.85, well above the S&P 500’s $170.84. These comparisons reflect total returns, including reinvested dividends. The excerpt cautions that past stock-price performance is not necessarily indicative of future performance.",
+    "claim": {
+      "claim_text": "its customized peer group, whose comparable investment reached $323.23",
+      "value": 323.23,
+      "unit": "USD",
+      "scale": "none",
+      "period": "2017",
+      "line_item": "peer group",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|ILMN/2008/page_82.pdf-2|5",
+    "writer": "gpt-6-sol",
+    "id": "ILMN/2008/page_82.pdf-2",
+    "claim_index": 5,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "The excerpt does not report any shares exercised in 2011, so their actual value cannot be determined. It lists 1,125,734 shares underlying warrants scheduled to expire on January 19, 2011, with an exercise price of $10.91 per share. If all those warrants had been exercised at that price, the exercise proceeds would have been $12,281,757.94; that is a hypothetical amount, not a reported 2011 transaction.\n\nFor context, the company reported 21,359,850 shares underlying outstanding warrants as of December 28, 2008. The largest tranche comprised 18,322,320 shares at an exercise price of $31.44, expiring in 2014. Separately, 401,362 warrants were exercised during 2008, generating $3.0 million in cash proceeds, while 252,164 of the warrants assumed in the Solexa acquisition had expired by year-end. These figures describe the earlier warrant position but do not establish what was exercised in 2011.",
+    "claim": {
+      "claim_text": "at an exercise price of $31.44",
+      "value": 31.44,
+      "unit": "USD per share",
+      "scale": null,
+      "period": "exercise price",
+      "line_item": "18322320 ( 1 )",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|ETR/2011/page_17.pdf-1|6",
+    "writer": "opus-5-5",
+    "id": "ETR/2011/page_17.pdf-1",
+    "claim_index": 6,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Entergy's net revenue declined from $5,051 million in 2010 to $4,904 million in 2011, a drop of $147 million, or roughly 2.9%. The dominant driver was the $196 million mark-to-market tax settlement sharing variance, a regulatory charge reflecting the share of IRS settlement benefits to be passed to customers, partly offset by amortization beginning October 2011. Retail electric price actions added $49 million, from base rate increases at Entergy Texas and Entergy Arkansas and a formula rate plan increase at Entergy Louisiana, partly offset by decreases at Entergy New Orleans. Volume/weather added $13 million: weather-adjusted usage rose 2,061 GWh across all sectors, though the gain was curbed by less favorable weather on residential sales. Offsetting items included net wholesale revenue of $14 million, on lower co-owner contract margins and higher wholesale energy costs, and purchased power capacity of $21 million, driven by price increases and additional capacity purchases. ANO decommissioning trust contributed $24 million, largely a deferral of 2010 investment gains with no net income effect.",
+    "claim": {
+      "claim_text": "Volume/weather added $13 million",
+      "value": 13,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "volume/weather",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|AES/2001/page_33.pdf-1|7",
+    "writer": "gpt-6-sol",
+    "id": "AES/2001/page_33.pdf-1",
+    "claim_index": 7,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "The company’s common stock traded between a high of $17.80 and a low of $11.60 in the fourth quarter of 2001, a difference of $6.20. That was a much narrower range than in the third quarter of 2001, when the high was $44.50 and the low was $12.00, a spread of $32.50. The sharp drop in the quarterly high, alongside a comparatively small decline in the low, points to a lower and more compressed trading range by year-end.\n\nThe year-over-year comparison is also stark: in the fourth quarter of 2000, the stock reached $72.81 and fell as low as $45.00. Beyond the share-price data, investors should note that the company’s bank agreements limit the cash dividends it may pay. Dividends from project subsidiaries are also subject to conditions, including payment of amounts due on project loans.",
+    "claim": {
+      "claim_text": "In the fourth quarter of 2000 the stock fell as low as $45.00",
+      "value": 45.0,
+      "unit": "USD",
+      "scale": "none",
+      "period": "low",
+      "line_item": "fourth quarter",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|AWK/2014/page_121.pdf-1|14",
+    "writer": "opus-5-5",
+    "id": "AWK/2014/page_121.pdf-1",
+    "claim_index": 14,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "The gross liability for unrecognized tax benefits rose by $17,290 in 2014, from $177,947 at December 31, 2013 to $195,237 at December 31, 2014. That net increase equals $53,818 of increases in current-period tax positions less $36,528 of decreases from prior-period measurement, so current-year additions more than offset the release of earlier positions. The direction reversed in 2013, when $27,229 of current-period increases were outweighed by $30,275 of prior-period decreases, producing a $3,046 net reduction. Interest and penalties excluded from the table fell to $157 at year-end 2014 from $242 a year earlier, a decline of $85. Outside the rollforward, state NOL carryforwards dropped to $542,705 from $628,049, down $85,344, while Canadian NOLs edged up to $6,498 from $6,323. Capital loss carryforwards were unchanged at $3,844 and remained fully res",
+    "claim": {
+      "claim_text": "Canadian NOLs edged up to $6,498",
+      "value": 6498,
+      "unit": "USD",
+      "scale": "none",
+      "period": null,
+      "line_item": "Canadian NOLs",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 6498.0,
+      "claim_value": 6498.0,
+      "formula": "6498"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|MRO/2013/page_39.pdf-1|0",
+    "writer": "gpt-6-sol",
+    "id": "MRO/2013/page_39.pdf-1",
+    "claim_index": 0,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "Yes. Sweet crude accounted for 76 percent of the company’s U.S. crude oil and condensate production in 2013, up from 63 percent in 2012—a gain of 13 percentage points. The share was also well above the 42 percent reported for 2011. Management links the improving quality mix to rising onshore production from the Eagle Ford and Bakken and declining production from the Gulf of Mexico.\n\nThe shift matters because light sweet crude has historically sold at a price approximating WTI or at a premium to it. The average WTI benchmark rose to $98.05 per barrel in 2013 from $94.15 in 2012, while Brent fell to $108.64 from $111.65. These benchmark moves provide market context, but they do not establish the company’s realized prices: management notes that the quality, location and composition of its production can cause realizations to differ from WTI.",
+    "claim": {
+      "claim_text": "Sweet crude accounted for 76 percent of the company’s U.S. crude oil and condensate production in 2013.",
+      "value": 76,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2013",
+      "line_item": "Sweet crude share of U.S. crude oil and condensate production",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|BLK/2014/page_120.pdf-1|3",
+    "writer": "gpt-6-astra",
+    "id": "BLK/2014/page_120.pdf-1",
+    "claim_index": 3,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "BlackRock’s operating lease commitments are weighted toward the longer term: approximately 52.0% are due after 2019, calculated as $613 million of “thereafter” commitments divided by the $1,178 million total. The remaining $565 million falls due from 2015 through 2019. This distribution indicates a substantial ongoing occupancy obligation, consistent with office lease agreements extending through 2035.\n\nNear-term lease payments are relatively steady, with $126 million due in 2015, followed by annual commitments ranging from $105 million to $112 million through 2019. Reported rent and certain office equipment expense was $132 million in 2014, providing context for the scale of these contractual payments, although the expense measure is not identical to minimum lease commitments.\n\nBeyond leases, BlackRock disclosed $161 million of investment capital commitments and approximately $35 million of additional contingent fund commitments. Their generally uncertain timing and callable-on-demand nature add liquidity-planning considerations beyond the scheduled lease obligations.",
+    "claim": {
+      "claim_text": "The remaining $565 million falls due from 2015 through 2019",
+      "value": 565,
+      "unit": "USD million",
+      "scale": "million",
+      "period": null,
+      "line_item": "remaining commitments due from 2015 through 2019",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "total $1,178 million",
+        "thereafter $613 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 565.0,
+      "claim_value": 565.0,
+      "formula": "1178 - 613"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|UNP/2011/page_24.pdf-2|7",
+    "writer": "gpt-6-sol",
+    "id": "UNP/2011/page_24.pdf-2",
+    "claim_index": 7,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "In 2011, the company distributed $837 million to shareholders through dividends, equivalent to approximately 14.3% of its $5,873 million in operating cash flow. Dividends are the only shareholder distribution identified in the excerpt, so the percentage does not assume any other payouts.\n\nOperating cash flow rose from $4,105 million in 2010, although the prior-year figure was $4,505 million after the adjustment for the receivables securitization facility. Cash used in investing activities reached $3,119 million in 2011. After that spending and dividends, free cash flow was $1,917 million under the company’s definition, up from $1,415 million in 2010. The higher cash generation supported both the investment outlay and an increase in dividends from the $602 million paid in 2010, while still leaving positive free cash flow.",
+    "claim": {
+      "claim_text": "up from $1,415 million in 2010",
+      "value": 1415,
+      "unit": "million",
+      "scale": "million",
+      "period": "2010",
+      "line_item": "free cash flow",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|ILMN/2008/page_86.pdf-2|4",
+    "writer": "gpt-6-astra",
+    "id": "ILMN/2008/page_86.pdf-2",
+    "claim_index": 4,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "Illumina’s company-made matching contributions increased by approximately 85.7% from 2007 to 2008, calculated as ($2.6 million divided by $1.4 million minus one) multiplied by 100. This represents a substantial increase in retirement-plan funding, although contributions are discretionary rather than a fixed commitment. Matching contributions were only $0.4 million in 2006, underscoring the subsequent expansion in employer support for the savings plan, which covers substantially all employees.\n\nSeparately, gross uncertain tax positions rose from $21.376 million at the end of 2007 to $23.778 million at the end of 2008, with $2.402 million of increases related to current-year tax positions. Of the closing balance, $7.7 million would reduce the annual effective tax rate if recognized. The company also realized $18.5 million in excess tax benefits associated with share-based compensation during 2008. These benefits were credited to additional paid-in capital, distinguishing their accounting impact from a reduction in the income tax provision.",
+    "claim": {
+      "claim_text": "gross uncertain tax positions were $23.778 million at the end of 2008",
+      "value": 23.778,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "balance at december 28 2008",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 23.778,
+      "claim_value": 23.778,
+      "formula": "23778 / 1000"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|ETFC/2007/page_18.pdf-2|1",
+    "writer": "gpt-6-sol",
+    "id": "ETFC/2007/page_18.pdf-2",
+    "claim_index": 1,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "As of December 31, 2007, 166,000 of the 219,000 square feet at the Alpharetta, Georgia, facility was not leased, or approximately 75.8% of its reported space. This does not necessarily mean the space was vacant or awaiting a tenant: the excerpt says only that it was the exception to the statement that all facilities were leased. The remaining 53,000 square feet in Alpharetta was therefore within the leased portion implied by that statement.\n\nAlpharetta was the largest significant location listed, ahead of Arlington, Virginia, at 196,000 square feet and Jersey City, New Jersey, at 107,000 square feet. The listed locations totaled approximately 925,000 square feet, with Alpharetta accounting for about 23.7%. That total excludes smaller facilities omitted from the table. The company also leased all 27 of its financial branches and said its facilities were adequate for its needs in 2008.",
+    "claim": {
+      "claim_text": "219,000 square feet at the Alpharetta, Georgia, facility",
+      "value": 219000,
+      "unit": "square feet",
+      "scale": "thousand",
+      "period": "approximate square footage",
+      "line_item": "alpharetta georgia",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|CME/2010/page_123.pdf-5|2",
+    "writer": "opus-5-5",
+    "id": "CME/2010/page_123.pdf-5",
+    "claim_index": 2,
+    "old_label": "unsupported",
+    "claim_type": "derived",
+    "commentary": "The excerpt discloses no line item giving a dollar value for the equity compensation plans approved by security holders, so any \"total value\" has to be derived rather than read. The only basis for it is the approved-plan row: 1,211,143 securities issuable upon exercise at a weighted-average exercise price of $308.10, which implies roughly $373 million of aggregate exercise value. That is a computed figure, not a reported one, and it captures value at strike rather than the fair value of the awards.\n\nTwo further figures carry more signal. The approved plans still had 5,156,223 securities available for future issuance, about 4.3 times the options already outstanding, so remaining dilution capacity rather than the current grant book is the larger consideration. The non-shareholder-approved bucket is negligible: 5,978 options at a $22.00 weighted average, with only 2,014 securities left. Note also that the stated total of 1,217,121 securities reconciles on the options column, but the 5,156,223 remaining-availability total matches the approved row alone, effectively excluding the 2,014.",
+    "claim": {
+      "claim_text": "implies roughly $373 million of aggregate exercise value",
+      "value": 373,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "aggregate exercise value",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "other",
+      "operands": [
+        "equity compensation plans approved by security holders | number of securities to be issued upon exercise of outstanding options ( a ) = 1211143",
+        "equity compensation plans approved by security holders | weighted-average exercise price of outstanding options ( b ) = 308.10"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 373.1531583,
+      "claim_value": 373.0,
+      "formula": "1211143 * 308.10 / 1000000"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|UPS/2016/page_114.pdf-1|12",
+    "writer": "gpt-6-astra",
+    "id": "UPS/2016/page_114.pdf-1",
+    "claim_index": 12,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "UPS’s recorded value of vehicles subject to capital leases declined by $6 million, from $74 million in 2015 to $68 million in 2016. Importantly, the table reports asset values in millions of dollars, not vehicle counts, so a change in millions of vehicles cannot be determined from this excerpt.\n\nThe broader capital-leased asset base also contracted. Net property, plant and equipment subject to capital leases fell by $68 million, from $1,721 million to $1,653 million. Buildings contributed to the decline, with their recorded value decreasing by $17 million, from $207 million to $190 million. In contrast, aircraft remained broadly stable, increasing by $2 million to $2,291 million from $2,289 million. Accumulated amortization increased in magnitude by $47 million, further reducing the net carrying value. Overall, the figures indicate a smaller net capital-leased asset balance, but they do not establish whether UPS’s physical fleet size decreased.",
+    "claim": {
+      "claim_text": "Accumulated amortization increased in magnitude by $47 million",
+      "value": 47,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "accumulated amortization",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "accumulated amortization 2016: 896",
+        "accumulated amortization 2015: 849"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 47.0,
+      "claim_value": 47.0,
+      "formula": "abs(-896) - abs(-849)"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|CME/2010/page_69.pdf-4|9",
+    "writer": "gpt-6-astra",
+    "id": "CME/2010/page_69.pdf-4",
+    "claim_index": 9,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "As of December 31, 2010, the fixed-rate notes due February 2014 had a par value of $750.0 million, compared with $420.5 million for the term loan due 2011. The notes therefore exceeded the term loan by $329.5 million, making them the larger debt obligation.\n\nThe February 2014 notes carried a 5.75% interest rate, while the term loan’s contractual rate was three-month LIBOR plus 1.00%. However, an interest rate swap effectively fixed the loan’s interest rate at 4.72%, an important distinction when assessing borrowing costs. The other disclosed debt comprised $750.0 million of notes due August 2013 at 5.40% and $612.5 million due March 2018 at 4.40%. Together, the listed obligations totaled $2,533.0 million in par value.\n\nNear-term refinancing developments also matter: the term loan was repaid and its swap terminated on January 11, 2011. On that date, the company replaced its existing senior credit facility with a new $1.0 billion revolving facility, supporting general corporate purposes and clearing-house liquidity.",
+    "claim": {
+      "claim_text": "due March 2018 at 4.40%",
+      "value": 4.4,
+      "unit": "percent",
+      "scale": "percent",
+      "period": null,
+      "line_item": "fixed rate notes due march 2018 interest equal to 4.40% ( 4.40 % ) ( 2 )",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|UPS/2010/page_52.pdf-1|8",
+    "writer": "opus-5-5",
+    "id": "UPS/2010/page_52.pdf-1",
+    "claim_index": 8,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "The 2012 column carries $1,334 million of the $23,556 million total expected outflow, so roughly 5.7% of contractual obligations and commitments as of December 31, 2010 falls due that year — a comparatively light year, below both 2011 ($2,944 million, or 12.5%) and 2013 ($3,515 million, or 14.9%). The real weight of the profile is long-dated: $12,884 million, some 54.7% of the total, comes due after 2015. Debt principal is the largest single category at $10,558 million, of which $7,363 million matures beyond that point. Pension fundings are the least even line, at $1,200 million in 2011 against just $196 million in 2012, and management notes that a sustained decline in equity markets could drive required contributions materially above these projections. Purchase commitments step down from $642 million to $463 million, tracking deliveries of 20 Boeing 767-300ER freighters and two 747-400F aircraft in 2011 through 2013. One caveat worth flag",
+    "claim": {
+      "claim_text": "some 54.7% of the total comes due after 2015",
+      "value": 54.7,
+      "unit": "%",
+      "scale": "percent",
+      "period": "after 2016",
+      "line_item": "total",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "$12,884 million",
+        "$23,556 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 54.69519443029377,
+      "claim_value": 54.7,
+      "formula": "12884 / 23556 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|AWK/2014/page_121.pdf-3|9",
+    "writer": "gpt-6-sol",
+    "id": "AWK/2014/page_121.pdf-3",
+    "claim_index": 9,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "There is no increase from 2014 to 2014: comparing the company’s gross liability for unrecognized tax benefits at December 31, 2014, with itself yields a change of zero. If the intended comparison is 2013 to 2014, the liability, excluding interest and penalties, increased by $17,290, from $177,947 to $195,237.\n\nThe 2014 movement reflects $53,818 of increases from current-period tax positions, partly offset by $36,528 of decreases from revised measurements of prior-period positions. Interest and penalties, which are excluded from those balances, were $157 at December 31, 2014, versus $242 a year earlier. The company also reported state net operating loss carryforwards of $542,705 at year-end 2014, down from $628,049 at year-end 2013. A portion carries a valuation allowance because the company does not expect those losses to be realized.",
+    "claim": {
+      "claim_text": "down from $628,049 at year-end 2013",
+      "value": 628049,
+      "unit": "USD",
+      "scale": "none",
+      "period": "2013",
+      "line_item": "state net operating loss carryforwards",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|DISCA/2011/page_49.pdf-3|8",
+    "writer": "gpt-6-sol",
+    "id": "DISCA/2011/page_49.pdf-3",
+    "claim_index": 8,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "The excerpt does not provide five years of performance data, so the k series stock’s five-year outperformance cannot be calculated. Its graph instead covers September 18, 2008, through December 31, 2011. Over that period, a $100 investment in DISCK grew to $235.63, versus $104.23 for the S&P 500. That represents a 135.63% return for DISCK and a 4.23% return for the index—outperformance of 131.40 percentage points. Expressed as ending investment value rather than return, DISCK finished approximately 126.07% above the index.\n\nThe comparison also stands out against the peer group, whose $100 starting investment reached $138.19. DISCK’s ending value was $97.44 higher. Its path was not uniformly upward: DISCK ended December 2008 at $83.69 and December 2010 at $229.31 before reaching $235.63 at the end of 2011. These figures support a strong relative-performance conclusion for the period shown, but not for five years.",
+    "claim": {
+      "claim_text": "reached $138.19",
+      "value": 138.19,
+      "unit": "USD",
+      "scale": "none",
+      "period": "december 31 2011",
+      "line_item": "peer group",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|BLL/2006/page_67.pdf-2|6",
+    "writer": "gpt-6-astra",
+    "id": "BLL/2006/page_67.pdf-2",
+    "claim_index": 6,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Hard assets, defined as property, plant and equipment, represented 29.8% of the combined net assets acquired in the U.S. Can and Alcan transactions, calculated as $239.5 million divided by $802.6 million. On a standalone basis, hard assets accounted for 26.8% of U.S. Can’s $617.9 million in net assets acquired and 40.0% of Alcan’s $184.7 million, indicating a greater tangible fixed-asset weighting in the Alcan purchase.\n\nGoodwill totaled $411.1 million, exceeding the combined property, plant and equipment balance, while separately identified intangible assets added $80.9 million. These allocations highlight the importance of value beyond physical production assets. Assumed liabilities, excluding refinanced debt, totaled $188.6 million and were primarily current liabilities. Tax treatment also differed: Alcan’s goodwill and intangible assets were deductible for U.S. tax purposes, whereas U.S. Can’s were not. The allocations remained preliminary, so the hard-asset percentages were subject to changes in final valuations.",
+    "claim": {
+      "claim_text": "Alcan's net assets acquired were $184.7 million.",
+      "value": 184.7,
+      "unit": "USD",
+      "scale": "million",
+      "period": "alcan ( plastic packaging americas )",
+      "line_item": "net assets acquired",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|SLG/2011/page_91.pdf-2|0",
+    "writer": "gpt-6-sol",
+    "id": "SLG/2011/page_91.pdf-2",
+    "claim_index": 0,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Compensation expense related to the 2005 outperformance plan decreased by approximately 30.4% from 2009 to 2010, falling from approximately $2.3 million to $1.6 million. That is a decline of approximately $0.7 million. Because the reported expense figures are approximate, the percentage change is also an estimate.\n\nThe decline coincided with the plan’s cost being fully expensed by June 30, 2010. Its total cost was approximately $8.0 million, subject to adjustment for forfeitures, and was amortized through the final vesting period. Participants earned 490,475 LTIP units under the plan, while the maximum performance pool, taking forfeitures into account, was $49.25 million. Separately, the restricted-stock table reports compensation expense of $15,327,206 in 2010, compared with $23,301,744 in 2009. Those broader figures should not be confused with expense specifically attributable to the 2005 plan.",
+    "claim": {
+      "claim_text": "Compensation expense related to the 2005 outperformance plan decreased by approximately 30.4% from 2009 to 2010",
+      "value": 30.4,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2009 to 2010",
+      "line_item": "compensation expense related to the 2005 outperformance plan",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "$2.3 million",
+        "$1.6 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 30.43478260869565,
+      "claim_value": 30.4,
+      "formula": "(2.3 - 1.6) / 2.3 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|UNP/2009/page_35.pdf-2|2",
+    "writer": "gpt-6-sol",
+    "id": "UNP/2009/page_35.pdf-2",
+    "claim_index": 2,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "If the average of the operating-ratio improvements recorded in 2009 and 2008 recurs in 2010, the 2010 operating ratio would be **74.35%**. The ratio improved by 1.3 percentage points in 2009 and 2.0 points in 2008, an average annual improvement of 1.65 points. Applying that improvement to the 2009 ratio of 76.0% produces the estimate. Although the question refers to the average increases occurring “in 2009,” I treat it as a projection from the reported 2009 ratio into 2010.\n\nThe recent improvement came despite substantially weaker traffic. Gross ton-miles fell 17% in 2009 to 846.5 billion, while revenue ton-miles declined 15% to 479.2 billion. The excerpt attributes the operating-ratio gain to pricing, lower fuel prices, network management and productivity, which more than offset the volume decline. Average train speed also rose 16% to 27.3 miles per hour, indicating better network performance amid lower volumes.",
+    "claim": {
+      "claim_text": "and 2.0 points in 2008",
+      "value": 2.0,
+      "unit": "pt",
+      "scale": "percent",
+      "period": "% (  % ) change 2008 v 2007",
+      "line_item": "operating ratio",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|AMT/2012/page_144.pdf-2|11",
+    "writer": "opus-5-5",
+    "id": "AMT/2012/page_144.pdf-2",
+    "claim_index": 11,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "American Tower's derivative-related OCI disclosure shows remarkably little recycling into earnings. For the year ended December 31, 2012, the company reclassified $0.6 million into results of operations; 2011 and 2010 together contributed only an aggregate $0.1 million, reported net of income tax provisions of $0.1 million. That puts the cumulative three-year reclassification at roughly $0.7 million, a rounding-level item relative to the $1.8 million of cash-flow-hedge derivative amounts sitting in accumulated other comprehensive loss at December 31, 2012 that management expects to recycle into earnings over the next twelve months.\n\nThe meaningful movement was in fair value, not amortization. Aggregate net unrealized (losses) gains on interest rate swaps designated as cash flow hedges were approximately $(4.8) million in 2012, $1.9 million in 2011 and $9.5 million in 2010, net of tax benefits (provisions) of $0.7 million, $(1.3) million and $(6.0) million respectively. The deferred treasury rate lock loss component ran at $3.8 million, $4.6 million and $3.4 million across those same years.",
+    "claim": {
+      "claim_text": "The deferred treasury rate lock loss component ran at $3.8 million in 2012",
+      "value": 3.8,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2012",
+      "line_item": "deferred treasury rate lock loss component",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 3.827,
+      "claim_value": 3.8,
+      "formula": "abs(-3827) / 1000"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|MRO/2003/page_45.pdf-1|0",
+    "writer": "gpt-6-astra",
+    "id": "MRO/2003/page_45.pdf-1",
+    "claim_index": 0,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "On the table’s reported basis, total asphalt sales for the three-year period sum to 0.227 million barrels per day, calculated by adding 74,000 in 2003, 75,000 in 2002 and 78,000 in 2001. Importantly, this adds annual daily sales rates; it is not a cumulative three-year volume or a dollar sales figure.\n\nAsphalt volumes weakened over the period, declining by 4,000 barrels per day, or approximately 5.1%, between 2001 and 2003. This contrasts with overall refined product sales, which increased from 1.304 million to 1.357 million barrels per day, approximately 4.1%, including matching buy/sell transactions. Distillates supported that broader growth, rising from 345,000 to 365,000 barrels per day. Consequently, asphalt’s share of reported product sales fell from approximately 6.0% to 5.5%. The asphalt business serves approximately 900 customers through owned and leased terminals across the Midwest and Southeast, but its volume trend lagged the wider portfolio.",
+    "claim": {
+      "claim_text": "total asphalt sales for the three-year period sum to 0.227 million barrels per day",
+      "value": 0.227,
+      "unit": "barrels per day",
+      "scale": "million",
+      "period": "2001-2003",
+      "line_item": "total asphalt sales for the three-year period",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "sum",
+      "operands": [
+        "74,000",
+        "75,000",
+        "78,000"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 0.227,
+      "claim_value": 0.227,
+      "formula": "(74 + 75 + 78) / 1000"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|DRE/2005/page_30.pdf-2|6",
+    "writer": "gpt-6-sol",
+    "id": "DRE/2005/page_30.pdf-2",
+    "claim_index": 6,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "The total gain on sales in 2004 before impairment adjustments was $10.626 million, comprising $10.543 million from land sales and $0.083 million from sales of ownership interests in unconsolidated companies. After the $0.424 million impairment adjustment, the reported total was $10.202 million.\n\nLand-sale gains rose from $7.695 million in 2003, partly reflecting a sale to an existing corporate tenant for potential expansion. Even so, the reported total fell from $15.752 million in 2003, largely because gains on sales of ownership interests declined from $8.617 million to $0.083 million. The comparison warrants care: the company says a joint-venture interest sold in 2003 generated a gain that was excluded from operating income. Separately, its merchant-building program generated after-tax gains of $16.5 million from sales of six properties in 2004, versus $9.6 million from four properties in 2003; those figures describe a different category of sales.",
+    "claim": {
+      "claim_text": "the reported total fell from $15.752 million in 2003",
+      "value": 15.752,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2003",
+      "line_item": "total",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 15.752,
+      "claim_value": 15.752,
+      "formula": "15752 / 1000"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|GPN/2010/page_89.pdf-4|1",
+    "writer": "gpt-6-astra",
+    "id": "GPN/2010/page_89.pdf-4",
+    "claim_index": 1,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "The total fair value of non-vested restricted shares declined approximately 6.43% from 2009 to 2010, based on the reported share counts and weighted average grant-date fair values. Multiplying 762,000 shares by $42 gives $32.004 million at May 31, 2009, versus $29.946 million from 713,000 shares at $42 at May 31, 2010. The unchanged per-share valuation means the decline reflects the smaller outstanding award balance rather than a change in grant-date value per share.\n\nAward activity shows that 420,000 shares were granted during 2010, while 302,000 vested and 167,000 were forfeited, producing a net reduction of 49,000 non-vested shares. Despite the lower closing balance, restricted-stock compensation expense increased to $12.1 million from $9.0 million. The total fair value of awards vested also rose to $12.4 million from $6.2 million. Looking ahead, $21.1 million of unrecognized compensation cost was expected to be recognized over a weighted average period of 2.5 years, indicating a continuing expense burden.",
+    "claim": {
+      "claim_text": "762,000 shares at May 31, 2009",
+      "value": 762000,
+      "unit": "shares",
+      "scale": "none",
+      "period": "shares",
+      "line_item": "non-vested at may 31 2009",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 762000.0,
+      "claim_value": 762000.0,
+      "formula": "762 * 1000"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|UPS/2016/page_114.pdf-1|6",
+    "writer": "gpt-6-sol",
+    "id": "UPS/2016/page_114.pdf-1",
+    "claim_index": 6,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "The excerpt reports the value of vehicles subject to capital leases, not a vehicle count. On that basis, vehicles declined by $6 million, from $74 million in 2015 to $68 million in 2016. The decline was part of a broader reduction in leased property, plant and equipment. Aircraft increased by $2 million, from $2,289 million to $2,291 million, while buildings decreased by $17 million, from $207 million to $190 million. Across those asset categories, recorded values fell by $21 million. Accumulated amortization also increased by $47 million, from $849 million to $896 million. As a result, total property, plant and equipment subject to capital leases declined by $68 million, from $1,721 million in 2015 to $1,653 million in 2016. The excerpt does not establish how many vehicles the company held in either year.",
+    "claim": {
+      "claim_text": "buildings decreased by $17 million",
+      "value": 17,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "buildings",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "buildings 2015: 207",
+        "buildings 2016: 190"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 17.0,
+      "claim_value": 17.0,
+      "formula": "207 - 190"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|APD/2018/page_30.pdf-2|10",
+    "writer": "gpt-6-astra",
+    "id": "APD/2018/page_30.pdf-2",
+    "claim_index": 10,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "Air Products increased its annual dividend from $3.71 per share in fiscal 2017 to $4.25 in fiscal 2018, a rise of $0.54 per share, or approximately 14.6%. This represents a meaningful increase in cash distributions per share, although the excerpt does not disclose aggregate dividend payments.\n\nThe quarterly figures show how the increase developed. The first-quarter dividend rose from $0.86 in 2017 to $0.95 in 2018, an increase of approximately 10.5%. In each subsequent quarter, the dividend increased from $0.95 to $1.10, or approximately 15.8%, delivering the larger contribution to annual dividend growth.\n\nDividends were also the visible channel for shareholder cash returns in fiscal 2018, as the company made no stock repurchases during that year. Nevertheless, $485.3 million remained available under its repurchase authorization at September 30, 2018. Management expected future dividends to remain comparable or increase, but declarations remain subject to board discretion, financial condition, and other relevant factors.",
+    "claim": {
+      "claim_text": "the company made no stock repurchases during that year",
+      "value": 0,
+      "unit": "USD",
+      "scale": "none",
+      "period": "fiscal 2018",
+      "line_item": "stock repurchases",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|MO/2014/page_62.pdf-4|2",
+    "writer": "opus-5-5",
+    "id": "MO/2014/page_62.pdf-4",
+    "claim_index": 2,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Net earnings attributable to Altria Group, Inc. rose from $4,535 million in 2013 to $5,070 million in 2014 — an increase of $535 million, or roughly 11.8%. That growth flows straight into the EPS numerator: earnings for basic and diluted EPS advanced from $4,523 million to $5,058 million, also up about 11.8%, after deducting $12 million of distributed and undistributed earnings attributable to unvested restricted and deferred shares in each year. Because weighted-average shares for basic and diluted EPS fell from 1,999 million to 1,978 million — a reduction of 21 million shares, or about 1.1% — the implied per-share result compounded the gain, at approximately $2.56 versus $2.26, or about 13%. The compensation disclosure points the same way: weighted-average grant date fair value of restricted and deferred stock granted was $53 million in 2014 against $49 million in 2013, or $36.75 versus $33.76 per share, while the fair value of shares vesting eased to $86 million from $89 million.",
+    "claim": {
+      "claim_text": "Net earnings attributable to Altria Group, Inc. increased by $535 million from 2013 to 2014",
+      "value": 535,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2013 to 2014",
+      "line_item": "Net earnings attributable to Altria Group, Inc.",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "net earnings attributable to altria group inc . | for the years ended december 31 , 2014",
+        "net earnings attributable to altria group inc . | for the years ended december 31 , 2013"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 535.0,
+      "claim_value": 535.0,
+      "formula": "5070 - 4535"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|AMT/2007/page_127.pdf-3|2",
+    "writer": "gpt-6-sol",
+    "id": "AMT/2007/page_127.pdf-3",
+    "claim_index": 2,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "The weighted-average price employees paid per share under the employee stock purchase plan rose from $15.32 in the 2005 offering periods to $24.98 in 2006. That is a growth rate of approximately 63.1%, calculated by dividing the $9.66 increase by the 2005 price. The higher price came alongside an increase in shares purchased: employees bought 53,210 shares in 2006, compared with 50,119 in 2005, a gain of 3,091 shares, or about 6.2%.\n\nThe weighted-average fair value of shares purchased under the plan also rose, from $5.15 in 2005 to $6.79 in 2006. The valuation assumptions changed over the same period. Weighted-average expected stock-price volatility declined from 54.30% to 29.6%, while the weighted-average risk-free interest rate increased from 3.72% to 5.08%. Overall, employees purchased slightly more shares despite paying substantially more per share.",
+    "claim": {
+      "claim_text": "That is a growth rate of approximately 63.1%.",
+      "value": 63.1,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2006 vs 2005",
+      "line_item": "growth rate of weighted-average price per share",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "$9.66",
+        "$15.32"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 63.05483028720627,
+      "claim_value": 63.1,
+      "formula": "9.66 / 15.32 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|MO/2014/page_62.pdf-4|5",
+    "writer": "gpt-6-sol",
+    "id": "MO/2014/page_62.pdf-4",
+    "claim_index": 5,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Net earnings attributable to Altria Group Inc. rose from $4,535 million in 2013 to $5,070 million in 2014, an increase of $535 million, or approximately 11.8%. The growth also carried through to earnings used to calculate basic and diluted earnings per share, which increased from $4,523 million to $5,058 million. In both years, $12 million of earnings attributable to unvested restricted and deferred shares was excluded from that calculation.\n\nThe weighted-average share count for basic and diluted earnings per share fell from 1,999 million in 2013 to 1,978 million in 2014, a decline of 21 million shares. Together, higher earnings and a lower share count imply earnings per share of approximately $2.56 in 2014, compared with $2.26 in 2013. Thus, per-share earnings grew faster than attributable net earnings.",
+    "claim": {
+      "claim_text": "Earnings for basic and diluted EPS was $5,058 million in 2014",
+      "value": 5058,
+      "unit": "USD",
+      "scale": "million",
+      "period": "for the years ended december 31 , 2014",
+      "line_item": "earnings for basic and diluted eps",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|JPM/2015/page_82.pdf-1|0",
+    "writer": "gpt-6-astra",
+    "id": "JPM/2015/page_82.pdf-1",
+    "claim_index": 0,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Net interest income accounted for approximately 45.9% of JPMorgan Chase’s total net revenue in 2014, calculated by dividing $43,634 million by $95,112 million. Noninterest revenue contributed the remaining $51,478 million, making it the larger component of the revenue mix.\n\nTotal net revenue declined from $97,367 million in 2013, with mortgage banking a significant drag. Mortgage fees and related income fell to $3,563 million from $5,205 million, a decrease of $1,642 million. Asset management, administration and commissions provided a partial offset, rising by $825 million to $15,931 million.\n\nThe subsequent year underscores the relative resilience of net interest income: it slipped only $124 million to $43,510 million in 2015, while noninterest revenue declined by $1,445 million to $50,033 million. Management attributed the broadly stable net interest result to higher average loan balances and lower deposit interest expense offsetting pressure from lower loan yields, investment securities income, and trading asset balances and yields.",
+    "claim": {
+      "claim_text": "Net interest income accounted for approximately 45.9% of JPMorgan Chase's total net revenue in 2014",
+      "value": 45.9,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2014",
+      "line_item": "Net interest income as a share of total net revenue",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "net interest income 2014 $43,634 million",
+        "total net revenue 2014 $95,112 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 45.8764404071,
+      "claim_value": 45.9,
+      "formula": "43634 / 95112 * 100"
+    }
+  },
+  {
+    "uid": "opus-5-5|AMT/2006/page_113.pdf-1|11",
+    "writer": "opus-5-5",
+    "id": "AMT/2006/page_113.pdf-1",
+    "claim_index": 11,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "In 2004 the employee separations liability fell from $2,239 thousand at January 1 to $665 thousand at December 31, a reduction of $1,574 thousand — a decline of roughly 70.3%.\n\nThe mechanics behind that move matter more than the headline: the company recorded only $823 thousand of expense against $2,397 thousand of cash payments, so payments ran about 2.9x the charge and the line was worked down faster than it was replenished. Lease terminations and other facility closing costs behaved similarly, with $131 thousand of expense against $888 thousand of payments, taking that liability from $1,450 thousand to $431 thousand — the same 70.3% decline. In aggregate, the accrued restructuring liability dropped from $3,689 thousand to $1,096 thousand on $692 thousand of expense and $3,285 thousand of payments.\n\nThe wind-down continued afterward: employee separations expense turned negative in 2006 (a credit of $267 thousand) and that balance reached zero by December 31, 2006, with the total restructuring liability also extinguishing at zero.",
+    "claim": {
+      "claim_text": "That liability saw the same 70.3% decline",
+      "value": 70.3,
+      "unit": "percent",
+      "scale": "percent",
+      "period": null,
+      "line_item": "lease terminations and other facility closing costs liability decline",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "1450",
+        "431"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 70.27586206896552,
+      "claim_value": 70.3,
+      "formula": "(1450 - 431) / 1450 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|FIS/2016/page_9.pdf-4|0",
+    "writer": "gpt-6-astra",
+    "id": "FIS/2016/page_9.pdf-4",
+    "claim_index": 0,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "GFS accounted for approximately 35.8% of total consolidated revenues in 2015, calculated by dividing its $2,360 million of revenue by consolidated revenues of $6,596 million. This made GFS a substantial contributor, although IFS remained the larger segment, with revenues of $3,846 million. Corporate & other contributed a further $390 million.\n\nThe subsequent shift in revenue mix is notable. GFS revenues increased to $4,250 million in 2016, up approximately 80.1% from 2015, versus consolidated revenue growth of approximately 40.1% to $9,241 million. Consequently, GFS’s share of consolidated revenues rose to approximately 46.0%, indicating a materially greater contribution to the overall business.\n\nIFS also expanded, reaching $4,566 million in 2016. The excerpt describes its multi-year processing contracts as generating highly recurring revenues, providing a useful qualitative counterpoint to GFS’s faster reported growth. However, the excerpt does not establish the drivers of GFS’s expansion or distinguish organic from acquisition-related growth.",
+    "claim": {
+      "claim_text": "GFS accounted for approximately 35.8% of total consolidated revenues in 2015",
+      "value": 35.8,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2015",
+      "line_item": "GFS share of total consolidated revenues",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "gfs revenue 2015 ($2,360 million)",
+        "total consolidated revenues 2015 ($6,596 million)"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 35.77926015767132,
+      "claim_value": 35.8,
+      "formula": "2360 / 6596 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|GS/2017/page_132.pdf-3|8",
+    "writer": "gpt-6-astra",
+    "id": "GS/2017/page_132.pdf-3",
+    "claim_index": 8,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Goldman Sachs’ level 3 financial assets declined 17.5% from December 2016 to December 2017, falling from $23,280 million to $19,201 million. The absolute reduction was $4,079 million, with the percentage change calculated against the December 2016 balance.\n\nCash instruments were the main driver, consistent with management’s explanation. Their balance decreased by $2,640 million, from $18,035 million to $15,395 million, accounting for approximately 64.7% of the total decline. Derivatives also contributed materially, decreasing by $1,388 million from $5,190 million to $3,802 million, a 26.7% contraction. Other financial assets fell from $55 million to $4 million, but their $51 million reduction had a comparatively small impact on the aggregate movement.\n\nThe decline was therefore broad-based across the reported categories, although concentrated in cash instruments in absolute terms. The excerpt notes that level 3 cash instruments have significant unobservable valuation inputs, but does not establish whether the balance reductions reflected sales, valuation changes or transfers.",
+    "claim": {
+      "claim_text": "Derivatives decreased by $1,388 million",
+      "value": -1388,
+      "unit": "USD",
+      "scale": "million",
+      "period": "as of december 2017",
+      "line_item": "derivatives",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "derivatives as of december 2016 = 5190",
+        "derivatives as of december 2017 = 3802"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": -1388.0,
+      "claim_value": -1388.0,
+      "formula": "3802 - 5190"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|ETR/2011/page_17.pdf-1|1",
+    "writer": "gpt-6-sol",
+    "id": "ETR/2011/page_17.pdf-1",
+    "claim_index": 1,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Entergy’s utility net revenue declined by $147 million, or approximately 2.9%, from $5,051 million in 2010 to $4,904 million in 2011. The largest driver was a $196 million unfavorable mark-to-market tax settlement sharing variance, reflecting a regulatory charge to share settlement benefits with customers, partly offset by amortization that began in October 2011. Higher retail electric prices added $49 million, while the ANO decommissioning trust variance contributed $24 million. Volume and weather added $13 million, supported by a 2,061 GWh increase in weather-adjusted usage across all sectors, although less favorable weather weighed on residential sales. These positive items did not fully offset the settlement-related charge and other pressures: purchased power capacity reduced net revenue by $21 million, primarily because of higher prices and additional capacity purchases, while net wholesale revenue fell by $14 million amid lower co-owner contract margins and higher wholesale energy costs.",
+    "claim": {
+      "claim_text": "Decline of approximately 2.9%",
+      "value": 2.9,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2011 vs 2010",
+      "line_item": "utility net revenue decline percentage",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "$147 million decline",
+        "$5,051 million 2010 net revenue"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 2.910314789150663,
+      "claim_value": 2.9,
+      "formula": "(5051 - 4904) / 5051 * 100"
+    }
+  },
+  {
+    "uid": "opus-5-5|RSG/2010/page_57.pdf-1|1",
+    "writer": "opus-5-5",
+    "id": "RSG/2010/page_57.pdf-1",
+    "claim_index": 1,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "In March 2010 the company issued $850.0 million of 5.000% senior notes due 2020 alongside $650.0 million of 6.200% senior notes due 2040, so the ratio of the 5.000% tranche to the 6.200% tranche was about 1.31 to 1 — the shorter-dated, lower-coupon paper made up roughly 56.7% of the $1,500.0 million combined issuance. The mix looks deliberate: proceeds went toward retiring dearer legacy debt, with $433.7 million used to redeem the 6.125% notes due 2014 at 102.042% of par against $425.0 million outstanding, and $621.8 million to redeem the 7.250% notes due 2015 at 103.625% against $600.0 million. That refinancing was not cheap, contributing to a $160.8 million loss on early extinguishment of debt for 2010, of which $132.1 million reflected premiums paid, unamortized discount write-offs and professional fees. Allied-related discounts also linger: $274.0 million remained unamortized at year-end 2010, with only $27.0 million scheduled to amortize over the following twelve months.",
+    "claim": {
+      "claim_text": "$850.0 million of 5.000% senior notes due 2020",
+      "value": 5.0,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "March 2010",
+      "line_item": "5.000% senior notes due 2020",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|IP/2009/page_45.pdf-3|3",
+    "writer": "gpt-6-sol",
+    "id": "IP/2009/page_45.pdf-3",
+    "claim_index": 3,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "International Paper’s scheduled lease obligations decline from $148 million in 2011 to $124 million in 2012, a decrease of $24 million, or approximately 16.2%. The reduction is part of a broader decline in scheduled contractual payments between those years. Total obligations fall from $1,407 million in 2011 to $946 million in 2012, a $461 million decrease. Scheduled maturities of long-term debt account for much of that change, dropping from $574 million to $199 million, while purchase obligations ease from $657 million to $623 million.\n\nThe lease schedule also points to a continuing reduction beyond 2012: obligations are $96 million in 2013 and $79 million in 2014, compared with $177 million in 2010. From a liquidity perspective, the lower near-term lease payments are favorable, though the company still lists $184 million of lease obligations for periods thereafter.",
+    "claim": {
+      "claim_text": "or approximately 16.2%",
+      "value": 16.2,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2011-2012",
+      "line_item": "lease obligations",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "148",
+        "124"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 16.216216216216218,
+      "claim_value": 16.2,
+      "formula": "(148 - 124) / 148 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|ANSS/2012/page_93.pdf-3|2",
+    "writer": "gpt-6-astra",
+    "id": "ANSS/2012/page_93.pdf-3",
+    "claim_index": 2,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "United States revenue ranged from $188,649 thousand in 2010 to $265,436 thousand in 2012, giving a maximum-minus-minimum range of $76,787 thousand. Revenue increased each year, with the intermediate 2011 figure at $215,924 thousand. The United States remained the largest individual country market disclosed, and its revenue increase accelerated from $27,275 thousand in 2011 to $49,512 thousand in 2012.\n\nThe broader geographic performance also showed expansion. Total revenue rose from $580,236 thousand in 2010 to $798,018 thousand in 2012, an increase of $217,782 thousand. Japan, the next-largest individually disclosed country market, generated $122,437 thousand in 2012, compared with $95,498 thousand in 2010. Germany’s revenue likewise increased from $60,399 thousand to $82,008 thousand over the period. These figures indicate that growth was not confined to the United States, although the domestic market remained a substantial contributor to the company’s overall revenue expansion.",
+    "claim": {
+      "claim_text": "Maximum-minus-minimum range of United States revenue is $76,787 thousand",
+      "value": 76787,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "2010-2012",
+      "line_item": "maximum-minus-minimum range",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "$265,436 thousand",
+        "$188,649 thousand"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 76787.0,
+      "claim_value": 76787.0,
+      "formula": "max(265436, 215924, 188649) - min(265436, 215924, 188649)"
+    }
+  },
+  {
+    "uid": "opus-5-5|LMT/2012/page_73.pdf-2|9",
+    "writer": "opus-5-5",
+    "id": "LMT/2012/page_73.pdf-2",
+    "claim_index": 9,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "The weighted average common shares outstanding used for diluted computations fell 3.4 percent from 2011 to 2012, moving from 339.9 million to 328.4 million — a reduction of 11.5 million shares. Nearly all of that contraction came from the basic denominator, which dropped 12.2 million shares, or 3.6 percent, to 323.7 million from 335.9 million. The dilutive layer moved the other way: the weighted average dilutive effect of stock options and restricted stock units widened to 4.7 million shares from 4.0 million, a 17.5 percent increase, though at roughly 1.4 percent of the diluted base it stays modest. Dilution outside the count eased as well, with 8.0 million options excluded as anti-dilutive in 2012 versus 13.4 million in 2011, a 5.4 million reduction the filing attributes primarily to exercise prices exceeding the average market price of the stock. On the stated methodology — net earnings divided by these weighted averages — the shrinking share base is a mechanical tailwind for reported diluted per-share results, all else equal.",
+    "claim": {
+      "claim_text": "a 17.5 percent increase",
+      "value": 17.5,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2011 to 2012",
+      "line_item": "weighted average dilutive effect of stock options and restricted stock units",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "4.7 million shares",
+        "4.0 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 17.5,
+      "claim_value": 17.5,
+      "formula": "(4.7 - 4.0) / 4.0 * 100"
+    }
+  },
+  {
+    "uid": "opus-5-5|CME/2010/page_69.pdf-4|13",
+    "writer": "opus-5-5",
+    "id": "CME/2010/page_69.pdf-4",
+    "claim_index": 13,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "As of December 31, 2010, the fixed rate notes due February 2014 carried a par value of $750.0 million, compared with $420.5 million for the term loan due 2011. The 2014 notes were therefore the larger obligation, exceeding the term loan by $329.5 million, or roughly 1.8 times.\n\nThe cost difference is equally telling: the 2014 notes paid a fixed 5.75%, while the term loan paid three-month LIBOR plus 1.00%, which an interest rate swap effectively fixed at 4.72% from October 2008. Across the four instruments disclosed, par value totals $2,533.0 million, with the two $750.0 million notes due 2013 and 2014 each representing about 30% of that total. The $420.5 million term loan was one piece of a $1.4 billion senior credit facility that also housed a $945.5 million revolver; the facility was terminated on January 11, 2011, when the loan was repaid.",
+    "claim": {
+      "claim_text": "The term loan has a par value of $420.5 million",
+      "value": 420.5,
+      "unit": "USD",
+      "scale": "million",
+      "period": "par value",
+      "line_item": "term loan due 2011 interest equal to 3-month libor plus 1.00% ( 1.00 % ) ( 1 )",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|CB/2008/page_229.pdf-3|6",
+    "writer": "gpt-6-sol",
+    "id": "CB/2008/page_229.pdf-3",
+    "claim_index": 6,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "The Bermuda subsidiaries’ net income-to-capital ratio was approximately 9.8% in 2008, calculated from statutory net income of $684 million and statutory capital and surplus of $7,001 million. That compares with approximately 17.9% in 2007, when net income was $1,535 million and capital and surplus stood at $8,579 million. The decline in the ratio reflects a sharper fall in earnings than in capital: statutory net income decreased by $851 million from 2007, while capital and surplus fell by $1,578 million.\n\nFor context, Bermuda statutory net income was $1,527 million in 2006, also well above the 2008 level. Despite the weaker statutory profitability, the excerpt states that the Bermuda subsidiaries face no statutory restrictions on dividends from retained earnings. Their minimum capital and surplus requirements are satisfied by share capital and additional paid-in capital, preserving dividend flexibility under the conditions described.",
+    "claim": {
+      "claim_text": "statutory net income decreased by $851 million from 2007",
+      "value": 851,
+      "unit": "million",
+      "scale": "million",
+      "period": "2008 vs 2007",
+      "line_item": "statutory net income decrease",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "statutory net income 2007: $1,535 million",
+        "statutory net income 2008: $684 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 851.0,
+      "claim_value": 851.0,
+      "formula": "1535 - 684"
+    }
+  },
+  {
+    "uid": "opus-5-5|IP/2009/page_45.pdf-4|15",
+    "writer": "opus-5-5",
+    "id": "IP/2009/page_45.pdf-4",
+    "claim_index": 15,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "Looking at the contractual obligations schedule, maturities of long-term debt rise from $304 million in 2010 to $574 million in 2011, an increase of $270 million, or roughly 88.8%. That is the steepest year-over-year jump in the debt line of the table, and it occurs even though the 2010 figure already reflects the reclassification of $450 million of notes payable and current maturities into long-term debt based on management's intent and ability to renew or convert them. The 2011 maturity therefore stands on a smaller near-term base and lands in a year when total contractual obligations fall sharply, from $3,262 million in 2010 to $1,407 million in 2011. The driver of that decline is purchase obligations, which drop from $2,262 million to $657 million, while lease obligations ease only modestly from $177 million to $148 million. Offsetting this, the company reports debt obligations with right of offset of $5,108 million in the thereafter bucket against approximately $5.7 billion of interests in variable interest entities. Liquidity is not stretched: net worth was $11.8 billion against a $9 billion covenant, and the total-debt-to-capital ratio was 43.3% versus the 60% limit.",
+    "claim": {
+      "claim_text": "total-debt-to-capital ratio was 43.3%",
+      "value": 43.3,
+      "unit": "%",
+      "scale": "percent",
+      "period": null,
+      "line_item": "total-debt-to-capital ratio",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|MRK/2013/page_3.pdf-2|1",
+    "writer": "gpt-6-sol",
+    "id": "MRK/2013/page_3.pdf-2",
+    "claim_index": 1,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Merck’s total sales **declined by approximately 1.6% in 2012**, falling $780 million to $47,267 million from $48,047 million in 2011. Pharmaceutical sales accounted for much of the decline, decreasing $688 million to $40,601 million. Among the listed products, Singulair was a notable source of pressure: its sales fell $1,626 million, from $5,479 million to $3,853 million.\n\nGrowth elsewhere partly offset that weakness. Januvia sales increased $762 million to $4,086 million, while Gardasil sales rose $422 million to $1,631 million. Animal health sales grew to $3,399 million from $3,253 million, and consumer care sales increased to $1,952 million from $1,840 million. Other revenues, however, fell from $1,665 million to $1,315 million. Overall, gains across several products and smaller businesses were insufficient to prevent a modest decline in companywide sales.",
+    "claim": {
+      "claim_text": "total sales falling $780 million",
+      "value": 780,
+      "unit": "million",
+      "scale": "million",
+      "period": "2012",
+      "line_item": "total sales",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "total sales 2012 $47267 million",
+        "total sales 2011 $48047 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 780.0,
+      "claim_value": 780.0,
+      "formula": "48047 - 47267"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|STT/2014/page_54.pdf-2|0",
+    "writer": "gpt-6-sol",
+    "id": "STT/2014/page_54.pdf-2",
+    "claim_index": 0,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Assuming “20011” means 2011, the return on an investment in State Street Corporation from 2011 to 2012 was approximately **−11.4%**. The table shows its indexed value falling from $114 to $101, a decline of $13 divided by the starting value of $114.\n\nState Street lagged the S&P 500 index over that period: the index rose from 132 to 135, a gain of about 2.3%. State Street performed better, however, than the two financial-sector benchmarks shown. The S&P financial index fell from 126 to 104, a decline of about 17.5%, while the KBW bank index dropped from 152 to 117, or about 23.0%. State Street’s indexed value then recovered to $120 in 2013. The excerpt does not specify whether the indexed values include dividends, so the calculated return should be read as the change in the values presented.",
+    "claim": {
+      "claim_text": "The return on an investment in State Street Corporation from 2011 to 2012 was approximately −11.4%",
+      "value": -11.4,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2011 to 2012",
+      "line_item": "return on an investment in State Street Corporation from 2011 to 2012",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "$114",
+        "$101"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": -11.403508771929824,
+      "claim_value": -11.4,
+      "formula": "(101 - 114) / 114 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|FIS/2016/page_31.pdf-1|8",
+    "writer": "gpt-6-sol",
+    "id": "FIS/2016/page_31.pdf-1",
+    "claim_index": 8,
+    "old_label": "unsupported",
+    "claim_type": "derived",
+    "commentary": "Fidelity National Information Services, Inc. generated a cumulative five-year total shareholder return of **211.81%** for the period ending December 2016. The excerpt shows that a $100 investment in its common stock at December 2011 grew to $311.81, with dividends reinvested.\n\nThat return exceeded both benchmarks shown in the excerpt. A comparable investment in the S&P 500 ended at $198.18, a cumulative return of 98.18%, while the S&P Supercap Data Processing & Outsourced Services index ended at $267.14, a return of 167.14%. FIS outperformed those benchmarks by 113.63 and 44.67 percentage points, respectively. Its indexed investment value also rose from $246.21 at December 2015 to $311.81 at December 2016, an increase of $65.60. The excerpt notes that there were no share repurchases in 2016 and cautions that past stock performance does not necessarily indicate future results.",
+    "claim": {
+      "claim_text": "FIS outperformed those benchmarks by 44.67 percentage points",
+      "value": 44.67,
+      "unit": "percentage points",
+      "scale": "percent",
+      "period": null,
+      "line_item": "FIS outperformance versus the S&P Supercap Data Processing & Outsourced Services index",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "FIS cumulative return",
+        "s&p supercap data processing & outsourced services cumulative return"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 44.67,
+      "claim_value": 44.67,
+      "formula": "((311.81 - 100.00) / 100.00 * 100) - ((267.14 - 100.00) / 100.00 * 100)"
+    }
+  },
+  {
+    "uid": "opus-5-5|NWS/2017/page_119.pdf-2|3",
+    "writer": "opus-5-5",
+    "id": "NWS/2017/page_119.pdf-2",
+    "claim_index": 3,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "The realtor.com trademark license accounts for $116 million of the $216 million of acquired intangible assets, or approximately 54% — just over half. Because that asset carries an indefinite life, none of it amortizes, so the identifiable-intangible charge to future earnings rests on the other half: $100 million of customer relationships, other tradenames and multiple listing service agreements, amortized over a weighted-average 15 years, or roughly $6.7 million a year. The two buckets sum exactly to the $216 million table line, leaving no residual. Note also that $39 million of acquired technology associated with the realtor.com website, amortized over four years, is carried in property, plant and equipment rather than in intangibles, so it sits outside that $216 million. At the deal level, goodwill of $552 million against net assets acquired of $892 million means about 62% of the allocation is goodwill — the item most exposed to impairment testing. The $947 million of Move NOLs, of which only $463 million was expected to survive Section 382 limits, is the other number to watch.",
+    "claim": {
+      "claim_text": "the other half: $100 million of customer relationships, other tradenames and multiple listing service agreements",
+      "value": 100,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "customer relationships, other tradenames and multiple listing service agreements",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "$216 million acquired intangible assets",
+        "$116 million realtor.com trademark license"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 100.0,
+      "claim_value": 100.0,
+      "formula": "216 - 116"
+    }
+  },
+  {
+    "uid": "opus-5-5|BLL/2006/page_67.pdf-4|10",
+    "writer": "opus-5-5",
+    "id": "BLL/2006/page_67.pdf-4",
+    "claim_index": 10,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Property, plant and equipment accounted for $239.5 million of the $802.6 million of total net assets acquired, or 29.8% — just under a third of the combined purchase allocation. Goodwill was the bigger piece at $411.1 million, or 51.2% of the total, so tangible fixed assets were far outweighed by the premium booked on the two deals. The mix differed sharply between them: PP&E was $165.7 million of the $617.9 million assigned to U.S. can, or 26.8%, but $73.8 million of the $184.7 million Alcan allocation, or 40.0%, consistent with Alcan being a $184.7 million cash purchase of two U.S. and one Canadian plastic-container plants. Liabilities assumed, excluding refinanced debt, reduced the allocation by $188.6 million, split $176.7 million to U.S. can and $11.9 million to Alcan. Identifiable intangibles totaled $80.9 million, including customer relationships and acquired technologies assigned a 20-year estimated life, and because U.S. can was a stock purchase neither its $358.0 million of goodwill nor its intangibles are tax deductible.",
+    "claim": {
+      "claim_text": "$73.8 million of the $184.7 million Alcan allocation",
+      "value": 73.8,
+      "unit": "USD",
+      "scale": "million",
+      "period": "alcan ( plastic packaging americas )",
+      "line_item": "property plant and equipment",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|GS/2012/page_189.pdf-1|2",
+    "writer": "gpt-6-sol",
+    "id": "GS/2012/page_189.pdf-1",
+    "claim_index": 2,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "GS Bank USA’s largest Tier 1 capital amount across the two years was $20,704 million at December 2012, compared with $19,251 million at December 2011. The $1,453 million increase came alongside a decline in risk-weighted assets, from $112,824 million to $109,669 million. As a result, the Tier 1 capital ratio rose from 17.1% to 18.9%, comfortably above the 8% minimum the bank had agreed to maintain with the Federal Reserve Board.\n\nThe leverage ratio moved in the opposite direction, easing from 18.5% to 17.6%, but remained well above the agreed 6% minimum. Total capital was $20,743 million in 2012, only $39 million above Tier 1 capital, underscoring how little Tier 2 capital contributed to the total. These figures show a stronger risk-weighted capital position at year-end 2012, although revised market-risk requirements taking effect in 2013 were expected to affect subsequent Basel-based ratios.",
+    "claim": {
+      "claim_text": "The $1,453 million increase in Tier 1 capital",
+      "value": 1453,
+      "unit": "usd",
+      "scale": "million",
+      "period": null,
+      "line_item": "increase in Tier 1 capital",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "tier 1 capital as of december 2012 = $20,704 million",
+        "tier 1 capital as of december 2011 = $19,251 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 1453.0,
+      "claim_value": 1453.0,
+      "formula": "20704 - 19251"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|GPN/2010/page_89.pdf-4|11",
+    "writer": "gpt-6-sol",
+    "id": "GPN/2010/page_89.pdf-4",
+    "claim_index": 11,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "The estimated total grant-date fair value of non-vested restricted shares declined approximately 6.4% from 2009 to 2010. Multiplying the reported share counts by their weighted-average grant-date fair value gives about $32.0 million at May 31, 2009 (762,000 shares at $42) and $29.9 million at May 31, 2010 (713,000 shares at $42). The decrease reflects fewer non-vested shares, as the reported average value per share was unchanged.\n\nDuring 2010, 420,000 shares were granted, compared with 430,000 in 2009. Vesting increased to 302,000 shares from 159,000, while forfeitures rose to 167,000 from 27,000. The total fair value of awards vested increased to $12.4 million from $6.2 million, and recognized restricted-stock compensation expense rose to $12.1 million from $9.0 million. At May 31, 2010, unrecognized compensation cost was $21.1 million, expected to be recognized over a weighted-average period of 2.5 years.",
+    "claim": {
+      "claim_text": "forfeitures rose to 167,000",
+      "value": 167,
+      "unit": "shares",
+      "scale": "thousand",
+      "period": "shares",
+      "line_item": "forfeited",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 167.0,
+      "claim_value": 167.0,
+      "formula": "abs(-167)"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|AAL/2015/page_114.pdf-1|2",
+    "writer": "gpt-6-astra",
+    "id": "AAL/2015/page_114.pdf-1",
+    "claim_index": 2,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "For the year ended December 31, 2013, American Airlines Group’s labor-related deemed claim represented approximately 65.3% of total reorganization items, net, calculated by dividing $1,733 million by $2,655 million. This was the dominant component of the reorganization charge, accounting for nearly two-thirds of the total.\n\nThe claim reflected compensation to employee groups for contributions to the restructuring, including reductions in pay and benefits and changes to work rules. It was used to distribute a portion of the reorganized entity’s equity to employees, rather than representing an ordinary payroll expense.\n\nAircraft and facility financing renegotiations and rejections contributed another $325 million, making this the next-largest category. The fair value of the conversion discount added $218 million, while professional fees totaled $199 million and other items contributed $180 million. Overall, the mix shows that employee-related claims were substantially larger than financing-related claims or professional costs in the reported reorganization total.",
+    "claim": {
+      "claim_text": "total reorganization items, net of $2,655 million",
+      "value": 2655,
+      "unit": "$ million",
+      "scale": "million",
+      "period": "december 31 2013",
+      "line_item": "total reorganization items net",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|GPN/2010/page_89.pdf-4|5",
+    "writer": "opus-5-5",
+    "id": "GPN/2010/page_89.pdf-4",
+    "claim_index": 5,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "The total fair value of non-vested restricted stock fell 6.4% year over year, from roughly $32.0 million at May 31, 2009 (762 thousand shares at a $42 weighted average grant-date fair value) to $29.9 million at May 31, 2010 (713 thousand shares, also at $42). Because the per-share value was unchanged, the entire decline comes from the 49 thousand net reduction in unvested shares. Vesting activity explains it: 302 thousand shares vested, against 420 thousand granted and 167 thousand forfeited, with forfeitures more than tripling from 27 thousand a year earlier. The awards that did vest carried far more value: total fair value of shares vested rose to $12.4 million from $6.2 million, while recognized compensation expense climbed to $12.1 million from $9.0 million, a 34% increase. Remaining unrecognized cost of $21.1 million, to be recognized over a weighted average 2.5 years, suggests expense growth should moderate as the unvested pool shrinks.",
+    "claim": {
+      "claim_text": "713 thousand non-vested shares at May 31, 2010",
+      "value": 713,
+      "unit": "shares",
+      "scale": "thousand",
+      "period": "shares",
+      "line_item": "non-vested at may 31 2010",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|CME/2017/page_89.pdf-3|6",
+    "writer": "gpt-6-sol",
+    "id": "CME/2017/page_89.pdf-3",
+    "claim_index": 6,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "The company recognized a $2.6 billion tax benefit for the year ended December 31, 2017, reducing income tax expense. The excerpt calls this a **net** benefit; it does not disclose a separate gross dollar amount, so the gross benefit cannot be determined from the information provided.\n\nThe benefit was the principal reason the effective tax rate was a benefit rate of 60.8%, compared with the 35.0% statutory federal rate. The tax-rate reconciliation assigns a 101.6-percentage-point reduction to the 2017 tax act, reflecting the remeasurement of deferred tax liabilities following the federal rate cut from 35% to 21%. That reduction was partly offset by a 3.1-percentage-point impact from revised state and local apportionment estimates and a 3.5-percentage-point impact from reclassifying income tax expense from accumulated other comprehensive income. Management noted that parts of its tax-act accounting remained provisional.",
+    "claim": {
+      "claim_text": "following the federal rate cut from 35% to 21%",
+      "value": 21,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2017",
+      "line_item": "federal rate cut",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|BLL/2006/page_67.pdf-4|9",
+    "writer": "opus-5-5",
+    "id": "BLL/2006/page_67.pdf-4",
+    "claim_index": 9,
+    "old_label": "unsupported",
+    "claim_type": "derived",
+    "commentary": "Property, plant and equipment accounted for $239.5 million of the $802.6 million of total net assets acquired, or 29.8% — just under a third of the combined purchase allocation. Goodwill was the bigger piece at $411.1 million, or 51.2% of the total, so tangible fixed assets were far outweighed by the premium booked on the two deals. The mix differed sharply between them: PP&E was $165.7 million of the $617.9 million assigned to U.S. can, or 26.8%, but $73.8 million of the $184.7 million Alcan allocation, or 40.0%, consistent with Alcan being a $184.7 million cash purchase of two U.S. and one Canadian plastic-container plants. Liabilities assumed, excluding refinanced debt, reduced the allocation by $188.6 million, split $176.7 million to U.S. can and $11.9 million to Alcan. Identifiable intangibles totaled $80.9 million, including customer relationships and acquired technologies assigned a 20-year estimated life, and because U.S. can was a stock purchase neither its $358.0 million of goodwill nor its intangibles are tax deductible.",
+    "claim": {
+      "claim_text": "can, or 26.8%",
+      "value": 26.8,
+      "unit": "%",
+      "scale": "percent",
+      "period": null,
+      "line_item": "can",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "property plant and equipment | u.s . can ( metal food & household products packaging americas )",
+        "net assets acquired | u.s . can ( metal food & household products packaging americas )"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 26.81663780547,
+      "claim_value": 26.8,
+      "formula": "165.7 / 617.9 * 100"
+    }
+  },
+  {
+    "uid": "opus-5-5|UPS/2007/page_49.pdf-4|5",
+    "writer": "opus-5-5",
+    "id": "UPS/2007/page_49.pdf-4",
+    "claim_index": 5,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "Pension fundings account for 12.0% of the expected cash outflow, calculated as $3,465 million divided by the $28,809 million aggregate across all seven categories. Debt service dominates the schedule: $10,527 million of principal plus $8,026 million of interest comes to $18,553 million, roughly 64% of the total, with the after-2012 bucket alone carrying $6,919 million of principal and $6,177 million of interest. Pension funding is back-loaded rather than evenly spread — only $101 million falls due in 2008, then the annual amount climbs to $824 million in 2009, eases to $630 million in 2010, and rises again to $717 million in 2011 and $859 million in 2012 before $334 million thereafter. Purchase commitments of $3,828 million rank third, reflecting the aircraft orders described in the notes, while operating leases add $1,782 million and capital leases $619 million, largely aircraft-related. Management intends to meet these obligations from operating cash flow, and no borrowings were outstanding on the $7.0 billion facility at year-end.",
+    "claim": {
+      "claim_text": "$10,527 million of principal plus $8,026 million of interest comes to $18,553 million",
+      "value": 18553,
+      "unit": "million USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "Debt service",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "sum",
+      "operands": [
+        "$10,527 million of principal",
+        "$8,026 million of interest"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 18553.0,
+      "claim_value": 18553.0,
+      "formula": "10527 + 8026"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|ETR/2011/page_17.pdf-3|3",
+    "writer": "gpt-6-astra",
+    "id": "ETR/2011/page_17.pdf-3",
+    "claim_index": 3,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Entergy Corporation and subsidiaries’ utility net revenue declined by approximately 2.91% in 2011, falling to $4,904 million from $5,051 million in 2010. The $147 million reduction reflects the difference between the reported totals, divided by the prior-year base to calculate the percentage change.\n\nThe largest negative driver was the $196 million mark-to-market tax settlement sharing charge, reflecting the sharing of tax settlement benefits with customers, slightly offset by amortization. This headwind alone exceeded the overall net revenue decline. Purchased power capacity reduced revenue by another $21 million, primarily because of higher prices and additional capacity purchases, while net wholesale revenue contributed a $14 million decline.\n\nPositive offsets included $49 million from retail electric pricing, primarily driven by rate actions, and $24 million from the ANO decommissioning trust variance. Volume/weather added $13 million as higher weather-adjusted usage was partially offset by less favorable residential weather. Overall, pricing and usage gains were insufficient to absorb the tax settlement sharing impact.",
+    "claim": {
+      "claim_text": "The $147 million reduction reflects the difference between the reported totals",
+      "value": -147,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011",
+      "line_item": "net revenue reduction",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "2011 net revenue",
+        "2010 net revenue"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": -147.0,
+      "claim_value": -147.0,
+      "formula": "4904 - 5051"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|STT/2014/page_54.pdf-2|2",
+    "writer": "gpt-6-sol",
+    "id": "STT/2014/page_54.pdf-2",
+    "claim_index": 2,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Assuming “20011” means 2011, the return on an investment in State Street Corporation from 2011 to 2012 was approximately **−11.4%**. The table shows its indexed value falling from $114 to $101, a decline of $13 divided by the starting value of $114.\n\nState Street lagged the S&P 500 index over that period: the index rose from 132 to 135, a gain of about 2.3%. State Street performed better, however, than the two financial-sector benchmarks shown. The S&P financial index fell from 126 to 104, a decline of about 17.5%, while the KBW bank index dropped from 152 to 117, or about 23.0%. State Street’s indexed value then recovered to $120 in 2013. The excerpt does not specify whether the indexed values include dividends, so the calculated return should be read as the change in the values presented.",
+    "claim": {
+      "claim_text": "The table shows its indexed value falling to $101",
+      "value": 101,
+      "unit": "USD",
+      "scale": "none",
+      "period": "2012",
+      "line_item": "state street corporation",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|IPG/2006/page_77.pdf-3|13",
+    "writer": "opus-5-5",
+    "id": "IPG/2006/page_77.pdf-3",
+    "claim_index": 13,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "The floating rate notes maturing in 2010 produced no increase in long-term debt at all: the December 2006 exchange swapped $250.0 million of floating rate notes due 2008 for $250.0 million of new notes due November 15, 2010, so the increase in principal was 0 percent. What did change was the carrying amount and the cost of the debt. The new notes sit on the balance sheet net of a $10.3 million early participation payment — $41.25 per $1,000 of principal, roughly 4.1 percent of face — amortized as a discount through interest expense, while $3.5 million of direct exchange fees were charged to interest expense immediately. The coupon dropped to three-month LIBOR plus 200 basis points, 125 basis points below the old notes. In the maturity schedule, 2010 shows $240.9 million, about 6.3 percent below the $257.0 million due in 2009, against a $2,251.2 million total, with $500.0 million due in 2011 and $1,247.9 million thereafter carrying most of the weight.",
+    "claim": {
+      "claim_text": "$500.0 million is due in 2011",
+      "value": 500.0,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "2011",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|ETR/2017/page_372.pdf-1|2",
+    "writer": "opus-5-5",
+    "id": "ETR/2017/page_372.pdf-1",
+    "claim_index": 2,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Entergy Mississippi's net revenue averaged $704.25 million across 2016 and 2017, the midpoint of $705.4 million in 2016 and $703.1 million in 2017. The top line was therefore essentially flat, and the $2.3 million year-over-year decline is fully accounted for by the negative $18.2 million volume/weather variance, which management attributes primarily to less favorable weather on residential and commercial sales. That drag was more than offset by a $13.5 million retail electric price benefit, itself reflecting a $19.4 million net annual increase in rates effective with the first July 2016 billing cycle plus a higher energy efficiency rider from February 2017, and by $2.4 million of other items. On the bottom line, net income rose only $0.8 million in 2017 versus 2016, as higher other income, lower other operation and maintenance expenses and lower interest expense were substantially offset by higher depreciation and amortization and a higher effective income tax rate. The prior year showed a larger $16.5 million step-up in 2016 over 2015.",
+    "claim": {
+      "claim_text": "$703.1 million in 2017",
+      "value": 703.1,
+      "unit": "million",
+      "scale": "million",
+      "period": "amount ( in millions )",
+      "line_item": "2017 net revenue",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": null
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|UPS/2016/page_114.pdf-1|12",
+    "writer": "opus-5-5",
+    "id": "UPS/2016/page_114.pdf-1",
+    "claim_index": 12,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Vehicles held under capital lease declined by $6 million, from $74 million at year-end 2015 to $68 million at year-end 2016, a fall of roughly 8%. That movement was modest next to the rest of the gross asset base: aircraft edged up $2 million to $2,291 million from $2,289 million, while buildings dropped $17 million to $190 million from $207 million. Accumulated amortization rose $47 million, to $896 million from $849 million, so net property, plant and equipment subject to capital leases finished at $1,653 million versus $1,721 million a year earlier, a $68 million reduction. The arithmetic matters for the read: gross leased assets fell only $21 million, meaning most of the net decline reflects a heavier amortization charge rather than disposal of the underlying equipment. Elsewhere in the note, financing costs moved against the company — the 2020 debentures carried an average rate, including swap effects, of 5.43% in 2016",
+    "claim": {
+      "claim_text": "Accumulated amortization was $849 million in 2015",
+      "value": 849,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2015",
+      "line_item": "accumulated amortization",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|CDNS/2015/page_30.pdf-3|3",
+    "writer": "gpt-6-sol",
+    "id": "CDNS/2015/page_30.pdf-3",
+    "claim_index": 3,
+    "old_label": "entity_error",
+    "claim_type": "lookup",
+    "commentary": "Cadence Design Systems delivered a cumulative five-year total stockholder return of 214.36% through January 3, 2015, compared with 123.74% for the Nasdaq Composite. **Cadence outperformed by 90.62 percentage points.** The comparison is based on an initial investment value of $100, with dividends reinvested; by the end of the period, those values had risen to $314.36 for Cadence and $223.74 for the Nasdaq Composite.\n\nThe gap widened late in the period. At December 28, 2013, Cadence’s indexed investment value was $232.55, versus $196.83 for the Nasdaq Composite. The S&P 400 Information Technology index provides another benchmark: its ending value of $187.84 represents a cumulative return of 87.84%, also below Cadence’s result. These figures show substantial historical outperformance, although the excerpt cautions that the stock-price performance shown is not necessarily indicative of future performance.",
+    "claim": {
+      "claim_text": "The comparison is based on an initial investment value of $100",
+      "value": 100,
+      "unit": "USD",
+      "scale": "none",
+      "period": "1/2/2010",
+      "line_item": "initial investment value",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|MRO/2013/page_39.pdf-1|2",
+    "writer": "gpt-6-astra",
+    "id": "MRO/2013/page_39.pdf-1",
+    "claim_index": 2,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "Yes. Sweet crude accounted for 76 percent of Marathon’s U.S. crude oil and condensate production in 2013, above 63 percent in 2012 and 42 percent in 2011. This rising share reflects increasing onshore production from the Eagle Ford and Bakken alongside declining Gulf of Mexico production. The shift is relevant to realizations because light sweet crude is less costly to refine and has historically sold near WTI or at a premium.\n\nThe benchmark backdrop was mixed. WTI averaged $98.05 per barrel in 2013, up from $94.15 in 2012, while Brent declined to $108.64 from $111.65 per barrel. Consequently, the Brent–WTI spread narrowed to $10.59 per barrel from $17.50. That narrowing matters when assessing geographic pricing exposure: the excerpt notes that Gulf Coast crude has historically been priced against Louisiana Light Sweet, which closely tracked Brent. Overall, the production mix shifted toward higher-quality crude, but quality and location mean realized prices can differ from benchmark movements.",
+    "claim": {
+      "claim_text": "Sweet crude accounted for 42 percent of Marathon's U.S. crude oil and condensate production in 2011",
+      "value": 42,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2011",
+      "line_item": "share of Marathon's U.S. crude oil and condensate production",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|STT/2011/page_69.pdf-1|18",
+    "writer": "opus-5-5",
+    "id": "STT/2011/page_69.pdf-1",
+    "claim_index": 18,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "Of the $289 million in aggregate restructuring charges recorded through 2011, $156 million — roughly 54% — was booked in 2010, with the remaining $133 million, or about 46%, falling in 2011. That 2010 figure alone equals approximately 39% of the low end of the $400 million to $450 million in pre-tax charges the company expects to incur over the four-year period ending December 31, 2014.\n\nEmployee-related costs dominated the mix at $190 million, or 66% of the $289 million booked, split between $105 million in 2010 and $85 million in 2011; real estate consolidation contributed $58 million and information technology $41 million, all of the latter recorded in 2011. Headcount execution tracks the charge pattern: 1,400 employees, about 5% of the global workforce, were notified in 2010, and by December 31, 2011, 1,332 of the planned 1,930 reductions had left, including 782 during 2011 — a year in which roughly $86 million of annual pre-tax, run-rate expense savings had already been achieved.",
+    "claim": {
+      "claim_text": "1,332 of the planned 1,930 reductions had left",
+      "value": 1332,
+      "unit": "employees",
+      "scale": "none",
+      "period": "by December 31, 2011",
+      "line_item": "reductions that had left",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|AMT/2007/page_29.pdf-3|2",
+    "writer": "gpt-6-astra",
+    "id": "AMT/2007/page_29.pdf-3",
+    "claim_index": 2,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "Monopole towers typically range from 50 to 200 feet in height. These tubular structures are used primarily where space constraints or aesthetic concerns shape site requirements, making them relevant to metropolitan wireless deployments. A typical metropolitan monopole site can occupy less than 2,500 square feet of land, highlighting its suitability for space-constrained locations.\n\nThe broader tower portfolio accommodates materially different deployment needs. Lattice towers can reach heights of up to 1,000 feet, while guyed towers can reach up to 2,000 feet. A typical guyed broadcast tower site can require a tract of up to 20 acres, contrasting with the smaller land footprint described for metropolitan monopoles. Lattice wireless sites also vary by setting, with rural sites potentially occupying 10,000 square feet versus less than 2,500 square feet in metropolitan areas. From an operating perspective, the company supports its tower leasing and services businesses through 15 regional area offices in the United States. Overall, the excerpt highlights varied infrastructure formats and a geographically distributed operating presence, but does not quantify their relative profitability.",
+    "claim": {
+      "claim_text": "A typical metropolitan monopole site can occupy less than 2,500 square feet of land.",
+      "value": 2500,
+      "unit": "square feet",
+      "scale": "none",
+      "period": null,
+      "line_item": "metropolitan monopole site land footprint",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|FIS/2017/page_64.pdf-3|0",
+    "writer": "gpt-6-astra",
+    "id": "FIS/2017/page_64.pdf-3",
+    "claim_index": 0,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "Revenue denominated in non-U.S. currencies increased approximately 42.9% from 2015 to 2016, rising from $1,336 million to $1,909 million. This represents a substantial expansion in the revenue base exposed to currency translation, although the excerpt does not identify the underlying drivers of that growth.\n\nCurrency sensitivity also increased. A simultaneous 10% move in the specified exchange rates would have increased or decreased reported revenue by $129 million in 2016, versus $106 million in 2015. Sterling represented the largest individual sensitivity in 2016 at $47 million, followed by the euro at $38 million.\n\nActual foreign-exchange movements had a $100 million unfavorable revenue impact in 2016, compared with a $16 million favorable impact in 2017. The corresponding earnings impacts were $10 million unfavorable and $2 million favorable, respectively. Importantly, local-currency expenses help offset local-currency revenue exposure, reducing economic risk even though reported revenue remains sensitive to translation.",
+    "claim": {
+      "claim_text": "Revenue denominated in non-U.S. currencies increased approximately 42.9% from 2015 to 2016",
+      "value": 42.9,
+      "unit": "%",
+      "scale": "percent",
+      "period": "2015 to 2016",
+      "line_item": "Revenue denominated in non-U.S. currencies",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "pct_change",
+      "operands": [
+        "$1,336 million",
+        "$1,909 million"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 42.88922155688623,
+      "claim_value": 42.9,
+      "formula": "(1909 - 1336) / 1336 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|LKQ/2016/page_87.pdf-1|7",
+    "writer": "gpt-6-sol",
+    "id": "LKQ/2016/page_87.pdf-1",
+    "claim_index": 7,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "Rental expense for operating leases increased approximately 13.4% from 2014 to 2015, rising from $148.5 million to $168.4 million. The increase continued in 2016, when rental expense reached $211.5 million, up $43.1 million from 2015. This pattern points to a growing operating-lease cost burden, though the excerpt does not identify the cause.\n\nAt December 31, 2016, future minimum payments under noncancelable operating leases totaled $1,184.594 million. Of that amount, $200.450 million was due in 2017, while $486.199 million was scheduled for thereafter, indicating that substantial commitments extend beyond the near term. The company also disclosed approximately $59.0 million as its portion of guaranteed residual value had it terminated all leases subject to those guarantees at year-end. It recorded no liability for that guarantee because it expected proceeds from equipment dispositions to approximate the guaranteed residual value.",
+    "claim": {
+      "claim_text": "$486.199 million was scheduled for thereafter",
+      "value": 486.199,
+      "unit": "$ million",
+      "scale": "million",
+      "period": null,
+      "line_item": "thereafter",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 486.199,
+      "claim_value": 486.199,
+      "formula": "486199 / 1000"
+    }
+  },
+  {
+    "uid": "opus-5-5|IP/2009/page_45.pdf-4|2",
+    "writer": "opus-5-5",
+    "id": "IP/2009/page_45.pdf-4",
+    "claim_index": 2,
+    "old_label": "supported",
+    "claim_type": "derived",
+    "commentary": "Looking at the contractual obligations schedule, maturities of long-term debt rise from $304 million in 2010 to $574 million in 2011, an increase of $270 million, or roughly 88.8%. That is the steepest year-over-year jump in the debt line of the table, and it occurs even though the 2010 figure already reflects the reclassification of $450 million of notes payable and current maturities into long-term debt based on management's intent and ability to renew or convert them. The 2011 maturity therefore stands on a smaller near-term base and lands in a year when total contractual obligations fall sharply, from $3,262 million in 2010 to $1,407 million in 2011. The driver of that decline is purchase obligations, which drop from $2,262 million to $657 million, while lease obligations ease only modestly from $177 million to $148 million. Offsetting this, the company reports debt obligations with right of offset of $5,108 million in the thereafter bucket against approximately $5.7 billion of interests in variable interest entities. Liquidity is not stretched: net worth was $11.8 billion against a $9 billion covenant, and the total-debt-to-capital ratio was 43.3% versus the 60% limit.",
+    "claim": {
+      "claim_text": "maturities of long-term debt increased by $270 million from 2010 to 2011",
+      "value": 270,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2011",
+      "line_item": "increase in maturities of long-term debt",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "$574 million (2011)",
+        "$304 million (2010)"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 270.0,
+      "claim_value": 270.0,
+      "formula": "574 - 304"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|MO/2014/page_62.pdf-4|8",
+    "writer": "gpt-6-astra",
+    "id": "MO/2014/page_62.pdf-4",
+    "claim_index": 8,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Altria Group Inc.’s net earnings attributable to the company grew 11.8% in 2014, rising to $5,070 million from $4,535 million in 2013. The $535 million increase, divided by the prior-year earnings base, indicates solid growth in reported profitability.\n\nEarnings available for basic and diluted EPS increased to $5,058 million from $4,523 million, also a gain of $535 million. The deduction for distributed and undistributed earnings attributable to unvested restricted and deferred shares remained unchanged at $12 million, so it did not affect the year-over-year dollar increase in the EPS earnings numerator.\n\nWeighted-average shares used for basic and diluted EPS declined to 1,978 million from 1,999 million, a reduction of 21 million, or approximately 1.1%. This lower share base supported per-share earnings growth beyond the increase in total earnings. Dividing the reported EPS earnings by weighted-average shares implies basic and diluted EPS of approximately $2.56 in 2014 versus $2.26 in 2013.",
+    "claim": {
+      "claim_text": "Weighted-average shares used for basic and diluted EPS declined to 1,978 million",
+      "value": 1978,
+      "unit": "shares",
+      "scale": "million",
+      "period": "for the years ended december 31 , 2014",
+      "line_item": "weighted-average shares for basic and diluted eps",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 1978.0,
+      "claim_value": 1978.0,
+      "formula": "1978"
+    }
+  },
+  {
+    "uid": "opus-5-5|ANSS/2012/page_93.pdf-3|0",
+    "writer": "opus-5-5",
+    "id": "ANSS/2012/page_93.pdf-3",
+    "claim_index": 0,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "United States revenue ranged from $188,649 thousand in 2010 to $265,436 thousand in 2012 — a spread of $76,787 thousand, equal to roughly 41% growth over the three years. The path was uneven: a $27,275 thousand gain in 2011 was followed by a $49,512 thousand step-up in 2012.\n\nThe US remained the largest geographic contributor and broadly kept pace with the group. Total revenue climbed from $580,",
+    "claim": {
+      "claim_text": "United States revenue was $188,649 thousand in 2010",
+      "value": 188649,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "year ended december 31 , 2010",
+      "line_item": "united states",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|FBHS/2017/page_83.pdf-2|3",
+    "writer": "gpt-6-astra",
+    "id": "FBHS/2017/page_83.pdf-2",
+    "claim_index": 3,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "The weighted-average fair value on the award date of common stock issued to outside directors increased by approximately 10.56% in 2017, rising to $63.43 from $57.37 in 2016. This percentage change is calculated by dividing the increase in fair value by the prior-year value. The higher valuation coincided with fewer shares awarded to directors: 15,311 in 2017 versus 16,471 in 2016, indicating that the increase in per-share value did not reflect an expansion in award volume.\n\nSeparately, the performance-share award table shows that non-vested awards increased to 428,328 at year-end 2017 from 421,600 at year-end 2016. Their weighted-average grant-date fair value also rose, reaching $52.35 from $48.00. New performance-share grants totaled 160,196 at a weighted-average grant-date fair value of $58.02. Looking ahead, approximately $6.8 million of unrecognized pre-tax performance-share compensation cost remained, to be recognized over a weighted-average period of 1.3 years, representing a continuing expense commitment.",
+    "claim": {
+      "claim_text": "fewer shares awarded to directors: 15,311 in 2017",
+      "value": 15311,
+      "unit": "shares",
+      "scale": "none",
+      "period": "2017",
+      "line_item": "shares awarded to directors",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|JKHY/2017/page_26.pdf-3|19",
+    "writer": "opus-5-5",
+    "id": "JKHY/2017/page_26.pdf-3",
+    "claim_index": 19,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "The peer group's 2015 total return was 25.9%. That is the year-over-year change in the cumulative index, which rose from 161.90 at the end of 2014 to 203.87 at the end of 2015, on a base of $100 invested on June 30, 2012, with dividends assumed reinvested.\n\nThat single year is what sets the peer index apart. Jack Henry's own index moved from 177.10 to 195.72 over 2015, a 10.5% return, and the S&P 500 went from 150.27 to 161.43, or 7.4% — so peers outran both by a wide margin. The advantage did not persist: the peer index gained 17.9% in 2013 and 14.5% in 2016, both below Jack Henry's corresponding moves. Across the full five years the peer index finished at 271.10, a cumulative 171.1% return, against 322.60 (222.6%) for Jack Henry and 197.92 (97.9%) for the S&P 500. The comparison is market-capitalization weighted, using peer weights set at the start of each period, across the eighteen listed software, hardware and financial-services companies.",
+    "claim": {
+      "claim_text": "across the eighteen listed software, hardware and financial-services companies",
+      "value": 18,
+      "unit": "companies",
+      "scale": "none",
+      "period": null,
+      "line_item": "listed software, hardware and financial-services companies",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 18.0,
+      "claim_value": 18.0,
+      "formula": "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|C/2009/page_243.pdf-2|1",
+    "writer": "gpt-6-astra",
+    "id": "C/2009/page_243.pdf-2",
+    "claim_index": 1,
+    "old_label": "unsupported",
+    "claim_type": "derived",
+    "commentary": "At December 31, 2009, the ratio of aggregate cost to fair value for loans held-for-sale carried at the lower of cost or market (LOCOM) was 1.5625:1, or 156.25%, calculated by dividing aggregate cost of $2.5 billion by fair value of $1.6 billion. The $0.9 billion gap means fair value was 36% below aggregate cost, highlighting the portfolio’s valuation discount.\n\nThe portfolio contracted compared with December 31, 2008: aggregate cost declined from $3.1 billion to $2.5 billion, while fair value fell from $2.1 billion to $1.6 billion. Despite that contraction, Level 3 fair value remained unchanged at $1.3 billion. Level 2 fair value, meanwhile, declined from $0.8 billion to $0.3 billion. Consequently, Level 3 represented 81.25% of total fair value at year-end 2009. This concentration is a key valuation consideration, particularly given the excerpt’s explanation that quoted secondary-market prices are used where available and that such loans are generally classified as Level 2.",
+    "claim": {
+      "claim_text": "the ratio ... was 1.5625:1, or 156.25%",
+      "value": 156.25,
+      "unit": "%",
+      "scale": "percent",
+      "period": "December 31, 2009",
+      "line_item": "ratio of aggregate cost to fair value for loans held-for-sale carried at the lower of cost or market (LOCOM)",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "other",
+      "operands": [
+        "1.5625:1 ratio"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 156.25,
+      "claim_value": 156.25,
+      "formula": "2.5 / 1.6 * 100"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|ILMN/2008/page_82.pdf-2|2",
+    "writer": "gpt-6-sol",
+    "id": "ILMN/2008/page_82.pdf-2",
+    "claim_index": 2,
+    "old_label": "scale_unit_error",
+    "claim_type": "derived",
+    "commentary": "The excerpt does not report any shares exercised in 2011, so their actual value cannot be determined. It lists 1,125,734 shares underlying warrants scheduled to expire on January 19, 2011, with an exercise price of $10.91 per share. If all those warrants had been exercised at that price, the exercise proceeds would have been $12,281,757.94; that is a hypothetical amount, not a reported 2011 transaction.\n\nFor context, the company reported 21,359,850 shares underlying outstanding warrants as of December 28, 2008. The largest tranche comprised 18,322,320 shares at an exercise price of $31.44, expiring in 2014. Separately, 401,362 warrants were exercised during 2008, generating $3.0 million in cash proceeds, while 252,164 of the warrants assumed in the Solexa acquisition had expired by year-end. These figures describe the earlier warrant position but do not establish what was exercised in 2011.",
+    "claim": {
+      "claim_text": "hypothetical exercise proceeds of $12,281,757.94 if all 1,125,734 warrants were exercised at $10.91",
+      "value": 12281757.94,
+      "unit": "USD",
+      "scale": "none",
+      "period": "expiration date 1/19/2011",
+      "line_item": "number of shares",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "other",
+      "operands": [
+        "1125734",
+        "10.91"
+      ]
+    },
+    "vtool_label": "supported",
+    "verify": {
+      "label": "supported",
+      "mode": "vtool",
+      "computed_value": 12281757.94,
+      "claim_value": 12281757.94,
+      "formula": "1125734 * 10.91"
+    }
+  }
+]

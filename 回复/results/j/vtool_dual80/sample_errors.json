@@ -1,0 +1,371 @@
+[
+  {
+    "uid": "gpt-6-astra|UNP/2011/page_33.pdf-4|9",
+    "writer": "gpt-6-astra",
+    "id": "UNP/2011/page_33.pdf-4",
+    "claim_index": 9,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "Average equity increased by $1,224 million from 2009 to 2010, rising from $16,058 million to $17,282 million. Profitability improved alongside the larger equity base: net income rose by $890 million, from $1,890 million to $2,780 million, while return on average common shareholders’ equity increased by 4.3 percentage points, from 11.8% to 16.1%. The stronger return indicates that earnings growth outpaced the expansion in average equity.\n\nOperating performance supports this improvement. The operating ratio fell by 5.5 percentage points to 70.6% in 2010, reflecting volume leverage, core pricing gains and productivity initiatives that more than offset higher fuel prices. Employee levels declined 1% despite a 13% increase in carloads, highlighting improved labor productivity. Average rail car inventory also decreased 3%, suggesting better fleet utilization. However, service metrics were mixed: average train speed declined 4%, and terminal dwell time increased 2%, indicating operational pressures alongside the financial gains.",
+    "claim": {
+      "claim_text": "operating ratio fell by 5.5 percentage points to 70.6% in 2010",
+      "value": 70.6,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2010",
+      "line_item": "operating ratio",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 5.5,
+      "claim_value": 70.6,
+      "formula": "76.1 - 70.6"
+    }
+  },
+  {
+    "uid": "opus-5-5|AMT/2006/page_113.pdf-1|7",
+    "writer": "opus-5-5",
+    "id": "AMT/2006/page_113.pdf-1",
+    "claim_index": 7,
+    "old_label": "period_error",
+    "claim_type": "lookup",
+    "commentary": "In 2004 the employee separations liability fell from $2,239 thousand at January 1 to $665 thousand at December 31, a reduction of $1,574 thousand — a decline of roughly 70.3%.\n\nThe mechanics behind that move matter more than the headline: the company recorded only $823 thousand of expense against $2,397 thousand of cash payments, so payments ran about 2.9x the charge and the line was worked down faster than it was replenished. Lease terminations and other facility closing costs behaved similarly, with $131 thousand of expense against $888 thousand of payments, taking that liability from $1,450 thousand to $431 thousand — the same 70.3% decline. In aggregate, the accrued restructuring liability dropped from $3,689 thousand to $1,096 thousand on $692 thousand of expense and $3,285 thousand of payments.\n\nThe wind-down continued afterward: employee separations expense turned negative in 2006 (a credit of $267 thousand) and that balance reached zero by December 31, 2006, with the total restructuring liability also extinguishing at zero.",
+    "claim": {
+      "claim_text": "Lease terminations and other facility closing costs had $131 thousand of expense",
+      "value": 131,
+      "unit": "USD",
+      "scale": "thousand",
+      "period": "2005 expense",
+      "line_item": "lease terminations and other facility closing costs",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "period_error",
+    "verify": {
+      "label": "period_error",
+      "mode": "vtool_lookup"
+    }
+  },
+  {
+    "uid": "opus-5-5|C/2009/page_45.pdf-1|11",
+    "writer": "opus-5-5",
+    "id": "C/2009/page_45.pdf-1",
+    "claim_index": 11,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "In 2009 the special asset pool's total operating expenses of $896 million equaled roughly 28% of net interest revenue of $3,173 million. The expense base was shrinking even as revenue eroded: operating expenses fell 9% from $988 million, and net interest revenue slipped 5% from $3,332 million, so the burden actually improved slightly year over year, from about 29.7% on the same basis in 2008.\n\nThe larger story is credit. Net credit losses jumped to $5,420 million from $909 million, and provisions for credit losses and benefits and claims rose 41% to $5,048 million, swamping the pool's revenue. Revenue net of interest expense remained negative at -$3,682 million, yet that was a 91% improvement on -$39,574 million, driven mainly by the collapse in negative marks to $1.9 billion from $38.1 billion. Ending assets of $154 billion, down 36% from $241 billion, confirm that run-off and sales, not earnings, are doing the shrinking.",
+    "claim": {
+      "claim_text": "provisions for credit losses and benefits and claims rose 41% to $5,048 million",
+      "value": 5048,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2009",
+      "line_item": "provisions for credit losses and for benefits and claims",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 41.0,
+      "claim_value": 5048.0,
+      "formula": "round((5048 - 3581) / 3581 * 100)"
+    }
+  },
+  {
+    "uid": "opus-5-5|GS/2014/page_51.pdf-2|14",
+    "writer": "opus-5-5",
+    "id": "GS/2014/page_51.pdf-2",
+    "claim_index": 14,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Inventory declined 9.7% in 2014, falling from $255,534 million at December 2013 to $230,667 million at December 2014 — a reduction of $24,867 million. The contraction was milder than the 20.0% drop in secured client financing, which fell $52,745 million to $210,641 million, consistent with a smaller securities-borrowing and resale book supporting institutional client services. Because receivables in that segment grew 19.6%, from $39,557 million to $47,317 million, and investing and lending assets expanded 30.3% to $79,497 million, total inventory and related assets eased only 0.8%, to $432,248 million. Loans receivable nearly doubled, reaching $28,938 million from $14,895 million, and the footnote attributes $18.24 billion of the 2014 balance to direct loans carried at fair value, against $15.76 billion a year earlier. Total assets contracted 6.1% to $856,240 million, indicating that the shrinkage was concentrated in shorter-dated inventory and financing lines rather than the longer-term lending book.",
+    "claim": {
+      "claim_text": "Loans receivable nearly doubled, reaching $28,938 million from $14,895 million",
+      "value": 28938,
+      "unit": "USD",
+      "scale": "million",
+      "period": "as of december 2014",
+      "line_item": "loans receivable2",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 1.9427995971802619,
+      "claim_value": 28938.0,
+      "formula": "28938 / 14895"
+    }
+  },
+  {
+    "uid": "opus-5-5|UPS/2016/page_114.pdf-1|5",
+    "writer": "opus-5-5",
+    "id": "UPS/2016/page_114.pdf-1",
+    "claim_index": 5,
+    "old_label": "supported",
+    "claim_type": "lookup",
+    "commentary": "Vehicles held under capital lease declined by $6 million, from $74 million at year-end 2015 to $68 million at year-end 2016, a fall of roughly 8%. That movement was modest next to the rest of the gross asset base: aircraft edged up $2 million to $2,291 million from $2,289 million, while buildings dropped $17 million to $190 million from $207 million. Accumulated amortization rose $47 million, to $896 million from $849 million, so net property, plant and equipment subject to capital leases finished at $1,653 million versus $1,721 million a year earlier, a $68 million reduction. The arithmetic matters for the read: gross leased assets fell only $21 million, meaning most of the net decline reflects a heavier amortization charge rather than disposal of the underlying equipment. Elsewhere in the note, financing costs moved against the company — the 2020 debentures carried an average rate, including swap effects, of 5.43% in 2016",
+    "claim": {
+      "claim_text": "aircraft edged up $2 million to $2,291 million",
+      "value": 2291,
+      "unit": "million",
+      "scale": "million",
+      "period": "2016",
+      "line_item": "aircraft",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 2.0,
+      "claim_value": 2291.0,
+      "formula": "2291 - 2289"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|AMT/2006/page_113.pdf-2|0",
+    "writer": "gpt-6-sol",
+    "id": "AMT/2006/page_113.pdf-2",
+    "claim_index": 0,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "The employee separations liability fell by $1.574 million during 2004, from $2.239 million at the start of the year to $665,000 at year-end. The change reflects $823,000 of restructuring expense more than offset by $2.397 million of cash payments. This indicates that payments against previously accrued obligations, rather than new expense, drove the reduction.\n\nThe broader accrued restructuring liability followed the same pattern, declining from $3.689 million to $1.096 million during 2004. Within that total, the liability for lease terminations and other facility closing costs fell from $1.450 million to $431,000. The employee separations balance continued to run down after 2004, reaching $301,000 at the end of 2005 and zero at the end of 2006. These figures suggest the company was progressively settling its restructuring obligations over the period shown.",
+    "claim": {
+      "claim_text": "The employee separations liability fell by $1.574 million during 2004",
+      "value": 1.574,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2004",
+      "line_item": "employee separations liability",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "employee separations liability as of january 1 2004 = 2239",
+        "employee separations liability as of december 31 2004 = 665"
+      ]
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 1574.0,
+      "claim_value": 1.574,
+      "formula": "2239 - 665"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|FIS/2016/page_31.pdf-1|4",
+    "writer": "gpt-6-astra",
+    "id": "FIS/2016/page_31.pdf-1",
+    "claim_index": 4,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "Fidelity National Information Services, Inc. delivered a cumulative five-year total shareholder return of 211.81% for the period ending December 2016. The performance table shows that a $100 investment at December 31, 2011 grew to $311.81 by December 31, 2016, with all dividends reinvested. The ending investment value therefore represents a gain of 211.81%, rather than a return of 311.81%.\n\nFIS substantially outperformed both benchmarks over the period. The S&P 500 investment reached $198.18, equivalent to a 98.18% cumulative return, while the S&P Supercap Data Processing & Outsourced Services investment reached $267.14, implying a 167.14% return. FIS consequently exceeded these benchmarks by 113.63 and 44.67 percentage points, respectively.\n\nPerformance also strengthened in the final year: FIS’s investment value rose from $246.21 in December 2015 to $311.81 in December 2016, a gain of approximately 26.64%. The excerpt reports no share repurchases in 2016 and cautions that historical stock performance is not necessarily indicative of future results.",
+    "claim": {
+      "claim_text": "rather than a return of 311.81%",
+      "value": 311.81,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "12/16",
+      "line_item": "fidelity national information services inc .",
+      "row_label_verbatim": true,
+      "source": "table",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 211.81,
+      "claim_value": 311.81,
+      "formula": "(311.81 - 100.00) / 100.00 * 100"
+    }
+  },
+  {
+    "uid": "opus-5-5|BLK/2012/page_145.pdf-3|16",
+    "writer": "opus-5-5",
+    "id": "BLK/2012/page_145.pdf-3",
+    "claim_index": 16,
+    "old_label": "scale_unit_error",
+    "claim_type": "lookup",
+    "commentary": "Of the $5,700 million aggregate maturity amount of long-term borrowings at December 31, 2012, $2,500 million — about 44% — comes due within the next 36 months: $750 million of floating rate notes due 2013, $1,000 million of 3.50% notes due 2014 and $750 million of 1.375% notes due 2015. That is the central refinancing consideration in the excerpt, and it arrives while the book trades at a premium: fair value of $6,275 million against a carrying value of $5,687 million, a gap of roughly $588 million, implying replacement funding would likely carry higher coupons. The mismatch is starkest in the 6.25% notes due 2017, carried at $697 million after a $3 million discount but valued at $853 million. Liquidity, though, looks comfortable. No commercial paper was outstanding at year-end, $3,785 million was available under the 2012 credit facility, and the 3-to-1 leverage covenant was satisfied at a ratio below 1 to 1.",
+    "claim": {
+      "claim_text": "$3,785 million was available under the 2012 credit facility",
+      "value": 3785,
+      "unit": "USD",
+      "scale": "million",
+      "period": null,
+      "line_item": "2012 credit facility",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 3685.0,
+      "claim_value": 3785.0,
+      "formula": "3.785 * 1000 - 100"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|UNP/2011/page_33.pdf-4|11",
+    "writer": "gpt-6-sol",
+    "id": "UNP/2011/page_33.pdf-4",
+    "claim_index": 11,
+    "old_label": "unsupported",
+    "claim_type": "lookup",
+    "commentary": "Average equity increased by $1,224 million, from $16,058 million in 2009 to $17,282 million in 2010. The larger equity base coincided with stronger earnings: net income rose by $890 million, from $1,890 million to $2,780 million. Return on average common shareholders’ equity increased from 11.8% to 16.1%, a gain of 4.3 percentage points, indicating that earnings grew faster than average equity.\n\nOperating performance provides context for that improvement. The company handled 13% more carloads in 2010 than in 2009, while its operating ratio improved by 5.5 points to 70.6%. The excerpt attributes the operating-ratio improvement to effectively leveraging higher volumes, core pricing gains and productivity initiatives, which more than offset higher fuel prices. Taken together, the figures point to stronger profitability and returns on a growing average equity base.",
+    "claim": {
+      "claim_text": "It improved by 5.5 points to 70.6%.",
+      "value": 70.6,
+      "unit": "percent",
+      "scale": "percent",
+      "period": "2010",
+      "line_item": "operating ratio",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "lookup",
+      "operation": null,
+      "operands": []
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 5.5,
+      "claim_value": 70.6,
+      "formula": "76.1 - 70.6"
+    }
+  },
+  {
+    "uid": "opus-5-5|GPN/2010/page_89.pdf-4|11",
+    "writer": "opus-5-5",
+    "id": "GPN/2010/page_89.pdf-4",
+    "claim_index": 11,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "The total fair value of non-vested restricted stock fell 6.4% year over year, from roughly $32.0 million at May 31, 2009 (762 thousand shares at a $42 weighted average grant-date fair value) to $29.9 million at May 31, 2010 (713 thousand shares, also at $42). Because the per-share value was unchanged, the entire decline comes from the 49 thousand net reduction in unvested shares. Vesting activity explains it: 302 thousand shares vested, against 420 thousand granted and 167 thousand forfeited, with forfeitures more than tripling from 27 thousand a year earlier. The awards that did vest carried far more value: total fair value of shares vested rose to $12.4 million from $6.2 million, while recognized compensation expense climbed to $12.1 million from $9.0 million, a 34% increase. Remaining unrecognized cost of $21.1 million, to be recognized over a weighted average 2.5 years, suggests expense growth should moderate as the unvested pool shrinks.",
+    "claim": {
+      "claim_text": "forfeitures more than tripling from 27 thousand a year earlier",
+      "value": 3,
+      "unit": "x",
+      "scale": "none",
+      "period": null,
+      "line_item": "forfeitures",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "167",
+        "27"
+      ]
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 6.185185185185185,
+      "claim_value": 3.0,
+      "formula": "(-167) / (-27)"
+    }
+  },
+  {
+    "uid": "gpt-6-astra|AMT/2006/page_113.pdf-1|3",
+    "writer": "gpt-6-astra",
+    "id": "AMT/2006/page_113.pdf-1",
+    "claim_index": 3,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "American Tower’s employee-separation liability decreased by 70.3% in 2004, falling from $2.239 million at the beginning of the year to $665,000 at year-end. The percentage change is calculated by subtracting the opening balance from the closing balance and dividing the resulting $1.574 million decline by the opening balance.\n\nThe reduction reflected $2.397 million of cash payments for employee separations, substantially exceeding the $823,000 of expense recognized during the year. This indicates that cash settlement of accrued obligations, rather than an absence of new separation costs, drove the lower liability.\n\nAcross all restructuring categories, the accrued liability fell from $3.689 million to $1.096 million, with cash payments of $3.285 million against net expense of $692,000. Lease terminations and other facility-closing obligations also declined, from $1.450 million to $431,000. Overall, the figures show a substantial runoff of restructuring obligations, although employee separations remained the largest component of the closing balance.",
+    "claim": {
+      "claim_text": "the resulting $1.574 million decline",
+      "value": 1.574,
+      "unit": "USD",
+      "scale": "million",
+      "period": "2004",
+      "line_item": "employee-separation liability decline",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "diff",
+      "operands": [
+        "$2.239 million opening balance",
+        "$665,000 closing balance"
+      ]
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 1574.0,
+      "claim_value": 1.574,
+      "formula": "2239 - 665"
+    }
+  },
+  {
+    "uid": "gpt-6-sol|RSG/2010/page_57.pdf-1|4",
+    "writer": "gpt-6-sol",
+    "id": "RSG/2010/page_57.pdf-1",
+    "claim_index": 4,
+    "old_label": "arith_error",
+    "claim_type": "derived",
+    "commentary": "In March 2010, the company issued $850.0 million of 5.000% senior notes due 2020 and $650.0 million of 6.200% senior notes due 2040. The ratio of the principal amounts of the 5.000% notes to the 6.200% notes was therefore 17:13, or approximately 1.31 to 1. Together, the offerings raised $1,500.0 million in principal and helped refinance higher-coupon debt. The company used $433.7 million of proceeds to redeem $425.0 million of 6.125% notes due 2014 and $621.8 million to redeem $600.0 million of 7.250% notes due 2015. The remainder reduced credit-facility borrowings and funded general corporate purposes. The repurchases contributed to a $132.1 million loss for premiums, discount write-offs and professional fees. For the full year, the company reported a $160.8 million loss on early debt extinguishment, underscoring the immediate cost of its refinancing activity.",
+    "claim": {
+      "claim_text": "The ratio of the principal amounts of the 5.000% notes to the 6.200% notes was therefore 17:13",
+      "value": "17:13",
+      "unit": "ratio",
+      "scale": "none",
+      "period": "March 2010",
+      "line_item": "ratio of the principal amounts of the 5.000% notes to the 6.200% notes",
+      "row_label_verbatim": false,
+      "source": "text",
+      "claim_type": "derived",
+      "operation": "ratio",
+      "operands": [
+        "$850.0 million",
+        "$650.0 million"
+      ]
+    },
+    "vtool_label": "arith_error",
+    "verify": {
+      "label": "arith_error",
+      "mode": "vtool",
+      "computed_value": 1.3076923076923077,
+      "claim_value": 17.0,
+      "formula": "850.0 / 650.0"
+    }
+  }
+]

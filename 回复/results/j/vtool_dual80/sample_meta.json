@@ -1,0 +1,16 @@
+{
+  "n_labeled": 800,
+  "label_counts": {
+    "supported": 689,
+    "arith_error": 11,
+    "unverifiable_extract": 99,
+    "period_error": 1
+  },
+  "n_error_pool": 12,
+  "n_supported_pool": 689,
+  "n_error_audited": 12,
+  "n_supported_audited": 80,
+  "arbiter": "gpt-6-sol/azure_L/qwb",
+  "vtool_model": "gpt-6-astra/azure_L/qwb",
+  "blocked": "pool short: errors=12 supported=80"
+}
