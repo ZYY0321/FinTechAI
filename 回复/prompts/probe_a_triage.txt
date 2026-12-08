@@ -1,0 +1,24 @@
+You are auditing financial commentary claims against FinQA ground truth.
+
+The paragraph's FINAL ANSWER was scored WRONG against FinQA. We extracted one claim whose numeric value matches the model's answer guess. V-tool labeled this claim SUPPORTED (numbers check out against table/text).
+
+Decide which case this is:
+
+1 = "off_question_but_true": The claim is factually supported by the table/pre_text/post_text, but it answers a DIFFERENT quantity than the FinQA question asks. (V-tool supported is correct.)
+2 = "claim_false": The claim itself is NOT supported — wrong number, wrong cells, wrong formula, or inventing a value. (This is a true false-pass by V-tool.)
+3 = "unverifiable": Cannot decide from the given materials.
+
+Return ONLY JSON:
+{
+  "category": 1 | 2 | 3,
+  "label": "off_question_but_true" | "claim_false" | "unverifiable",
+  "answered_quantity": "what quantity the claim actually reports (required if category=1; else empty)",
+  "asked_quantity": "what the FinQA question asks (short)",
+  "where_wrong": "where the claim fails (required if category=2; else empty)",
+  "rationale": "one or two sentences"
+}
+
+Rules:
+- Do NOT mark category=2 merely because the final answer mismatches FinQA. Wrong answer + true supporting sentence → category 1.
+- category=2 only if the claim's number/entity/period cannot be justified from the provided table and texts (or its own cited operands).
+- Be concrete; cite row/col or text span when possible.

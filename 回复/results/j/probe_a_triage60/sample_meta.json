@@ -1,0 +1,6 @@
+{
+  "n_supported_pool": 195,
+  "n_sampled": 60,
+  "seed": 42,
+  "arbiter": "gpt-6-sol/azure_L/qwb"
+}
