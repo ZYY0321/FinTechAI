@@ -21,9 +21,9 @@ J = ROOT / "results" / "j"
 SAMPLE = J / "arb100_sample.json"
 OUT = J / "arb100_results.jsonl"
 PROMPT = (ROOT / "prompts" / "arbiter_claim.txt").read_text()
-# strong independent channel; not the extractor
-CHANNEL = "fableo"
-MODEL = "claude-opus-5-5/anthropic_L/sfo"
+# Must NOT be J1 judge (opus) or extractor (fable). Use gpt-6-astra.
+CHANNEL = "gpt"
+MODEL = "gpt-6-astra/azure_L/qwb"
 WORKERS = int(os.environ.get("ARB_WORKERS", "8"))
 
 
