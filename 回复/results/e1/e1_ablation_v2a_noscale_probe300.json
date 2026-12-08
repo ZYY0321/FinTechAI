@@ -1,0 +1,2194 @@
+{
+  "vtool": {
+    "overall": 0.9166666666666666,
+    "by_type": {
+      "arith": {
+        "n": 60,
+        "hard": 54,
+        "recall": 0.9
+      },
+      "scale_unit": {
+        "n": 60,
+        "hard": 53,
+        "recall": 0.8833333333333333
+      },
+      "period": {
+        "n": 60,
+        "hard": 60,
+        "recall": 1.0
+      },
+      "entity": {
+        "n": 60,
+        "hard": 48,
+        "recall": 0.8
+      },
+      "unsupported": {
+        "n": 60,
+        "hard": 60,
+        "recall": 1.0
+      }
+    }
+  },
+  "v2a": {
+    "overall": 0.89,
+    "by_type": {
+      "arith": {
+        "n": 60,
+        "hard": 53,
+        "recall": 0.8833333333333333
+      },
+      "scale_unit": {
+        "n": 60,
+        "hard": 47,
+        "recall": 0.7833333333333333
+      },
+      "period": {
+        "n": 60,
+        "hard": 60,
+        "recall": 1.0
+      },
+      "entity": {
+        "n": 60,
+        "hard": 47,
+        "recall": 0.7833333333333333
+      },
+      "unsupported": {
+        "n": 60,
+        "hard": 60,
+        "recall": 1.0
+      }
+    }
+  },
+  "v2a_noscale": {
+    "overall": 0.9066666666666666,
+    "by_type": {
+      "arith": {
+        "n": 60,
+        "hard": 54,
+        "recall": 0.9
+      },
+      "scale_unit": {
+        "n": 60,
+        "hard": 51,
+        "recall": 0.85
+      },
+      "period": {
+        "n": 60,
+        "hard": 60,
+        "recall": 1.0
+      },
+      "entity": {
+        "n": 60,
+        "hard": 47,
+        "recall": 0.7833333333333333
+      },
+      "unsupported": {
+        "n": 60,
+        "hard": 60,
+        "recall": 1.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "uid": "arith|opus-5-5|NWS/2017/page_119.pdf-2|5",
+      "error_type": "arith",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "arith|gpt-6-astra|C/2009/page_243.pdf-2|13",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|PPG/2008/page_52.pdf-2|3",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|RSG/2018/page_94.pdf-1|2",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|STT/2014/page_54.pdf-2|13",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AON/2015/page_96.pdf-2|4",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|UPS/2016/page_114.pdf-1|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|C/2009/page_45.pdf-1|7",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|IPG/2017/page_92.pdf-2|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|CDNS/2015/page_30.pdf-3|11",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|ABMD/2007/page_78.pdf-2|5",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|AAL/2013/page_18.pdf-2|2",
+      "error_type": "arith",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "arith|opus-5-5|BLL/2006/page_67.pdf-4|9",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AON/2007/page_175.pdf-1|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|SNA/2013/page_83.pdf-1|2",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|JPM/2015/page_82.pdf-2|5",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|UPS/2010/page_52.pdf-1|8",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AES/2010/page_227.pdf-4|5",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|GPN/2013/page_87.pdf-2|2",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|SLG/2001/page_48.pdf-2|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|LMT/2012/page_73.pdf-4|3",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|ABMD/2012/page_41.pdf-4|7",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|MRK/2013/page_3.pdf-2|1",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|SNA/2013/page_83.pdf-1|10",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|SNA/2013/page_83.pdf-1|3",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|GS/2017/page_132.pdf-3|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|PPG/2012/page_29.pdf-3|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|FIS/2016/page_31.pdf-1|7",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AMT/2016/page_49.pdf-1|3",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|AMT/2006/page_113.pdf-1|11",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|UAA/2016/page_42.pdf-2|11",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|GRMN/2006/page_68.pdf-2|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AMT/2007/page_127.pdf-3|2",
+      "error_type": "arith",
+      "vtool": "unverifiable_extract",
+      "v2a": "unverifiable_extract",
+      "v2a_noscale": "unverifiable_extract"
+    },
+    {
+      "uid": "arith|opus-5-5|RCL/2012/page_75.pdf-2|8",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|HUM/2014/page_44.pdf-1|16",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|GS/2017/page_132.pdf-4|6",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|MAS/2017/page_27.pdf-2|12",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|RCL/2012/page_75.pdf-2|4",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|UNP/2011/page_33.pdf-4|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|LMT/2014/page_50.pdf-2|10",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|IP/2009/page_45.pdf-3|3",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|AWK/2014/page_121.pdf-1|7",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|RSG/2012/page_93.pdf-2|3",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|GS/2012/page_189.pdf-1|2",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|ETR/2016/page_374.pdf-3|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|MRO/2003/page_45.pdf-1|0",
+      "error_type": "arith",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "arith|gpt-6-sol|HIG/2004/page_140.pdf-2|2",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|FIS/2016/page_9.pdf-4|5",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|BLK/2012/page_145.pdf-3|14",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|MAS/2017/page_27.pdf-2|0",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|IPG/2017/page_92.pdf-2|3",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|GS/2014/page_74.pdf-2|8",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|C/2009/page_243.pdf-2|1",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|BLL/2011/page_32.pdf-1|11",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|gpt-6-astra|CMCSA/2015/page_67.pdf-1|7",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|BLL/2011/page_32.pdf-1|10",
+      "error_type": "arith",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "arith|opus-5-5|MKTX/2012/page_42.pdf-3|13",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|DRE/2005/page_30.pdf-2|1",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "arith|opus-5-5|AMT/2006/page_113.pdf-1|2",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|UPS/2016/page_114.pdf-1|12",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|ETR/2004/page_212.pdf-2|2",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "arith|gpt-6-sol|AMT/2007/page_127.pdf-3|7",
+      "error_type": "arith",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|MKTX/2012/page_42.pdf-3|11",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|GPN/2010/page_89.pdf-4|1",
+      "error_type": "scale_unit",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "arith|opus-5-5|CMCSA/2015/page_67.pdf-1|5",
+      "error_type": "arith",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|AAL/2013/page_172.pdf-4|9",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ETR/2017/page_372.pdf-1|1",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|STT/2014/page_54.pdf-2|8",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ETR/2011/page_17.pdf-1|9",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|MRO/2004/page_125.pdf-1|5",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|JKHY/2017/page_26.pdf-3|15",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|ETFC/2007/page_18.pdf-2|1",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|IP/2009/page_45.pdf-4|15",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "supported",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|BLK/2014/page_120.pdf-2|7",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|FIS/2016/page_45.pdf-4|11",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ADI/2011/page_61.pdf-1|4",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BLL/2006/page_67.pdf-2|4",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|STT/2011/page_69.pdf-2|5",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|STT/2014/page_54.pdf-2|11",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "supported",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|GPN/2014/page_92.pdf-2|6",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|MRO/2003/page_45.pdf-1|1",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|IPG/2008/page_72.pdf-4|5",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BKR/2017/page_56.pdf-2|8",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|GS/2014/page_40.pdf-2|10",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BKR/2017/page_56.pdf-3|1",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|SNA/2007/page_49.pdf-3|3",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|BKR/2017/page_56.pdf-3|0",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|CDNS/2015/page_30.pdf-3|3",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|JKHY/2017/page_26.pdf-3|19",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|PNC/2012/page_65.pdf-1|10",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|CB/2008/page_229.pdf-3|3",
+      "error_type": "scale_unit",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|CMCSA/2015/page_67.pdf-1|4",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|AMT/2014/page_160.pdf-3|7",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|CB/2010/page_103.pdf-2|15",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|MSI/2007/page_70.pdf-2|7",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|AON/2010/page_86.pdf-1|5",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|ETR/2004/page_212.pdf-2|3",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|AMAT/2018/page_33.pdf-2|13",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|CME/2010/page_69.pdf-4|13",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|DRE/2005/page_30.pdf-2|6",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|GS/2012/page_189.pdf-4|13",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|TFX/2015/page_89.pdf-3|7",
+      "error_type": "scale_unit",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BLL/2006/page_67.pdf-4|8",
+      "error_type": "scale_unit",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|WRK/2018/page_107.pdf-1|2",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|WRK/2018/page_107.pdf-1|0",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|STT/2011/page_69.pdf-1|18",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|JKHY/2017/page_26.pdf-3|1",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|BLK/2012/page_145.pdf-3|13",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|RSG/2018/page_94.pdf-1|0",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|STT/2011/page_69.pdf-2|12",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|FIS/2017/page_64.pdf-3|1",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|JKHY/2017/page_26.pdf-3|3",
+      "error_type": "scale_unit",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|LMT/2012/page_73.pdf-2|4",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|BKNG/2016/page_33.pdf-1|5",
+      "error_type": "scale_unit",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-sol|PNC/2007/page_92.pdf-1|7",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|C/2009/page_45.pdf-1|2",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|ETFC/2007/page_18.pdf-2|5",
+      "error_type": "scale_unit",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|BLL/2006/page_67.pdf-4|19",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "scale_unit|gpt-6-astra|MRO/2017/page_96.pdf-3|8",
+      "error_type": "scale_unit",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "scale_unit|opus-5-5|MO/2014/page_62.pdf-4|0",
+      "error_type": "scale_unit",
+      "vtool": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|STT/2014/page_54.pdf-2|11",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|opus-5-5|ZBH/2007/page_67.pdf-1|8",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|opus-5-5|ECL/2017/page_94.pdf-2|3",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "period|opus-5-5|AES/2001/page_33.pdf-1|12",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|opus-5-5|FBHS/2017/page_83.pdf-2|14",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|gpt-6-sol|LKQ/2016/page_87.pdf-1|7",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|DVN/2014/page_87.pdf-2|1",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|C/2009/page_45.pdf-1|10",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|ABMD/2012/page_79.pdf-1|9",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|ILMN/2008/page_82.pdf-2|3",
+      "error_type": "period",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|IP/2009/page_45.pdf-3|1",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|STT/2014/page_54.pdf-2|2",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|gpt-6-astra|MO/2014/page_62.pdf-4|8",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|BLL/2011/page_32.pdf-1|9",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|gpt-6-sol|LMT/2012/page_73.pdf-2|6",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|HUM/2014/page_44.pdf-1|11",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|opus-5-5|LMT/2012/page_73.pdf-4|14",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|MRO/2013/page_39.pdf-1|1",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|gpt-6-sol|FIS/2016/page_45.pdf-4|3",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "period|opus-5-5|AAL/2015/page_114.pdf-1|2",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|gpt-6-sol|ECL/2017/page_94.pdf-2|11",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|MRO/2007/page_136.pdf-2|7",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|GS/2014/page_40.pdf-2|12",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|FIS/2016/page_9.pdf-4|5",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|FIS/2017/page_64.pdf-3|0",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|opus-5-5|MRO/2013/page_39.pdf-2|7",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|JPM/2008/page_117.pdf-2|1",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|opus-5-5|RSG/2012/page_93.pdf-2|1",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|opus-5-5|FIS/2017/page_64.pdf-3|1",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|gpt-6-sol|ETR/2011/page_301.pdf-2|2",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|BKR/2017/page_56.pdf-2|1",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|opus-5-5|AWK/2014/page_121.pdf-1|14",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "period|opus-5-5|SLG/2001/page_48.pdf-2|2",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|opus-5-5|FBHS/2017/page_83.pdf-2|6",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "period|opus-5-5|BKNG/2016/page_33.pdf-1|11",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|AES/2010/page_227.pdf-4|2",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|MAR/2018/page_43.pdf-1|8",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|CME/2010/page_69.pdf-4|7",
+      "error_type": "period",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|GPN/2010/page_89.pdf-4|7",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|AMT/2016/page_49.pdf-1|2",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|gpt-6-astra|JPM/2015/page_82.pdf-1|0",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|ABMD/2005/page_29.pdf-4|4",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|ADI/2011/page_61.pdf-1|0",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|SNA/2007/page_29.pdf-2|7",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|opus-5-5|MRO/2011/page_108.pdf-2|17",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|opus-5-5|DXC/2018/page_56.pdf-1|13",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|opus-5-5|UPS/2016/page_114.pdf-1|7",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|FIS/2017/page_64.pdf-2|6",
+      "error_type": "period",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "period|gpt-6-astra|ETR/2004/page_212.pdf-2|4",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|C/2015/page_96.pdf-3|4",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|LMT/2012/page_73.pdf-2|3",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-sol|JPM/2015/page_82.pdf-1|12",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|opus-5-5|FIS/2016/page_45.pdf-4|7",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|opus-5-5|ILMN/2003/page_58.pdf-2|6",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|GS/2017/page_132.pdf-4|6",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|gpt-6-astra|PPG/2012/page_29.pdf-3|10",
+      "error_type": "period",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|UPS/2016/page_114.pdf-1|13",
+      "error_type": "entity",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|APD/2018/page_121.pdf-2|8",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|ILMN/2008/page_82.pdf-2|5",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "period|opus-5-5|AWK/2014/page_121.pdf-3|13",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|IPG/2008/page_72.pdf-1|5",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "period|opus-5-5|UNP/2011/page_33.pdf-4|15",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|ANSS/2012/page_93.pdf-3|4",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|IPG/2017/page_92.pdf-3|6",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "period|opus-5-5|ETR/2016/page_150.pdf-1|7",
+      "error_type": "period",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "period|opus-5-5|UPS/2016/page_114.pdf-1|17",
+      "error_type": "period",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|RSG/2010/page_57.pdf-1|9",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|opus-5-5|BLK/2014/page_120.pdf-2|3",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|PNC/2014/page_111.pdf-2|13",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|opus-5-5|CB/2010/page_103.pdf-2|16",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2017/page_132.pdf-4|9",
+      "error_type": "entity",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "entity|gpt-6-sol|GIS/2018/page_110.pdf-2|5",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|opus-5-5|BLK/2014/page_120.pdf-1|3",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|HUM/2014/page_44.pdf-1|10",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|ZBH/2007/page_67.pdf-1|6",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|opus-5-5|ANSS/2012/page_93.pdf-3|0",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|opus-5-5|BLL/2006/page_67.pdf-4|10",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2012/page_189.pdf-1|7",
+      "error_type": "entity",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CME/2017/page_89.pdf-2|7",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|ETR/2011/page_17.pdf-1|4",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|AES/2001/page_33.pdf-1|7",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|opus-5-5|ETR/2017/page_372.pdf-1|2",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|opus-5-5|BLL/2006/page_67.pdf-3|9",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|AWK/2017/page_148.pdf-4|6",
+      "error_type": "entity",
+      "vtool": "unverifiable_extract",
+      "v2a": "unverifiable_extract",
+      "v2a_noscale": "unverifiable_extract"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CME/2017/page_89.pdf-3|6",
+      "error_type": "entity",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "entity|gpt-6-sol|MRK/2013/page_3.pdf-2|15",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|opus-5-5|ETR/2016/page_374.pdf-3|2",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|opus-5-5|BKNG/2016/page_33.pdf-2|17",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CME/2017/page_89.pdf-3|5",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|gpt-6-sol|CDNS/2015/page_30.pdf-3|4",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|INTC/2015/page_41.pdf-3|1",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|UNP/2009/page_35.pdf-2|4",
+      "error_type": "entity",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2007/page_136.pdf-2|5",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|opus-5-5|JKHY/2017/page_26.pdf-3|5",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|gpt-6-sol|FIS/2017/page_64.pdf-3|4",
+      "error_type": "entity",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "entity|opus-5-5|ILMN/2008/page_82.pdf-2|9",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|BLL/2006/page_67.pdf-2|4",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2004/page_125.pdf-1|0",
+      "error_type": "entity",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MO/2014/page_62.pdf-4|2",
+      "error_type": "entity",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "entity|gpt-6-sol|AES/2001/page_33.pdf-3|8",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|opus-5-5|GPN/2010/page_89.pdf-4|5",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|FIS/2016/page_9.pdf-4|1",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CMCSA/2015/page_67.pdf-1|8",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|opus-5-5|AES/2001/page_33.pdf-3|11",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|CB/2010/page_103.pdf-2|4",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|gpt-6-sol|GS/2012/page_189.pdf-4|13",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2013/page_149.pdf-2|2",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2013/page_39.pdf-1|3",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|SLG/2011/page_91.pdf-5|8",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|IPG/2006/page_77.pdf-3|10",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|BLL/2006/page_67.pdf-4|3",
+      "error_type": "entity",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "entity|opus-5-5|GS/2013/page_149.pdf-4|13",
+      "error_type": "entity",
+      "vtool": "supported",
+      "v2a": "supported",
+      "v2a_noscale": "supported"
+    },
+    {
+      "uid": "entity|gpt-6-astra|MRO/2004/page_125.pdf-1|2",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|AAL/2015/page_114.pdf-1|2",
+      "error_type": "entity",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "entity|opus-5-5|MS/2013/page_139.pdf-2|4",
+      "error_type": "entity",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "entity|gpt-6-sol|APD/2016/page_40.pdf-2|2",
+      "error_type": "entity",
+      "vtool": "unverifiable_extract",
+      "v2a": "unverifiable_extract",
+      "v2a_noscale": "unverifiable_extract"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|CDW/2015/page_70.pdf-1|2",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "entity|gpt-6-astra|IPG/2017/page_92.pdf-3|4",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "entity|opus-5-5|MRO/2006/page_93.pdf-2|0",
+      "error_type": "entity",
+      "vtool": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|ETR/2011/page_17.pdf-3|3",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "entity|opus-5-5|JPM/2018/page_90.pdf-1|10",
+      "error_type": "entity",
+      "vtool": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|NWS/2017/page_119.pdf-2|3",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|RSG/2010/page_57.pdf-1|1",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|PPG/2006/page_42.pdf-4|0",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|FIS/2016/page_9.pdf-4|7",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "entity|gpt-6-sol|MO/2014/page_62.pdf-4|5",
+      "error_type": "entity",
+      "vtool": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|BLK/2012/page_145.pdf-3|0",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|AMT/2008/page_94.pdf-2|4",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|PNC/2007/page_92.pdf-1|8",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|DRE/2005/page_30.pdf-2|0",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|GS/2013/page_149.pdf-4|3",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|FIS/2016/page_45.pdf-4|6",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|IP/2009/page_45.pdf-3|3",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|GS/2013/page_149.pdf-4|8",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|RSG/2012/page_93.pdf-2|2",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|CME/2010/page_69.pdf-4|4",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|opus-5-5|PNC/2014/page_111.pdf-2|15",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|APD/2018/page_30.pdf-2|3",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|JPM/2010/page_273.pdf-1|12",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|FBHS/2017/page_83.pdf-2|0",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|LMT/2014/page_91.pdf-2|4",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|GS/2017/page_132.pdf-3|8",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|MRO/2003/page_45.pdf-1|7",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|SNA/2007/page_49.pdf-3|5",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|GPN/2010/page_89.pdf-4|8",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|RSG/2012/page_93.pdf-2|10",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|opus-5-5|PNC/2014/page_111.pdf-2|13",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|DXC/2018/page_56.pdf-1|8",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|IPG/2006/page_77.pdf-3|2",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|NCLH/2018/page_64.pdf-1|10",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|BKR/2017/page_56.pdf-3|0",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|LMT/2012/page_73.pdf-4|10",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|ABMD/2007/page_78.pdf-2|3",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|PPG/2018/page_85.pdf-1|4",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|UPS/2016/page_114.pdf-1|6",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|IPG/2008/page_72.pdf-4|8",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|opus-5-5|FIS/2016/page_45.pdf-4|6",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|C/2015/page_96.pdf-3|7",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|DXC/2018/page_56.pdf-1|1",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|PNC/2012/page_65.pdf-4|5",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|GS/2014/page_51.pdf-2|11",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|RSG/2016/page_139.pdf-2|3",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|STT/2011/page_69.pdf-1|7",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|opus-5-5|AMT/2007/page_29.pdf-3|3",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|opus-5-5|PPG/2012/page_29.pdf-2|6",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|MRO/2013/page_39.pdf-1|1",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|PNC/2007/page_92.pdf-1|5",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|BKNG/2016/page_33.pdf-1|7",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|AWK/2014/page_121.pdf-3|9",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|GS/2014/page_51.pdf-2|7",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|BKR/2017/page_56.pdf-2|3",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|CME/2010/page_123.pdf-5|0",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|GS/2013/page_149.pdf-2|9",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|GPN/2010/page_89.pdf-4|0",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-sol|AWK/2014/page_121.pdf-1|11",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|AMAT/2018/page_33.pdf-2|1",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|UPS/2007/page_49.pdf-4|2",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|gpt-6-astra|MRO/2017/page_96.pdf-3|12",
+      "error_type": "unsupported",
+      "vtool": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported"
+    },
+    {
+      "uid": "unsupported|opus-5-5|SLG/2011/page_91.pdf-2|2",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    },
+    {
+      "uid": "unsupported|opus-5-5|MAS/2017/page_27.pdf-2|12",
+      "error_type": "unsupported",
+      "vtool": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error"
+    }
+  ]
+}

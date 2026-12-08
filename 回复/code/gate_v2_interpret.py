@@ -19,7 +19,7 @@ from llm import chat
 from table_utils import flatten_table_numbers, parse_number, table_to_markdown
 from vtool import _claim_value
 
-GATE_RULES_ID = "e1_gate_v2_interpret_c_2026-12-08"  # keep non-arith hard; fallback unevaluable
+GATE_RULES_ID = "e1_gate_v2b_interpret_c_2026-12-08"  # 28: method = v2b; keep non-arith hard
 GATE_ASSIST_MODEL = "gpt-6-astra/azure_L/qwb"  # ≠ sol
 PROMPT = (Path(__file__).resolve().parents[1] / "prompts" / "interpret_assert.txt").read_text()
 

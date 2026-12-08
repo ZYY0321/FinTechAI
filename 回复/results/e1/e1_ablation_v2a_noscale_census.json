@@ -1,0 +1,757 @@
+{
+  "note": "ablation only; frozen E2 main remains v2a",
+  "v2a": {
+    "hard": 78,
+    "precision": 0.46153846153846156,
+    "true_kept": 36,
+    "true_n": 36,
+    "arith_hard": 48,
+    "arith_precision": 0.1875
+  },
+  "v2a_noscale": {
+    "hard": 83,
+    "precision": 0.43373493975903615,
+    "true_kept": 36,
+    "true_n": 36,
+    "arith_hard": 53,
+    "arith_precision": 0.16981132075471697
+  },
+  "rows": [
+    {
+      "uid": "gpt-6-astra|STT/2009/page_25.pdf-2|4",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "Direct lending collateral pools remained unchanged at $85 billion."
+    },
+    {
+      "uid": "gpt-6-astra|STT/2011/page_69.pdf-1|8",
+      "who": "claim_ok",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "expected aggregate pre-tax restructuring charges of approximately $400 million"
+    },
+    {
+      "uid": "gpt-6-astra|STT/2011/page_69.pdf-1|9",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "expected aggregate pre-tax restructuring charges of approximately $450 million"
+    },
+    {
+      "uid": "gpt-6-astra|MSI/2007/page_70.pdf-2|4",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "The excerpt reports a 36% decline in operating earnings"
+    },
+    {
+      "uid": "gpt-6-astra|PNC/2012/page_65.pdf-4|1",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "subtracting $367 million from the reported $51,052 million"
+    },
+    {
+      "uid": "gpt-6-astra|MAR/2018/page_43.pdf-1|1",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "calculated by dividing $2,073 million by $13,208 million"
+    },
+    {
+      "uid": "gpt-6-astra|UPS/2010/page_52.pdf-1|1",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "$1,334 million divided by $23,556 million"
+    },
+    {
+      "uid": "gpt-6-astra|UPS/2010/page_52.pdf-1|3",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "the listed 2012 debt principal payment of $2,014 million alone exceeds that year's reported total"
+    },
+    {
+      "uid": "gpt-6-astra|IPG/2008/page_72.pdf-1|1",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "calculated by dividing $131.8 million by the $148.8 million year-end balance"
+    },
+    {
+      "uid": "gpt-6-astra|IPG/2008/page_72.pdf-1|10",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "Management anticipated a $45.0 million decrease in unrecognized tax benefits over the next twelve months"
+    },
+    {
+      "uid": "gpt-6-astra|IPG/2008/page_72.pdf-1|11",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "Management anticipated a $55.0 million decrease in unrecognized tax benefits over the next twelve months"
+    },
+    {
+      "uid": "gpt-6-astra|PPG/2008/page_52.pdf-2|11",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "Accrued interest and penalties increased to $10 million"
+    },
+    {
+      "uid": "gpt-6-astra|PPG/2008/page_52.pdf-2|12",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "Accrued interest and penalties increased to $10 million from $9 million"
+    },
+    {
+      "uid": "gpt-6-astra|BLK/2012/page_145.pdf-3|6",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "A meaningful but minority share of long-term debt maturities falls over the next 36 months from December 31, 2012"
+    },
+    {
+      "uid": "gpt-6-astra|MRO/2013/page_39.pdf-2|11",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "Henry Hub natural gas remained below $4.04 in 2011"
+    },
+    {
+      "uid": "gpt-6-astra|ABMD/2012/page_41.pdf-4|2",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "ROI is calculated as ($99.02 minus $100) divided by $100"
+    },
+    {
+      "uid": "gpt-6-astra|C/2009/page_243.pdf-2|10",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "Despite that contraction, Level 3 fair value remained unchanged at $1.3 billion."
+    },
+    {
+      "uid": "gpt-6-astra|FIS/2016/page_31.pdf-1|4",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "rather than a return of 311.81%"
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2006/page_113.pdf-2|0",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "arith_error",
+      "claim_text": "employee separations liability decreased by $1.574 million during 2004"
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2006/page_113.pdf-2|7",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "Net reduction in total accrued restructuring liabilities of $2.593 million"
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2012/page_144.pdf-2|1",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "The disclosed $0.1 million for the latter two years was interpreted as an annual amount."
+    },
+    {
+      "uid": "gpt-6-astra|AMT/2008/page_94.pdf-2|7",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "$0.780 million of net unamortized discounts and premiums reconciling that figure to the reported carrying value"
+    },
+    {
+      "uid": "gpt-6-astra|SNA/2007/page_69.pdf-2|1",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "calculated as the difference between $17.3 million and $16.8 million divided by $16.8 million"
+    },
+    {
+      "uid": "gpt-6-astra|ILMN/2008/page_86.pdf-2|1",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "calculated as ($2.6 million divided by $1.4 million minus one) multiplied by 100"
+    },
+    {
+      "uid": "gpt-6-sol|STT/2011/page_69.pdf-1|7",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "Management expects total pre-tax restructuring charges of approximately $400 million"
+    },
+    {
+      "uid": "gpt-6-sol|GS/2014/page_51.pdf-2|6",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "total assets fell by $55,267 million, or approximately 6.1%, to $856,240 million"
+    },
+    {
+      "uid": "gpt-6-sol|GS/2014/page_51.pdf-2|8",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "decreasing by $52,745 million to $210,641 million"
+    },
+    {
+      "uid": "gpt-6-sol|GS/2014/page_51.pdf-2|10",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "Investing and lending assets rose by $18,474 million to $79,497 million"
+    },
+    {
+      "uid": "gpt-6-sol|GS/2014/page_51.pdf-2|12",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "global core liquid assets and cash edged up by $889 million to $190,752 million"
+    },
+    {
+      "uid": "gpt-6-sol|IPG/2008/page_72.pdf-1|5",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "balance at beginning of period of $134.8 million in 2007"
+    },
+    {
+      "uid": "gpt-6-sol|UPS/2007/page_49.pdf-4|1",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "The table shows $3,465 million of pension fundings out of $28,809 million in total obligations and commitments."
+    },
+    {
+      "uid": "gpt-6-sol|RSG/2010/page_57.pdf-1|4",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "The ratio of the principal amounts of the 5.000% notes to the 6.200% notes was therefore 17:13"
+    },
+    {
+      "uid": "gpt-6-sol|IPG/2006/page_77.pdf-3|3",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "did not cause an 11.1% increase in debt"
+    },
+    {
+      "uid": "gpt-6-sol|MRO/2003/page_45.pdf-1|4",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "arith_error",
+      "claim_text": "MAP's total refined product sales rose from 1.304 million barrels per day in 2001"
+    },
+    {
+      "uid": "gpt-6-sol|MRO/2003/page_45.pdf-1|5",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "MAP's total refined product sales reached 1.357 million barrels per day in 2003"
+    },
+    {
+      "uid": "gpt-6-sol|AMT/2006/page_113.pdf-2|0",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "arith_error",
+      "claim_text": "The employee separations liability fell by $1.574 million during 2004"
+    },
+    {
+      "uid": "gpt-6-sol|UNP/2011/page_33.pdf-4|11",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "It improved by 5.5 points to 70.6%."
+    },
+    {
+      "uid": "gpt-6-sol|PNC/2014/page_111.pdf-2|7",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "its balance grew $325 million to $6,265 million"
+    },
+    {
+      "uid": "gpt-6-sol|JKHY/2017/page_26.pdf-3|3",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "rather than a return of 203.87% in that year alone"
+    },
+    {
+      "uid": "opus-5-5|ADBE/1999/page_64.pdf-1|10",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "the earlier restructuring accrual falling from $8"
+    },
+    {
+      "uid": "opus-5-5|BLK/2015/page_124.pdf-2|8",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "$560 million is scheduled for 2020 and thereafter"
+    },
+    {
+      "uid": "opus-5-5|SLG/2011/page_91.pdf-2|7",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "restricted-stock compensation expense recorded rebounded 13.3% to $17,365,401 in 2011"
+    },
+    {
+      "uid": "opus-5-5|STT/2009/page_25.pdf-2|6",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "the direct lending collateral pools were unchanged at $85 billion across 2008"
+    },
+    {
+      "uid": "opus-5-5|CDNS/2015/page_30.pdf-3|9",
+      "who": "program_right",
+      "vtool_label": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error",
+      "claim_text": "Cadence stock price was $232.55 on 12/28/2013"
+    },
+    {
+      "uid": "opus-5-5|CDNS/2015/page_30.pdf-3|10",
+      "who": "program_right",
+      "vtool_label": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error",
+      "claim_text": "Cadence stock price reached $314.36 at the 1/3/2015 endpoint"
+    },
+    {
+      "uid": "opus-5-5|RSG/2012/page_93.pdf-2|10",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "allowance balance was $50.9 million at the beginning of 2010"
+    },
+    {
+      "uid": "opus-5-5|IPG/2017/page_92.pdf-3|8",
+      "who": "claim_ok",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "the 2020 tranche of $62.9 million is the table's single biggest line"
+    },
+    {
+      "uid": "opus-5-5|AES/2001/page_33.pdf-1|5",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "the year-earlier high exceeded the fourth-quarter 2001 high by roughly 75.5%"
+    },
+    {
+      "uid": "opus-5-5|PPG/2012/page_29.pdf-3|7",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "acquisitions accounted for roughly a quarter of the 2011-to-2012 increase"
+    },
+    {
+      "uid": "opus-5-5|UNP/2011/page_24.pdf-2|3",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "roughly one dollar in seven of operating cash flow was distributed to shareholders"
+    },
+    {
+      "uid": "opus-5-5|LMT/2014/page_77.pdf-4|12",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "The 2013 exclusion of 2.4 million, down from 8.0 million"
+    },
+    {
+      "uid": "opus-5-5|ADI/2011/page_61.pdf-1|1",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "other income, statement of income loss on swaps: 4614"
+    },
+    {
+      "uid": "opus-5-5|ADI/2011/page_61.pdf-1|2",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "other income, statement of income gain on note: 2014"
+    },
+    {
+      "uid": "opus-5-5|ADI/2011/page_61.pdf-1|3",
+      "who": "program_right",
+      "vtool_label": "entity_error",
+      "v2a": "entity_error",
+      "v2a_noscale": "entity_error",
+      "claim_text": "other income, statement of income net income effect: 20692"
+    },
+    {
+      "uid": "opus-5-5|ADI/2011/page_61.pdf-1|4",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "other income, statement of income gain on swaps: -20692"
+    },
+    {
+      "uid": "opus-5-5|ADI/2011/page_61.pdf-1|5",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "other income, loss on note: 2014"
+    },
+    {
+      "uid": "opus-5-5|GS/2014/page_51.pdf-2|14",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "Loans receivable nearly doubled, reaching $28,938 million from $14,895 million"
+    },
+    {
+      "uid": "opus-5-5|SNA/2007/page_49.pdf-3|12",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "The 2006 repurchase outlay was partly offset by $39.2 million of proceeds from stock purchase and option plan exercises"
+    },
+    {
+      "uid": "opus-5-5|SNA/2007/page_49.pdf-3|13",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "$6.0 million of related excess tax benefits"
+    },
+    {
+      "uid": "opus-5-5|HOLX/2006/page_100.pdf-1|0",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "the $6.9 million shown in the allocation table equals roughly 22% of the $31.3 million estimated purchase price"
+    },
+    {
+      "uid": "opus-5-5|HOLX/2006/page_100.pdf-1|9",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "$400,000 for the trade name"
+    },
+    {
+      "uid": "opus-5-5|HOLX/2006/page_100.pdf-1|12",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "put options on the 110 shares issued"
+    },
+    {
+      "uid": "opus-5-5|AMT/2006/page_113.pdf-1|7",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "Lease terminations and other facility closing costs had $131 thousand of expense"
+    },
+    {
+      "uid": "opus-5-5|AMT/2006/page_113.pdf-1|8",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "Lease terminations and other facility closing costs had $888 thousand of payments"
+    },
+    {
+      "uid": "opus-5-5|AMT/2006/page_113.pdf-1|9",
+      "who": "claim_ok",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "Lease terminations and other facility closing costs liability started at $1,450 thousand"
+    },
+    {
+      "uid": "opus-5-5|AMT/2006/page_113.pdf-1|10",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "Lease terminations and other facility closing costs liability ended at $431 thousand"
+    },
+    {
+      "uid": "opus-5-5|APD/2018/page_121.pdf-2|5",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "Shares outstanding were 42,000 at 30 September 2018"
+    },
+    {
+      "uid": "opus-5-5|JPM/2015/page_82.pdf-2|11",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "Total net revenue fell 2% to $93,543 million from $95,112 million"
+    },
+    {
+      "uid": "opus-5-5|FBHS/2017/page_83.pdf-2|1",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "the weighted average fair value of common stock awarded to outside directors was $57.37 per share (2017 starting value)"
+    },
+    {
+      "uid": "opus-5-5|APD/2016/page_40.pdf-2|21",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "additional exit costs of 50 expected in future periods"
+    },
+    {
+      "uid": "opus-5-5|APD/2016/page_40.pdf-2|23",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "a GAAP effective tax rate of 24.0%"
+    },
+    {
+      "uid": "opus-5-5|MRO/2011/page_108.pdf-2|9",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "$3,773 million"
+    },
+    {
+      "uid": "opus-5-5|BLK/2012/page_145.pdf-3|16",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "$3,785 million was available under the 2012 credit facility"
+    },
+    {
+      "uid": "opus-5-5|C/2009/page_243.pdf-2|13",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "level 3 held flat at $1.3 billion"
+    },
+    {
+      "uid": "opus-5-5|CMCSA/2015/page_67.pdf-1|11",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "the NBCUniversal segments lifted capital expenditures 13.5%"
+    },
+    {
+      "uid": "opus-5-5|UPS/2010/page_52.pdf-1|7",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "$12,884 million comes due after 2015"
+    },
+    {
+      "uid": "opus-5-5|MAS/2017/page_27.pdf-2|15",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "Masco's 2017 gain was roughly three times the S&P 500's advance that year"
+    },
+    {
+      "uid": "opus-5-5|SNA/2007/page_29.pdf-2|14",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "2007 added only about 3.5%, from $191.27 to $198.05"
+    },
+    {
+      "uid": "opus-5-5|ABMD/2012/page_41.pdf-4|14",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "both trailed the composite by more than 20 percentage points"
+    },
+    {
+      "uid": "opus-5-5|BLL/2006/page_67.pdf-2|9",
+      "who": "program_right",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "roughly seven-tenths of the consideration sits in goodwill and intangibles"
+    },
+    {
+      "uid": "opus-5-5|BLL/2006/page_67.pdf-2|10",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "Goodwill of $411.1 million was 51.2% of net assets acquired"
+    },
+    {
+      "uid": "opus-5-5|UPS/2016/page_114.pdf-1|5",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "aircraft edged up $2 million to $2,291 million"
+    },
+    {
+      "uid": "opus-5-5|UPS/2016/page_114.pdf-1|8",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "buildings dropped $17 million to $190 million"
+    },
+    {
+      "uid": "opus-5-5|AMT/2006/page_113.pdf-2|4",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "arith_error",
+      "claim_text": "That is a net decrease of $1.574 million"
+    },
+    {
+      "uid": "opus-5-5|AMT/2006/page_113.pdf-2|15",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "arith_error",
+      "claim_text": "a $2.593 million decline"
+    },
+    {
+      "uid": "opus-5-5|AES/2010/page_227.pdf-4|0",
+      "who": "program_right",
+      "vtool_label": "period_error",
+      "v2a": "period_error",
+      "v2a_noscale": "period_error",
+      "claim_text": "AES has $690 million of 8.75% second priority senior secured notes due 2013 outstanding to be redeemed."
+    },
+    {
+      "uid": "opus-5-5|GPN/2010/page_89.pdf-4|11",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "supported",
+      "v2a_noscale": "supported",
+      "claim_text": "forfeitures more than tripling from 27 thousand a year earlier"
+    },
+    {
+      "uid": "opus-5-5|IPG/2008/page_72.pdf-3|7",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "Roughly $80.0 million of worthless securities deductions were claimed after completion of the IRS examination"
+    },
+    {
+      "uid": "opus-5-5|BLK/2015/page_124.pdf-1|4",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "spread across 2016 through 2020 at a notably flat $120–134 million a year"
+    },
+    {
+      "uid": "opus-5-5|ILMN/2003/page_58.pdf-2|0",
+      "who": "program_right",
+      "vtool_label": "scale_unit_error",
+      "v2a": "scale_unit_error",
+      "v2a_noscale": "scale_unit_error",
+      "claim_text": "At December 29, 2000, the Nasdaq Composite index read 63.84"
+    },
+    {
+      "uid": "opus-5-5|AWK/2014/page_121.pdf-1|4",
+      "who": "claim_ok",
+      "vtool_label": "arith_error",
+      "v2a": "arith_error",
+      "v2a_noscale": "arith_error",
+      "claim_text": "The net increase equals $36,528 of decreases from prior-period measurement."
+    },
+    {
+      "uid": "opus-5-5|RSG/2016/page_139.pdf-2|13",
+      "who": "program_right",
+      "vtool_label": "unsupported",
+      "v2a": "unsupported",
+      "v2a_noscale": "unsupported",
+      "claim_text": "The remaining $451.7 million must be used before the program ends"
+    }
+  ]
+}
