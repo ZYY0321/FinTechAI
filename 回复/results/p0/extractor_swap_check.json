@@ -1,0 +1,69 @@
+{
+  "mean_n_opus": 9.9,
+  "mean_n_fable": 12.0,
+  "common_claims": 91,
+  "label_agree": 80,
+  "agree_rate": 0.8791208791208791,
+  "per_sample": [
+    {
+      "id": "SNA/2018/page_31.pdf-1",
+      "n_opus": 1,
+      "n_fable": 10,
+      "common": 0
+    },
+    {
+      "id": "PNC/2012/page_174.pdf-1",
+      "n_opus": 13,
+      "n_fable": 11,
+      "common": 11
+    },
+    {
+      "id": "MRO/2004/page_125.pdf-1",
+      "n_opus": 12,
+      "n_fable": 12,
+      "common": 12
+    },
+    {
+      "id": "LKQ/2016/page_87.pdf-1",
+      "n_opus": 8,
+      "n_fable": 8,
+      "common": 8
+    },
+    {
+      "id": "AMT/2007/page_127.pdf-3",
+      "n_opus": 13,
+      "n_fable": 13,
+      "common": 13
+    },
+    {
+      "id": "MRO/2007/page_136.pdf-2",
+      "n_opus": 12,
+      "n_fable": 12,
+      "common": 12
+    },
+    {
+      "id": "AWK/2017/page_148.pdf-4",
+      "n_opus": 15,
+      "n_fable": 15,
+      "common": 15
+    },
+    {
+      "id": "ETR/2016/page_23.pdf-1",
+      "n_opus": 10,
+      "n_fable": 10,
+      "common": 6
+    },
+    {
+      "id": "IP/2009/page_45.pdf-3",
+      "n_opus": 14,
+      "n_fable": 14,
+      "common": 14
+    },
+    {
+      "id": "LMT/2014/page_77.pdf-1",
+      "n_opus": 1,
+      "n_fable": 15,
+      "common": 0
+    }
+  ]
+}
