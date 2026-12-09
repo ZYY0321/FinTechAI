@@ -49,7 +49,7 @@ tf = textbox(s, 1.0, 3.15, 11.6, 1.0)
 add_run(tf.paragraphs[0], "Measuring Numerical Faithfulness in LLM-Written Financial Commentary",
         size=26, color=INK, font=HEAD)
 tf = textbox(s, 1.0, 4.75, 11.3, 1.2)
-add_run(tf.paragraphs[0], "Author 1 · Author 2 · Author 3 · Author 4", size=20, color=INK)
+add_run(tf.paragraphs[0], "张荞泋 · 梅子健 · 葛东林 · 陆晓天 · 陈智凯", size=20, color=INK)
 p = tf.add_paragraph()
 p.space_before = Pt(8)
 add_run(p, "Group N · FinTech and Artificial Intelligence · December 2026", size=17, color=MUTED)
@@ -283,23 +283,48 @@ for q, tag in examples:
     p.space_before = Pt(3)
     add_run(p, tag, size=15, color=MUTED)
 
-# ================================================================ 13 blind spot
-s = slide(13, "12. What the verifier cannot detect")
+# ================================================================ 13 the gate
+s = slide(13, "12. A step that decides what the sentence asserts")
+rows = [["Verifier", "Flags", "Precision", "Arith.", "Retained", "Injected recall"],
+        ["Enforced recomputation", "92", "39.1%", "14.5%", "36 / 36", "92.3%"],
+        ["+ rule gate", "78", "46.2%", "18.8%", "36 / 36", "90.0%"],
+        ["+ interpret, then verify", "83", "42.2%", "15.1%", "35 / 36", "96.0%"]]
+table(s, L, 1.55, W, rows, [3.6, 1.2, 1.7, 1.3, 1.6, 2.733], size=17,
+      row_h=[0.62, 0.52, 0.52, 0.52],
+      align=["l", "r", "r", "r", "r", "r"],
+      styles={(2, 2): {"bold": True}, (3, 5): {"bold": True}})
+caption(s, L, 3.85, W, "Table 3. Both gates were frozen before any new data was verified. Precision is the metric "
+        "the rule gate was tuned on, so that column favours it.", h=0.5)
+headed_bullets(s, L, 4.55, 6.0, 2.45, [
+    ("The gate fixes the reading first", [
+        "Direction and base taken from the wording, not chosen to fit.",
+        "Tolerance for “roughly” or “nearly” declared in advance.",
+        "An error is reported only if no admissible reading agrees."]),
+], size=17, head_size=18, space=6)
+headed_bullets(s, 6.9, 4.55, R - 6.9, 2.45, [
+    ("The two gates buy different things", [
+        "Rules raise precision by admitting more conventions as legitimate.",
+        "Interpreting first raises recall and passes fewer claims it should not.",
+        "Dropping one convention costs 2.8 points of precision, returns 15 of scale recall."]),
+], size=17, head_size=18, space=6)
+
+# ================================================================ 14 blind spot
+s = slide(14, "13. What the verifier cannot detect")
 rows = [["Manipulation of a correct claim", "Detected"],
         ["Stated value replaced\n(injected line-item error)", "80% (48 / 60)"],
         ["One operand swapped with the\nvalue in the adjacent row", "25% (10 / 40)"]]
-table(s, L, 2.2, 6.2, rows, [4.1, 2.1], size=19, row_h=[0.6, 1.0, 1.0],
+table(s, L, 2.2, 6.4, rows, [4.3, 2.1], size=19, row_h=[0.6, 1.0, 1.0],
       align=["l", "r"], styles={(2, 1): {"bold": True, "color": RED}})
-caption(s, L, 5.25, 6.2, "Table 3. Detection by enforced recomputation.", h=0.4)
+caption(s, L, 5.3, 6.4, "Table 3. Detection by enforced recomputation.", h=0.4)
 bullets(s, 7.3, 2.25, R - 7.3, 4.4, [
-    "The verifier finds cells by following the claim’s own description.",
-    "If the writer quoted the wrong row, the verifier reads the same wrong row and finds the claim consistent.",
-    "Implausible values are detected far more reliably than misattributed ones.",
-    "All reported error rates are therefore lower bounds.",
-], size=20, space=16)
+    "The verifier finds cells by following the claim’s own description, so a wrong row leads it to the same wrong row.",
+    "Neither gate repairs this: 11, 11 and 14 of the same 40 swaps are detected.",
+    "Every detection is labelled an arithmetic error, not a line-item error.",
+    "Implausible values are caught; misattributed ones are not, so all reported rates are lower bounds.",
+], size=19, space=14)
 
-# ================================================================ 14 validating the reference
-s = slide(14, "13. Validating the reference itself")
+# ================================================================ 15 validating the reference
+s = slide(15, "14. Validating the reference itself")
 rows = [["Estimate nearly reported", "Reference it relied on", "What an audit of the reference found"],
         ["52–75% of answer-correct\nparagraphs contain an error", "Flags of the deterministic\nrule verifier",
          "0 of 100 disputed flags\nwere real errors"],
@@ -310,8 +335,8 @@ rows = [["Estimate nearly reported", "Reference it relied on", "What an audit of
 table(s, L, 1.6, W, rows, [3.9, 3.9, 4.333], size=19, row_h=[0.62, 1.2, 1.2, 1.2])
 caption(s, L, 6.0, W, "Table 4. Estimates withdrawn during the project. None of them appears in the results.", h=0.4)
 
-# ================================================================ 15 limitations and ongoing work
-s = slide(15, "14. Limitations and ongoing work")
+# ================================================================ 16 limitations and ongoing work
+s = slide(16, "15. Limitations and ongoing work")
 headed_bullets(s, L, 1.85, 5.8, 4.9, [
     ("Limitations of the present results", [
         "One dataset (FinQA, US filings); paragraphs of 120–180 words.",
@@ -320,15 +345,15 @@ headed_bullets(s, L, 1.85, 5.8, 4.9, [
         "The adjudicator is a model with Python, not a human expert."]),
 ], size=19, head_size=21, space=16)
 headed_bullets(s, 6.9, 1.85, R - 6.9, 4.9, [
-    ("Before the final report", [
-        "A checkability step before verification: designed on the 92 flags, evaluated only on new data.",
-        "400 more FinQA examples and 200 from TAT-QA, with every flag adjudicated.",
-        "LLM judges compared on confirmed errors, copied vs. derived values.",
-        "Calculator, table-lookup and revision conditions; a manual check of a claim sample."]),
+    ("In progress for the final report", [
+        "400 further FinQA examples and 200 from TAT-QA, gate frozen beforehand, every flag adjudicated.",
+        "LLM judges compared on confirmed errors, copied against derived values.",
+        "Calculator, table-lookup and revision conditions.",
+        "A manual check of a claim sample, to bound the model adjudicator."]),
 ], size=19, head_size=21, space=16)
 
-# ================================================================ 16 conclusion
-s = slide(16, "15. Conclusion")
+# ================================================================ 17 conclusion
+s = slide(17, "16. Conclusion")
 bullets(s, L, 1.7, W, 5.0, [
     "Among paragraphs with a correct final answer, 2–12% contain a confirmed wrong number; the writer with the "
     "lowest answer accuracy has the highest rate.",
@@ -339,8 +364,8 @@ bullets(s, L, 1.7, W, 5.0, [
     "Every error counted in the results was adjudicated individually.",
 ], size=22, space=30)
 
-# ================================================================ 17 references
-s = slide(17, "References")
+# ================================================================ 18 references
+s = slide(18, "References")
 refs = [
     "Chen et al. FinQA: A Dataset of Numerical Reasoning over Financial Data. EMNLP 2021.",
     "Zhu et al. TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance. ACL 2021.",
@@ -362,15 +387,17 @@ for i, r_ in enumerate(refs):
     pPr.set("indent", str(-int(Inches(0.5))))
     add_run(p, f"[{i + 1}]  {r_}", size=16)
 
-# ================================================================ 18 division of work
-s = slide(18, "Division of work")
-rows = [["Workstream", "Member(s)"],
-        ["Topic, literature and related work", "Author ?"],
-        ["Data, generation and claim extraction", "Author ?"],
-        ["Verifier design and audits", "Author ?"],
-        ["Analysis and figures", "Author ?"],
-        ["Paper writing and presentation", "Author ?"]]
-table(s, L, 1.7, W, rows, [6.5, 5.633], size=19, row_h=0.7)
+# ================================================================ 19 division of work
+s = slide(19, "Division of work")
+rows = [["Member", "Speaks", "Workstream for the written report"],
+        ["张荞泋", "1–2, 17", "Study design; verifier and audits; paper"],
+        ["梅子健", "3–5", "Related work; error taxonomy and examples"],
+        ["葛东林", "6–8", "Data and generation; extraction quality"],
+        ["陆晓天", "9–12", "Verifier comparison; injection benchmark"],
+        ["陈智凯", "13–16", "Checkability gate; held-out evaluation"]]
+table(s, L, 1.7, W, rows, [2.4, 2.0, 7.733], size=19,
+      row_h=[0.7, 0.62, 0.62, 0.62, 0.62, 0.62])
+caption(s, L, 5.55, W, "Slide numbers refer to this deck. 张荞泋 opens, closes and leads questions.", h=0.4)
 
 prs.save(OUT)
 print("saved", OUT, "slides:", len(prs.slides))

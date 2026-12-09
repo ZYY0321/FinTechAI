@@ -2,20 +2,19 @@
 
 NOTES = {
 1: (
-    "Good afternoon. Our project studies a specific weakness of language models that write financial commentary, "
-    "namely that a model can answer a question about a company filing correctly and still state other numbers in "
-    "the same paragraph that do not match the filing. We measured how often this happens for three current models, "
-    "and since measuring it reliably turned out to be harder than the question itself, part of this talk is also "
-    "about how we made sure the measurement could be trusted."
+    "Good afternoon. Our project studies one weakness of language models that write financial commentary: a model can "
+    "answer a question about a filing correctly and still state other numbers in the same paragraph that the filing "
+    "does not support. We measured how often that happens for three current models, and because measuring it "
+    "reliably proved harder than the question itself, part of this talk is about how we made the measurement "
+    "trustworthy."
 ),
 2: (
-    "The example comes from the 2012 annual report of Republic Services. The question asks for the percentage change "
-    "in the additions charged to expense between 2011 and 2012, and claude-opus-5-5 answers 41.4 per cent, which "
-    "matches the gold answer, so a question-answering benchmark gives this output full marks. The paragraph around "
-    "that answer, however, also says that the allowance balance was down from 50.9 million dollars at the beginning "
-    "of 2010. In the source table the balance at the beginning of 2010 is 55.2 million, whereas 50.9 million is the "
-    "balance at the beginning of 2011, so the figure is genuine but attached to the wrong year. Because the sentence "
-    "reads naturally, a reader has little reason to check it, and this is the kind of error our study sets out to count."
+    "The example comes from the 2012 annual report of Republic Services. Asked for the percentage change in additions "
+    "charged to expense between 2011 and 2012, claude-opus-5-5 answers 41.4 per cent, which matches the gold answer, "
+    "so a question-answering benchmark gives this output full marks. The same paragraph then says the allowance "
+    "balance was down from 50.9 million dollars at the beginning of 2010, where the table gives 55.2 million for "
+    "2010 and 50.9 million for 2011. The figure is real but attached to the wrong year, and because the sentence "
+    "reads naturally a reader has little reason to check it."
 ),
 3: (
     "Output of this kind is usually evaluated in one of two ways, and neither of them measures this error. Financial "
@@ -35,12 +34,11 @@ NOTES = {
     "as a period error. When the relevant cells cannot be located, the verifier abstains rather than guessing."
 ),
 5: (
-    "The five error types are easiest to understand through cases from our own data, each of which was confirmed by "
-    "the adjudicator. A period error attaches a real figure to the wrong year. An unsupported value is one the source "
-    "does not state, as when a range of 400 to 450 million dollars is reported as a single expected amount. An "
-    "arithmetic error starts from the right numbers but computes the wrong result, here a 309 per cent difference "
-    "described as 75.5 per cent. A scale or unit error misreads what a number measures, such as an index value read as "
-    "a share price, and a line-item error takes a value from the wrong row or column."
+    "The five error types are easiest to follow through confirmed cases from our own data. A period error attaches a "
+    "real figure to the wrong year. An unsupported value is one the source never states, as when a range of 400 to "
+    "450 million dollars becomes a single expected amount. An arithmetic error starts from the right numbers and "
+    "computes the wrong result, here a 309 per cent difference reported as 75.5 per cent. A scale error misreads what "
+    "a number measures, such as an index value read as a share price, and a line-item error takes the wrong row."
 ),
 6: (
     "The study uses 200 examples from the FinQA test set, which gives 600 paragraphs and about seven thousand "
@@ -52,13 +50,12 @@ NOTES = {
     "intervals over examples."
 ),
 7: (
-    "Before any result could be trusted, several problems in the measurement itself had to be found and fixed. "
-    "Extraction initially failed on up to 46 per cent of paragraphs, and since the rate differed between writers it "
-    "would have biased the comparison; the cause was truncated output, which we removed. Almost a third of claims "
-    "were initially left unverified because the extractor paraphrased row labels, and requiring verbatim labels "
-    "reduced this substantially. We then measured each part directly rather than assuming it worked: extraction "
+    "Several problems in the measurement itself had to be fixed first. Extraction failed on up to 46 per cent of "
+    "paragraphs at a rate that differed between writers, which would have biased the comparison; the cause was "
+    "truncated output. Almost a third of claims went unverified because the extractor paraphrased row labels, and "
+    "requiring verbatim labels largely fixed that. We then measured each part rather than assuming it worked: "
     "coverage against a sweep of all number tokens, false passes on eighty adjudicated claims, and recall on three "
-    "hundred deliberately injected errors."
+    "hundred injected errors."
 ),
 8: (
     "Between 2 and 12 per cent of the paragraphs with a correct final answer still contain at least one confirmed "
@@ -93,47 +90,50 @@ NOTES = {
     "table therefore counts confirmed errors only."
 ),
 12: (
-    "We then classified the 53 incorrect arithmetic flags by cause. In 23 of them a calculation is present, but the "
-    "verifier assumed a different convention, such as another base year, a ratio instead of a percentage, or a "
-    "different rounding. In 16 there is no calculation to check at all, because the sentence gives an approximation "
-    "such as one dollar in seven, states that a figure remained unchanged, or describes how totals relate. Having been "
-    "asked to verify, the verifier supplies a formula for these sentences anyway and then reports that it does not "
-    "match, which suggests that the harder step in checking financial prose is deciding whether a sentence makes a "
-    "checkable claim at all, rather than carrying out the arithmetic."
+    "We classified the 53 incorrect arithmetic flags by cause. In 23 a calculation is present but the verifier assumed "
+    "a different convention: another base year, a ratio instead of a percentage, a different rounding. In 16 there is "
+    "no calculation at all, because the sentence gives an approximation such as one dollar in seven, says a figure "
+    "remained unchanged, or describes how totals relate. Asked to verify, the verifier supplies a formula anyway and "
+    "then reports that it does not match. The harder step in checking financial prose is deciding whether a sentence "
+    "makes a checkable claim, not carrying out the arithmetic."
 ),
 13: (
-    "There is also a limit on what the verifier can detect. It finds the relevant cells by following the claim's own "
+    "Both failures point at the same missing step, so we added one: before any value is retrieved, the verifier fixes "
+    "what the sentence asserts. It decides which of five kinds of claim is being made, takes the direction and the base "
+    "of a comparison from the wording rather than choosing whichever fits, and applies a tolerance declared in advance "
+    "for hedges such as roughly or nearly. We built two versions. One applies these decisions as rules and raises "
+    "precision from 39 to 46 per cent; the other has a model write out the reading first, which raises precision less "
+    "but detects 96 per cent of injected errors against 92, and wrongly passes fewer claims. Agreeing with correct "
+    "writing and resisting wrong writing turn out to be two different purchases."
+),
+14: (
+    "The gate addresses the flags that were wrong, and the next question is whether it also recovers errors that were missed.  It finds the relevant cells by following the claim's own "
     "description, so when a writer has quoted the wrong row, the verifier tends to read the same wrong row and finds "
     "the claim consistent. When we swapped one operand in correct claims for the value in the neighbouring row, only "
     "10 of 40 swaps were detected, compared with 80 per cent of injected errors in which the stated value itself was "
     "replaced. The reported rates are therefore lower bounds, and they are least tight for exactly the kind of "
     "misattribution that matters most in financial writing."
 ),
-14: (
-    "On three occasions an estimate that looked reasonable turned out to depend on a reference that had never itself "
-    "been checked. The first verifier suggested that more than half of the answer-correct paragraphs were faulty, but "
-    "its flags proved to be false alarms; we then assumed that a claim must be false whenever the final answer was "
-    "wrong, and 57 of 60 such claims were in fact true statements about another quantity; and a comparison with LLM "
-    "judges rested on 92 flags that were mostly not errors. In each case the pipeline was internally consistent and "
-    "only an audit of the reference revealed the problem, which is why every error in our main table has been "
-    "adjudicated individually."
-),
 15: (
-    "The present results have clear limits. They come from one dataset of US filings and from short paragraphs; only "
-    "numerical claims are checked; 36 confirmed errors are enough to separate one writer but not to rank all three; and "
-    "the adjudicator is a model rather than a human expert. Our work before the final report addresses these points "
-    "directly. We are adding a step that first decides whether a sentence contains anything to check, designed on the "
-    "92 flags and tested only on new data, extending the study to 600 FinQA examples and 200 from TAT-QA, repeating "
-    "the comparison with LLM judges on confirmed errors, and evaluating the tool and revision conditions."
+    "Three times an estimate that looked reasonable turned out to rest on a reference nobody had checked. The first "
+    "verifier suggested more than half of the answer-correct paragraphs were faulty, but its flags were false alarms. "
+    "We then assumed a claim must be false whenever the final answer was wrong, and 57 of 60 such claims were true "
+    "statements about another quantity. A comparison with LLM judges rested on 92 flags that were mostly not errors. "
+    "Each time the pipeline was internally consistent, and only an audit of the reference exposed the problem."
 ),
 16: (
-    "To conclude, a correct answer to a financial question does not ensure that the numbers around it are correct: "
-    "between 2 and 12 per cent of such paragraphs contain a confirmed wrong number, and the writer with the lowest "
-    "answer accuracy has the highest rate. Measuring this reliably was the harder part, since deterministic rules both "
-    "raised false alarms and missed real errors, while enforced recomputation works well except for its arithmetic "
-    "flags, most of which concern sentences that contain no checkable calculation. Thank you, and we are happy to take "
-    "questions."
+    "The results have clear limits. They come from one dataset of US filings and from short paragraphs; only numerical "
+    "claims are checked; 36 confirmed errors separate one writer but do not rank all three; and the adjudicator is a "
+    "model rather than a human expert. Work now in progress addresses these directly: the study is being extended to "
+    "600 FinQA examples and 200 from TAT-QA with the gate frozen beforehand, the judge comparison repeated on "
+    "confirmed errors, and the tool and revision conditions evaluated."
 ),
-17: "",
+17: (
+    "To conclude: a correct answer does not ensure the numbers around it are correct. Between 2 and 12 per cent of "
+    "such paragraphs contain a confirmed wrong number, and the writer with the lowest answer accuracy has the highest "
+    "rate. Measuring this was the harder half, because deciding what a sentence asserts turns out to matter more than "
+    "computing it. Thank you, and we are happy to take questions."
+),
 18: "",
+19: "",
 }
