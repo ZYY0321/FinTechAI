@@ -247,7 +247,30 @@ We do not report those numbers as a finding, because the census described above 
 This is the third time in this study that an unvalidated artefact was nearly used as ground truth: the rule-based verifier's flags, the assumption that a wrong final answer implies a false claim, and the enforced-recomputation flags. Each was caught by auditing the reference itself rather than the system under test. We record the pattern because the first two produced headline numbers --- 52--75\% of answer-correct paragraphs faulty, and judge recall of 2--10\% --- that were entirely artefacts, and that nothing in the internal consistency of the pipeline would have exposed.
 \subsection{Does the gate help? Development-set ablation}
 \label{sec:ablation}
-\todo{PENDING E1: table of V-tool / +rule gate v1i / +v2a / v2a minus display-scale / +interpret-then-verify v2b, each with dev-set precision (arithmetic separately), confirmed-error retention, injected recall by type, false-pass rate. Note that v2a buys arithmetic precision partly by admitting display-scale conventions, at a cost in injected scale recall (91.7\% to 80.0\%).}
+
+Table~\ref{tab:ablation} compares the two gates against enforced recomputation alone. Both were developed on these 92 flags and frozen before any held-out data was verified; dev-set precision is the quantity the rule gate was tuned against, so that column favours it by construction, and we read the table for the shape of the trade rather than for a winner.
+
+\begin{table}[h]
+\caption{Gate ablation. Precision and arithmetic precision are over the 92 adjudicated flags; retention counts how many of the 36 confirmed errors survive the gate; injected recall and false passes are measured on one shared set of located claims.}
+\label{tab:ablation}
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Verifier & Flags & Precision & Arith. prec. & Retention & Injected recall \\
+\midrule
+Enforced recomputation      & 92 & 0.391 & 0.145 & 36/36 & 0.923 \\
+\quad + rule gate           & 78 & \textbf{0.462} & 0.188 & 36/36 & 0.900 \\
+\quad\quad -- display scale & 83 & 0.434 & 0.170 & 36/36 & 0.907 \\
+\quad + interpret-then-verify & 83 & 0.422 & 0.151 & 35/36 & \textbf{0.960} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two gates move in opposite directions. The rule gate raises precision by admitting more conventions as legitimate, and its gain is partly bought: removing the display-scale convention alone costs $2.8$ points of precision and returns $15$ points of injected recall on scale errors ($0.800$ to $0.950$). Admitting a convention makes the verifier agree with more writing, including writing that is wrong.
+
+Interpret-then-verify, which fixes the reading before any value is retrieved, does the reverse. Its precision is below the rule gate's, but it detects $96.0\%$ of injected errors against $92.3\%$ for enforced recomputation alone, and its false-pass count on the audit set falls from 1 to 0 --- a difference that 80 claims cannot resolve. Deciding what a sentence asserts makes the verifier harder to fool; it does not by itself make the verifier agree with correct writing.
+
+Its one lost error is the clearest statement of its failure mode. A writer stated that ``\$560 million is scheduled for 2020 and thereafter'' where the table gives $\$120$ million for 2020 and $\$560$ million for \emph{thereafter}, so the correct figure is $\$680$ million. Interpret-then-verify read the sentence as referring to the \emph{thereafter} row alone, retrieved $\$560$ million, and found the claim supported. The rule gate retains this flag precisely because it never tries to understand the sentence. A verifier that commits to a reading can commit to the wrong one, and then it will clear a genuine error rather than query it.
 
 \subsection{Held-out evaluation}
 \label{sec:heldout}
