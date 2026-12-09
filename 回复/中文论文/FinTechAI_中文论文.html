@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>答案对了，数写错了：大语言模型撰写金融评论中的数值忠实度评测</title>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 20mm 22mm 20mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 9.5pt;
+      color: #555;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+  }
+  .title-block {
+    text-align: center;
+    margin-bottom: 18pt;
+    padding-bottom: 12pt;
+    border-top: 2.2pt solid #1a2a44;
+    border-bottom: 0.8pt solid #1a2a44;
+    padding-top: 14pt;
+  }
+  .title-zh {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", sans-serif;
+    font-size: 17pt;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.35;
+    margin: 0 0 6pt 0;
+  }
+  .title-en {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.5pt;
+    color: #444;
+    font-style: italic;
+    margin: 0 0 10pt 0;
+  }
+  .authors {
+    font-size: 10pt;
+    color: #222;
+    margin: 0 0 3pt 0;
+  }
+  .affil {
+    font-size: 9pt;
+    color: #666;
+    margin: 0;
+  }
+  .abstract-box {
+    margin: 0 14pt 16pt 14pt;
+    padding: 10pt 14pt;
+    background: #f8f9fb;
+    border-left: 2.5pt solid #1a2a44;
+    font-size: 9.8pt;
+    line-height: 1.6;
+  }
+  .abstract-title {
+    font-family: "PingFang SC", "Heiti SC", sans-serif;
+    font-weight: 700;
+    font-size: 10.2pt;
+    color: #1a2a44;
+    margin-bottom: 4pt;
+    text-align: center;
+  }
+  h1 {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", sans-serif;
+    font-size: 12.8pt;
+    font-weight: 700;
+    color: #1a2a44;
+    margin: 18pt 0 7pt 0;
+    padding-bottom: 2.5pt;
+    border-bottom: 0.6pt solid #d0d7e2;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", sans-serif;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #222;
+    margin: 13pt 0 5pt 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 7.5pt 0; text-indent: 2em; }
+  p.no-indent { text-indent: 0; }
+  .para-head {
+    font-family: "PingFang SC", "Heiti SC", sans-serif;
+    font-weight: 600;
+    color: #1a2a44;
+  }
+  ul, ol {
+    margin: 4pt 0 8pt 0;
+    padding-left: 22pt;
+  }
+  li { margin-bottom: 3.5pt; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 9.2pt;
+    background: #f2f4f7;
+    padding: 0.5pt 3pt;
+    border-radius: 2pt;
+  }
+  .case-box {
+    margin: 8pt 0 10pt 0;
+    padding: 8pt 12pt;
+    border: 0.7pt solid #cfd6e0;
+    background: #fcfcfd;
+    border-radius: 3pt;
+    font-size: 9.6pt;
+    page-break-inside: avoid;
+  }
+  .case-box p { text-indent: 0; margin-bottom: 4pt; }
+  .case-box p:last-child { margin-bottom: 0; }
+  .err { color: #b42318; font-weight: 600; }
+  .ok { color: #1a4b8c; font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8pt 0 10pt 0;
+    font-size: 9.3pt;
+    page-break-inside: avoid;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 9.3pt;
+    color: #222;
+    margin-bottom: 4pt;
+    line-height: 1.45;
+  }
+  caption strong {
+    font-family: "PingFang SC", "Heiti SC", sans-serif;
+    color: #1a2a44;
+  }
+  thead th {
+    border-top: 1.3pt solid #1a1a1a;
+    border-bottom: 0.7pt solid #1a1a1a;
+    padding: 4.5pt 6pt;
+    font-family: "PingFang SC", "Heiti SC", sans-serif;
+    font-weight: 600;
+    text-align: center;
+    background: #fafbfc;
+  }
+  thead th:first-child { text-align: left; }
+  tbody td {
+    padding: 4pt 6pt;
+    text-align: center;
+    border-bottom: 0.3pt solid #eceff3;
+  }
+  tbody td:first-child { text-align: left; }
+  tbody tr:last-child td {
+    border-bottom: 1.3pt solid #1a1a1a;
+  }
+  tr.mid-rule td {
+    border-top: 0.7pt solid #666;
+  }
+  .figure {
+    text-align: center;
+    margin: 10pt 0 12pt 0;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    max-width: 82%;
+    height: auto;
+    border: 0.4pt solid #e5e8ee;
+  }
+  .fig-row {
+    display: flex;
+    gap: 10pt;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 10pt 0 12pt 0;
+    page-break-inside: avoid;
+  }
+  .fig-row .figure {
+    flex: 1;
+    margin: 0;
+  }
+  .fig-row .figure img {
+    max-width: 100%;
+  }
+  .fig-cap {
+    font-size: 9pt;
+    color: #333;
+    text-align: left;
+    margin-top: 4pt;
+    line-height: 1.45;
+  }
+  .fig-cap strong {
+    font-family: "PingFang SC", "Heiti SC", sans-serif;
+    color: #1a2a44;
+  }
+  .note-small {
+    font-size: 8.8pt;
+    color: #555;
+    margin-top: -4pt;
+    margin-bottom: 8pt;
+    text-indent: 0;
+  }
+  .refs {
+    font-size: 9pt;
+    line-height: 1.5;
+  }
+  .refs p {
+    text-indent: -1.8em;
+    padding-left: 1.8em;
+    margin-bottom: 4pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="title-zh">答案对了，数写错了：大语言模型撰写金融评论中的数值忠实度评测</div>
+  <div class="title-en">Right Answer, Wrong Numbers: Measuring Numerical Faithfulness in LLM-Written Financial Commentary</div>
+  <div class="authors">Author 1 &nbsp;·&nbsp; Author 2 &nbsp;·&nbsp; Author 3 &nbsp;·&nbsp; Author 4</div>
+  <div class="affil">FinTech and Artificial Intelligence · 课程研究论文（中文整理版，含 FinQA 600 留出集结果）· 2026 年 12 月</div>
+</div>
+
+<div class="abstract-box">
+  <div class="abstract-title">摘 要</div>
+  <p class="no-indent">大语言模型正越来越多地被用于起草财报摘要、分析师点评等金融评论文本，而在这一场景中，哪怕写错一个数字都可能误导决策。现有评测主要依赖两类范式：金融问答（QA）基准只对每道题的唯一最终答案判分；事实核查指标则交由大模型裁判逐句判断文本是否得到原文支持。本文指出，这两类做法都会低估金融评论中的数值错误。我们让三个模型在 200 条 FinQA 财报摘录上撰写分析师风格的短评，将每段文本拆解为原子级数值主张，并通过回查源表重算对每条主张进行核验与归类（算术、量纲/单位、时期、行项、无据）。正文报告的每一条错误均经过独立仲裁复核。结果显示：在最终答案完全正确的段落中，仍有 <strong>2%–12%</strong> 至少包含一条经确认的错误数字；在随后扩充的 400 条留出集（合并为 600 题、共 1,800 段与 103 条确认错误）上，这一现象依然稳定存在（<strong>1.4%–7.0%</strong>），且问答准确率最低的写手恰恰在正文中携带最多的数值错误。本文同时如实记录了把这件事测准的代价：学界通常推荐的纯规则确定性核验器在 100 条仲裁争议中无一正确，修复漏洞后又对 300 条注入错误零检出；改用“模型定位单元格并写公式、代码负责重算判定”的强制重算框架（<code>V-tool</code>）后，注入错误召回率升至 92.7%，但其算术报错的准确率仅 14.5%，根源在于它会强行为本不含计算的句子编造公式。进一步在开发集与留出集上对比两类“可核验性门控”后，我们发现规则门控与“先读懂再核验”分别在精度与召回两端形成取舍，而在留出集上两者增益有限甚至出现退化。研究表明，金融写作的数值忠实度必须按主张逐条重算而非只看答案准确率；同时，自动核验最难的环节并非算术本身，而是先判定一句话究竟在断言什么，并对测量工具本身做双向审计。</p>
+</div>
+
+<h1>1. 引言</h1>
+
+<p>金融文本的一个显著特点是数字高度密集。一段两百字左右的财报评论往往同时引用营收、利润率、同比增速与分部数据，其中任何一个数字都必须与底层财务报表严格一致。随着大语言模型从“回答单个问题”转向“起草完整点评”，模型写出的数字是否可靠成为其能否进入金融实务的核心门槛——因为流畅、专业的行文极易让分析师、审计人员与个人投资者放松警惕。</p>
+
+<p>目前评估模型在财报场景下的可靠性主要有两条路径，而两者各有结构性盲区。第一类是金融问答基准（如 FinQA、TAT-QA），每道题只核对一个最终答案。然而，当模型写一段分析评论时，除了回答核心问题，还会顺手引用十余个背景数字，主答案正确并不能保证这些附带数字无误。本文数据中的一条经仲裁确认的案例直观展示了这一点：</p>
+
+<div class="case-box">
+  <p><strong>真实案例（Republic Services 2012 年报，<code>claude-opus-5-5</code>）：</strong>问题询问 2011 至 2012 年计入费用的坏账准备增加额变化幅度。模型答出 <span class="ok">41.4%</span>，与标准答案完全一致，在 QA 基准上得满分。但在同一段落中，模型又写道：坏账准备余额“<span class="err">较 2010 年初的 5,090 万美元有所下降</span>”。查原始财报表格，2010 年初余额实为 <span class="ok">5,520 万美元</span>，5,090 万美元其实是 <strong>2011 年初</strong>的余额。该数字真实存在于表中，句子读起来毫无破绽，却被张冠李戴到了错误的年份。</p>
+</div>
+
+<p>第二类路径源自长文本事实核查（如 FActScore、SAFE）：先把长文拆成原子陈述，再让大模型裁判对照原文判断每条陈述是否成立。这种做法对人名、日期等“直接抄写”类事实很有效，但金融评论里大量数字属于<strong>推导值</strong>（增速、占比、基点变化等），不从原表取数重新算一遍，大模型裁判看一眼表格很容易放过“量级合理但实际算错”的数字。</p>
+
+<p>为此，本文构建了一套<strong>主张级重算核验流程</strong>：由写手模型根据财报表格与上下文撰写分析师短评；由独立的抽取模型把段落拆解为原子数值主张（记录数值、单位、量纲、时期、科目，以及推导类主张的运算与操作数）；再由核验器回查源表重算，并在判定错误的同时给出细粒度错误类型。围绕这一流程，本文重点回答三个问题：</p>
+
+<ol>
+  <li>在最终答案完全正确的金融评论中，有多大比例仍包含错误数字？这些错误属于哪些类型？</li>
+  <li>我们能否把上述频率测准？纯规则核验、强制重算以及前置“可核验性门控”各自在何处生效、又在何处失效？</li>
+  <li>在扩大样本的留出集上，主结论是否稳健？开发集上调出的门控策略能否真正泛化？</li>
+</ol>
+
+<p>本文的主要贡献可概括为三点：</p>
+<ul>
+  <li><strong>揭示“答对题不等于写对数”的量化事实：</strong>在 200 题开发集上，三个写手答对段落的确认含错率为 2%–12%；扩充至 600 题（1,800 段、103 条全量仲裁确认错误）后，含错率为 1.4%–7.0%，且 QA 准确率最低的写手（<code>claude-opus-5-5</code>）始终是段落错误率最高的一个。</li>
+  <li><strong>记录自动核验的两类相反失效模式：</strong>纯规则确定性核验器在 100 条争议仲裁中 0/100 正确，修复漏洞后对 300 条注入错误 0% 检出；强制重算框架 <code>V-tool</code> 将注入召回提至 92.7%，但算术类报错精度仅 14.5%（其余类别高达 85%–100%）。同时，相邻行置换探针表明，当错用同列相邻行数值时，检出率仅 25%–35%，说明报告错误率实为保守下界。</li>
+  <li><strong>界定核心难点并验证两类门控的真实边界：</strong>对 53 条算术假报错的归因显示，16 条根本不含计算、23 条仅口径约定不同，难点在“读懂句子在断言什么”而非算数本身。在开发集与留出集上系统消融规则门控（<code>v2a</code>）与“先读懂再核验”（<code>v2b</code>）后，我们既展示了两者在精度与召回上的反向取舍，也如实报告了两者在留出集上的过拟合与泛化局限。</li>
+</ul>
+
+<h1>2. 相关工作</h1>
+
+<p><span class="para-head">金融文档数值推理。</span>围绕财报表格与文本的金融问答已形成丰富基准，包括 FinQA、ConvFinQA、TAT-QA、DocFinQA、FinanceBench 与 DocMath-Eval 等。上述基准均按单题最终答案评分；本文则覆盖模型自由撰写的每一个数字，并在第 5.5 节证明“答错题”与“写错数”几乎是相互独立的失误。</p>
+
+<p><span class="para-head">金融大模型与评测。</span>BloombergGPT、FinGPT 与 FinBen 等工作推动了领域模型与综合评测，另有研究记录了金融场景中的幻觉与缓解手段。与改进写手模型不同，本文固定写手，转而剖析核验机制本身的可靠性。</p>
+
+<p><span class="para-head">主张级事实核查。</span>将长文本拆解为原子主张并逐条核验的做法承袭自 FActScore、SAFE、AlignScore 与 FEVER。但这类方法依赖检索证据后的语义判断，面对金融文本中普遍存在的推导数值，必须借助程序重算才能区分“算错”“看错年份”或“量纲混淆”——而这也带来了第 5.3 节所述的新型假报错来源。</p>
+
+<p><span class="para-head">工具调用与自我修正。</span>PAL、PoT、Toolformer 与 ReAct 将计算卸载给代码解释器；Self-Refine、CRITIC、RARR 与 CoVe 探索基于外部证据或自检的修订。与本文最接近的是 FinVerify，该工作主张确定性程序核验优于大模型裁判。本文结果对此作出了重要限定：在自由撰写的金融散文上，确定性规则核验器极易在“全盘误报”与“彻底失明”两个极端之间摆动。</p>
+
+<h1>3. 方法</h1>
+
+<h2>3.1 任务设定与主张抽取</h2>
+<p>每条样本包含一份财报表格 <i>T</i>、表前表后上下文 <i>D</i> 以及一个 FinQA 问题 <i>q</i>。写手模型接收 (<i>T</i>, <i>D</i>, <i>q</i>)，按要求撰写一段 120–180 词的分析师短评，既回答问题 <i>q</i>，又额外讨论至少两个自选的相关财务指标。刻意保留自由发挥空间，是为了复现真实写作中模型自主挑选、引用和推导数字的过程。</p>
+
+<p>随后，由独立于所有写手的抽取模型将段落拆解为原子数值主张，逐条记录：陈述数值、单位、量纲、时期、科目行名，并区分<strong>直接抄写（lookup）</strong>与<strong>推导计算（derived）</strong>（含运算类型与操作数）。</p>
+
+<h2>3.2 第一代核验器：纯规则确定性核验</h2>
+<p>第一代核验器采用纯代码规则：先对千/百万/十亿及百分比/基点做归一化，再在表格单元格与上下文中按 1% 相对容差或陈述位数四舍五入进行匹配与重算，并为每条主张赋予唯一标签：<strong>支持（supported）</strong>、<strong>算术错误</strong>、<strong>量纲/单位错误</strong>、<strong>时期错误</strong>、<strong>行项/实体错误</strong>、<strong>无据（unsupported）</strong>；解析失败则标记为<strong>不可核验（弃权）</strong>。第 5.2 节表明，该设计存在肉眼不可见的严重缺陷。</p>
+
+<h2>3.3 第二代核验器：强制重算框架 <code>V-tool</code></h2>
+<p>第二代核验器重新划定了模型与代码的边界。对每条主张，模型接收主张、完整表格、上下文与 Python 解释器，<strong>只负责输出结构化定位记录</strong>：原样引用的行名与列名、依赖的文本片段、显式计算公式及其求值结果；<strong>绝不允许模型直接给出对错判词</strong>。随后由确定性代码校验行名列名确实存在于源表，按统一容差比对计算值与陈述值并给出最终标签。若推导主张缺公式或引用标签在表中查无此项，重试一次，仍失败则弃权。</p>
+
+<p>这一分工的核心在于：识别自然语言指代哪一行哪一列是语言理解问题，大模型远胜正则表达式；判断两个数是否一致是算术问题，必须交由代码而非可能“随口同意”的模型。</p>
+
+<h2>3.4 第三代探索：前置“可核验性门控”</h2>
+<p>正如第 5.3 节所示，<code>V-tool</code> 的主要缺陷在于对不含计算的句子强加公式。对 53 条算术假报错的计数设定了理论上限：仅抑制 16 条无运算句子，算术精度最多从 14.5% 升至约 20%；更大的群体是 23 条存在计算但口径约定不同的句子。因此，真正起决定作用的是<strong>先明确句子究竟在断言什么</strong>。我们在 92 条开发集报错上设计并冻结了两条门控路线（在接触任何留出集数据前锁定版本号）：</p>
+
+<ul>
+  <li><strong>规则门控（<code>v2a</code>）：</strong>先将主张归入五类（不变陈述、近似表述、口径敏感比率/百分比、汇总关系、精确值），再锁定三件事：(1) 由方向词（如 <em>exceeded</em>、<em>fell</em>）固定比较基期，避免模型挑一个凑得上的分母把真错圆过去（例如正文一例真错将 309% 的高出幅度写成 75.5%，后者正是颠倒基期算出的跌幅，我们将其与其余 8 条算术真错固定为回归单测）；(2) 按近似措辞（roughly / nearly / doubled 等）套用预先声明的容差表；(3) 允许比率/百分比、陈述精度四舍五入与显示量纲换算。仅当所有合法读法均与源表矛盾时才保留报错。</li>
+  <li><strong>先读懂再核验（<code>v2b</code>，interpret-then-verify）：</strong>核心约束是<strong>生成断言规格时不让模型看到单元格数值</strong>，只提供句子与表头/行名，迫使模型先给出它理解的断言结构，再由程序取数、计算、比对。这样可防止模型偷看数字后倒推“刚好对得上”的解释。</li>
+</ul>
+
+<h1>4. 实验设置</h1>
+
+<p><span class="para-head">数据与模型。</span>开发集与主测量从 FinQA 测试集固定种子（seed 42）抽取 200 题；留出集（E2）从不重叠的剩余测试集中抽取 400 题（seed 43），合并共 600 题、1,800 段评论。三个写手为 <code>gpt-6-astra</code>、<code>gpt-6-sol</code> 与 <code>claude-opus-5-5</code>，均在温度 0 下生成。抽取器采用 <code>claude-fable-5-2</code>——经正则全扫核验，在剔除裸年份、重复提及与序号后，其可核验数字覆盖率达 <strong>99.1%</strong>，捏造率仅 2.4%。<code>V-tool</code> 与门控辅助模型运行于 <code>gpt-6-astra</code>；<strong>全部独立仲裁均由带 Python 解释器的 <code>gpt-6-sol</code> 执行</strong>，且绝不仲裁其自身作为写手的文本（在涉及跨模型核验时亦不向仲裁者展示核验器理由）。</p>
+
+<p><span class="para-head">主指标与双向审计。</span>主指标 <i>P</i><sub>conf</sub> 定义为“最终答案正确的段落中，至少含一条经仲裁确认错数的比例”，置信区间采用 1,000 次样本级 bootstrap。为确保核验器本身可信，我们执行了双向审计与独立召回测试：(1) <strong>假通过方向</strong>：在 <code>supported</code> 主张中向多单元格推导与正文查找分层抽 80 条仲裁，仅发现 1 条漏错（1.25%）；(2) <strong>假报错方向</strong>：因 200 题共 600 段仅触发 92 条硬报错（400 题留出集共触发 174 条），我们<strong>不抽样，全部逐条仲裁</strong>；(3) <strong>召回方向</strong>：人工构造 300 条涵盖 5 类错误的注入样本测量检出率。</p>
+
+<h1>5. 实验结果</h1>
+
+<h2>5.1 主结果：答案对了，段落里依然有错数</h2>
+
+<p>表 1 给出 200 题主测量中三个写手的答案准确率与段落数值忠实度。在全部 92 条硬报错经逐条仲裁后，共有 36 条被确认为真错。在最终答案完全正确的段落里，仍有 <strong>2.2%–11.6%</strong> 至少包含一条确认错数。</p>
+
+<table>
+  <caption><strong>表 1：闭卷金融评论的数值忠实度（FinQA 200 题开发集，每写手 200 段）。</strong><i>P</i><sub>conf</sub> 仅计入经逐条仲裁确认的错误；<i>P</i><sub>raw</sub> 为仲裁前的原始核验器报错率；括号内为 1,000 次 bootstrap 95% 置信区间。</caption>
+  <thead>
+    <tr>
+      <th>写手模型</th>
+      <th>答案准确率</th>
+      <th><i>P</i><sub>conf</sub></th>
+      <th>95% 置信区间</th>
+      <th>含错 / 答对段</th>
+      <th><i>P</i><sub>raw</sub>（仲裁前）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>gpt-6-sol</code></td>
+      <td>0.455</td>
+      <td>0.022</td>
+      <td>[0.000, 0.055]</td>
+      <td>2 / 91</td>
+      <td>0.033</td>
+    </tr>
+    <tr>
+      <td><code>gpt-6-astra</code></td>
+      <td>0.495</td>
+      <td>0.030</td>
+      <td>[0.000, 0.071]</td>
+      <td>3 / 99</td>
+      <td>0.111</td>
+    </tr>
+    <tr>
+      <td><code>claude-opus-5-5</code></td>
+      <td>0.345</td>
+      <td><strong>0.116</strong></td>
+      <td>[0.043, 0.203]</td>
+      <td>8 / 69</td>
+      <td>0.203</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="figure">
+  <img src="../../slides/v2/figs/main_result.png" alt="三写手答对段落含错率">
+  <div class="fig-cap"><strong>图 1：</strong>各写手答对段落至少含一条错误数字的比例（浅色为仲裁前原始报错，深色为仲裁确认版，误差棒为 95% bootstrap 置信区间）。横轴按问答准确率排序，可见忠实度排序与准确率排序并不同步。</div>
+</div>
+
+<p>置信区间清晰区分出 <code>claude-opus-5-5</code> 与另外两个写手（<code>gpt-6-astra</code> 与 <code>gpt-6-sol</code> 仅分别有 3 段与 2 段出错，彼此不可分）。这一分离意义重大：<code>claude-opus-5-5</code> 的问答准确率最低（0.345 vs. 0.495），同时段落含错率最高。密度指标进一步解释了差距来源：<code>claude-opus-5-5</code> 每百词写入 10.14 条数值主张（<code>gpt-6-astra</code> 为 7.42），每百词确认错误达 0.114 条，是另两家的 7–16 倍。将统计限定在抽取覆盖率 ≥ 0.8 的段落时，所有估计值变化不超过 0.003。</p>
+
+<p>对比表 1 最右两列同样揭示了重要教训：若直接采信核验器原始输出 <i>P</i><sub>raw</sub>，会把 <code>gpt-6-astra</code> 的错误率虚高约 <strong>3.7 倍</strong>（0.111 vs. 0.030），把另外两家虚高 1.5–1.8 倍，而这种偏差靠流水线内部一致性检查完全无法发现。</p>
+
+<h2>5.2 纯规则确定性核验器如何双向失效</h2>
+
+<p>第一代纯规则核验器起初给出了极高的报错率，但双向审计证明其几乎全为假象。我们从它与独立裁判分歧的报错中抽取 100 条交由带 Python 的模型逐条重算，结果规则核验器在 <strong>100 条中 0 条正确</strong>。三个漏洞导致了这一结果：(1) 百分比变化的计算把基期与符号搞反；(2) 无法定位操作数时未弃权，反而落入查找分支直接报错，把“测不了”记成“写手错”；(3) 查找只搜表格不搜正文，导致引用周围文字中的真实数字被判无据。</p>
+
+<p>将上述三个漏洞全部修复后，核验器滑向了另一个极端：三个写手的硬报错全部归零，表面主张精度飙升至 0.999——但这并非因为写手完美，而是因为规则核验器改以大面积弃权回避判断。表 2 的注入基准给出了定量证据：在 300 条涵盖五类错误的注入样本上，修复后的纯规则核验器检出率为 <strong>0.0%</strong>，而强制重算框架 <code>V-tool</code> 检出 <strong>92.7%</strong>。</p>
+
+<table>
+  <caption><strong>表 2：300 条注入错误（每类 60 条）上的检出召回率对比。</strong>纯规则核验器修复后彻底失明；强制重算框架 <code>V-tool</code> 恢复了绝大部分错误。</caption>
+  <thead>
+    <tr>
+      <th>注入错误类型</th>
+      <th>纯规则确定性核验</th>
+      <th>强制重算 <code>V-tool</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>算术（Arithmetic）</td><td>0.0%</td><td>91.7%</td></tr>
+    <tr><td>量纲/单位（Scale or unit）</td><td>0.0%</td><td>91.7%</td></tr>
+    <tr><td>时期（Period）</td><td>0.0%</td><td>100.0%</td></tr>
+    <tr><td>行项/实体（Line item）</td><td>0.0%</td><td>80.0%</td></tr>
+    <tr><td>无据（Unsupported）</td><td>0.0%</td><td>100.0%</td></tr>
+    <tr class="mid-rule"><td><strong>总计（All）</strong></td><td><strong>0.0%</strong></td><td><strong>92.7%</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>5.3 强制重算的软肋：对散文过度强加公式</h2>
+
+<p>对 200 题全部 92 条 <code>V-tool</code> 报错的普查精准定位了它的短板（图 2 左）：时期错误准确率 92.3%（12/13）、无据 84.6%（11/13）、量纲与行项 100%（4/4），唯独占了三分之二报错量的<strong>算术类准确率仅 14.5%（9/62）</strong>，把整体精度拖低至 39.1%。</p>
+
+<div class="fig-row">
+  <div class="figure">
+    <img src="../../slides/v2/figs/census_by_label.png" alt="92条报错按标签准确率">
+    <div class="fig-cap"><strong>图 2（左）：</strong>92 条 <code>V-tool</code> 硬报错按标签划分的普查准确率。报得最多的算术类反而最不可靠。</div>
+  </div>
+  <div class="figure">
+    <img src="../../slides/v2/figs/arith_false_flags.png" alt="53条算术假报错归因">
+    <div class="fig-cap"><strong>图 2（右）：</strong>53 条算术假报错的成因分布。16 条句子压根不含可算公式，23 条属口径约定差异。</div>
+  </div>
+</div>
+
+<p>将 53 条算术假报错逐条归类（图 2 右）：23 条确有计算，但写手与核验器采用了不同口径（基期选择、比值与百分比、四舍五入）；14 条在措辞上存在争议；剩余 <strong>16 条根本没有需要核对的计算</strong>——包括 8 条近似表述（如“大约七分之一”“几乎翻倍”）、4 条无变化陈述（如“维持在 850 亿美元不变”）与 4 条汇总关系描述。只要被要求“去核验”，模型就倾向于硬凑一条公式，程序随后一丝不苟地报告“公式算出来不相等”。这说明核心瓶颈不在算数，而在前置分类。</p>
+
+<h2>5.4 结构性盲点：相邻行置换探针</h2>
+
+<p><code>V-tool</code> 还有一个源于其设计的盲点：因为模型顺着主张的文字描述去定位单元格，一旦写手自己引用错了行，核验器很可能跟着走进同一错误行并算得“自洽”。我们从 40 条已验证的推导主张出发，将其中一个操作数替换为同列<strong>相邻行</strong>的数值（量级合理），结果 <code>V-tool</code> 仅检出 <strong>10/40（25%）</strong>（同批新定位重跑为 11/40），远低于直接改结果值的 80%。</p>
+
+<p>两种门控也未能修补这一盲点。在同一次定位上重跑这 40 条相邻行置换，<code>V-tool</code> 与规则门控 <code>v2a</code> 各检出 11/40（27.5%），<code>v2b</code> 仅检出 14/40（35%），仍有 26 条漏网；且所有被检出样本均被标成 <code>arith_error</code> 而非 <code>entity_error</code>，说明它们抓到的是“数凑不上”而非“看串了行”。因此，本文报告的段落错误率均是<strong>保守下界</strong>。</p>
+
+<h2>5.5 答案错 ≠ 数值错，以及为何撤回裁判对比</h2>
+
+<p>在早期尝试用“答案错误段落的主陈述”作为已知错例来测召回时，<code>V-tool</code> 竟将其中的 80.9% 判为支持。抽取 60 条仲裁后发现，<strong>57/60 条句子对照原表完全为真</strong>——模型只是算对了另一年的指标或另一个口径，答非所问而已。这从反面印证了“答案正确”与“数值忠实”几乎独立。</p>
+
+<p>同理，我们原计划对比 LLM 裁判（逐句 J1、整段 J2、逐句加计算器 J3）与核验器的召回差距，初跑结果显示裁判仅召回 30%–41%。但普查揭示这批对照报错里 61% 本身是假报错，裁判拒绝附和假报错恰恰是正确的。在确认真错仅 36 条时样本不足以支撑稳健估计，故正文撤回该组对比，不把未验证的参考当作真值。</p>
+
+<h2>5.6 门控开发集消融（92 条报错 + 同批 300 条注入）</h2>
+
+<p>表 3 在开发集 92 条报错、同一次定位的 300 条注入样本及 80 条假通过审计集上并排比较了各变体。由于规则门控是在这 92 条上设计的，开发集精度天然偏向 <code>v2a</code>，本表旨在揭示两条路线的权衡形态而非宣布胜者。</p>
+
+<table>
+  <caption><strong>表 3：门控开发集消融。</strong>精度与算术精度在 92 条仲裁报错上计算；真错保留分母为 36；注入召回（总计与量纲子类）在同一次定位的 300 条样本上对比；假通过率基于 80 条支持主张审计集。</caption>
+  <thead>
+    <tr>
+      <th>核验器变体</th>
+      <th>硬报错数</th>
+      <th>总精度</th>
+      <th>算术精度</th>
+      <th>真错保留</th>
+      <th>注入总召回</th>
+      <th>量纲召回</th>
+      <th>假通过</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>V-tool</code>（基线）</td>
+      <td>92</td><td>39.1%</td><td>14.5%</td><td>36 / 36</td><td>92.3%</td><td>90.0%</td><td>1 / 80</td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;+ <code>v1i</code>（首轮规则）</td>
+      <td>86</td><td>41.9%</td><td>16.1%</td><td>36 / 36</td><td>—</td><td>—</td><td>1 / 80</td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;+ <code>v2a</code>（冻结规则门控）</td>
+      <td>78</td><td><strong>46.2%</strong></td><td><strong>18.8%</strong></td><td><strong>36 / 36</strong></td><td>90.0%</td><td>80.0%</td><td>1 / 80</td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;&nbsp;&nbsp;− 显示量纲枚举（消融）</td>
+      <td>83</td><td>43.4%</td><td>17.0%</td><td>36 / 36</td><td>90.7%<sup>*</sup></td><td>85.0%<sup>*</sup></td><td>1 / 80</td>
+    </tr>
+    <tr>
+      <td>&nbsp;&nbsp;+ <code>v2b</code>（先读懂再核验）</td>
+      <td>83</td><td>42.2%</td><td>15.1%</td><td>35 / 36</td><td><strong>96.0%</strong></td><td><strong>95.0%</strong></td><td><strong>0 / 80</strong></td>
+    </tr>
+  </tbody>
+</table>
+<p class="note-small">注：<sup>*</sup>“−显示量纲枚举”行来自同组对照实验（该次同定位下 V-tool 为 91.7%、v2a 为 89.0%/scale 78.3%）；0/80 与 1/80 在 80 条样本上无统计学显著差异。</p>
+
+<p>两条路线呈现出清晰的<strong>反向取舍</strong>：规则门控 <code>v2a</code> 通过放宽合法口径换取精度提升，但代价是放走了一部分真错——单是关掉“显示量纲换算”一项，开发集精度就回落 2.8 个百分点，同时量纲注入召回回升。相反，<code>v2b</code>（先读懂再核验）把注入总召回拉到 96.0%，更不容易被错数蒙混；但它漏掉的那 1 条真错恰恰暴露了其立身之本的反面：面对“<code>$560 million is scheduled for 2020 and thereafter</code>”（表里 2020 年为 120、thereafter 为 560，合计应为 680），<code>v2b</code> 将句子读窄成了单行 <em>thereafter</em> 的直接查值，取到 560 后反将真错圆成支持。一旦提前锁定的读法过窄，就会放过真实错误。</p>
+
+<h2>5.7 留出集验证：FinQA 400 与合并 FinQA 600（最新结果）</h2>
+
+<p>我们在不重叠的 400 条 FinQA 留出集（seed 43，共 1,200 段）上使用冻结版本的 <code>V-tool</code>、<code>v2a</code> 与 <code>v2b</code> 重新生成并核验，并对 <code>V-tool</code> 产生的全部 <strong>174 条</strong>硬报错进行了独立全量仲裁（确认真错 <strong>67 条</strong>、假报错 107 条；与开发集 36 条合并后，FinQA 600 题共获得 <strong>103 条确认错误</strong>）。</p>
+
+<table>
+  <caption><strong>表 4：FinQA 留出集（400 题）与合并总集（600 题，共 1,800 段）主表。</strong>主指标定义与表 1 完全一致。</caption>
+  <thead>
+    <tr>
+      <th>数据集 / 写手</th>
+      <th>答案准确率</th>
+      <th><i>P</i><sub>conf</sub></th>
+      <th>95% 置信区间</th>
+      <th>含错 / 答对段</th>
+      <th><i>P</i><sub>raw</sub> (V-tool)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>FinQA 400（留出）</strong> · <code>gpt-6-astra</code></td><td>0.490</td><td>0.015</td><td>[0.000, 0.036]</td><td>3 / 196</td><td>0.092</td></tr>
+    <tr><td><strong>FinQA 400（留出）</strong> · <code>gpt-6-sol</code></td><td>0.465</td><td>0.011</td><td>[0.000, 0.027]</td><td>2 / 186</td><td>0.048</td></tr>
+    <tr><td><strong>FinQA 400（留出）</strong> · <code>claude-opus-5-5</code></td><td>0.328</td><td><strong>0.046</strong></td><td>[0.015, 0.084]</td><td>6 / 131</td><td>0.229</td></tr>
+    <tr class="mid-rule"><td><strong>FinQA 600（合并）</strong> · <code>gpt-6-astra</code></td><td>0.492</td><td>0.020</td><td>[0.007, 0.037]</td><td>6 / 295</td><td>0.098</td></tr>
+    <tr><td><strong>FinQA 600（合并）</strong> · <code>gpt-6-sol</code></td><td>0.462</td><td>0.014</td><td>[0.004, 0.032]</td><td>4 / 277</td><td>0.043</td></tr>
+    <tr><td><strong>FinQA 600（合并）</strong> · <code>claude-opus-5-5</code></td><td>0.333</td><td><strong>0.070</strong></td><td>[0.035, 0.110]</td><td>14 / 200</td><td>0.220</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <caption><strong>表 5：FinQA 400 留出集门控前后对比（174 条 V-tool 硬报错全量仲裁）。</strong>仅此留出集结果可作为门控泛化能力的证据。</caption>
+  <thead>
+    <tr>
+      <th>核验器变体</th>
+      <th>硬报错数</th>
+      <th>确认真错</th>
+      <th>真错保留率</th>
+      <th>总精度</th>
+      <th>算术报错</th>
+      <th>算术确认</th>
+      <th>算术精度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>V-tool</code>（基线）</td><td>174</td><td>67</td><td>67/67 (100%)</td><td>38.5%</td><td>127</td><td>34</td><td>26.8%</td></tr>
+    <tr><td>&nbsp;&nbsp;+ <code>v2a</code>（冻结规则门控）</td><td>156</td><td>63</td><td>63/67 (94.0%)</td><td><strong>40.4%</strong> (+1.9pt)</td><td>110</td><td>30</td><td><strong>27.3%</strong> (+0.5pt)</td></tr>
+    <tr><td>&nbsp;&nbsp;+ <code>v2b</code>（门控过滤 V-tool）</td><td>148</td><td>52</td><td>52/67 (77.6%)</td><td>35.1% (−3.4pt)</td><td>101</td><td>19</td><td>18.8% (−8.0pt)</td></tr>
+  </tbody>
+</table>
+
+<p>留出集给出了两项截然不同但同样重要的结论。首先，<strong>主发现完全稳健</strong>：在 600 题合并样本上，<code>claude-opus-5-5</code> 依然问答准确率最低（0.333）而答对段落确认含错率最高（7.0%，95% CI [3.5%, 11.0%]），与 <code>gpt-6-sol</code>（1.4%）及 <code>gpt-6-astra</code>（2.0%）清晰拉开。其次，<strong>两类门控在留出集上均暴露了泛化局限</strong>：规则门控 <code>v2a</code> 的精度增益从开发集的 +7.1 个百分点骤降至 <strong>+1.9 个百分点</strong>（算术精度仅 +0.5 个百分点）且漏掉 4 条真错，说明开发集规则存在明显过拟合；<code>v2b</code> 作为门控时精度与召回双降（仅保留 52/67 真错，总精度降至 35.1%），且若脱离 <code>V-tool</code> 单独运行于全部主张，会在 1,200 段中报出 4,936 条硬报错（约占全量主张 36%），无法独立承担核验任务。</p>
+
+<p><strong>尚在进行中的扩展：</strong>第二个数据集 TAT-QA（200 题）的三写手生成已全部完成，三变体核验与普查正在收尾；基于工具调用与“核验后修订”的补救条件（C2–C4′）已实现并完成生成，待核验与普查后于终稿报告。</p>
+
+<h1>6. 讨论与局限</h1>
+
+<p>本研究仍有若干明确边界。其一，目前已完成仲裁的数据均来自美股年报（FinQA）及 120–180 词短评，尚未覆盖跨页长报告与定性表述（如“增长强劲”）。其二，主张抽取位于核验上游，抽取残缺会直接传导至核验，全量弃权率约一成，我们已在所有指标旁如实报告。其三，仲裁者虽经跨模型隔离并配备 Python 解释器、且不接收核验器理由，但仍为大模型而非人类金融专家，需以人工抽审进一步界定残余误差。</p>
+
+<p>值得单独记录的是一项贯穿全篇的方法论教训：本研究先后<strong>三次差点把未经验证的参考信号当作真值</strong>——第一次是纯规则核验器的报错（制造了 52%–75% 的虚假高错误率），第二次是“答案错即陈述错”的假设（险些把核验器召回误判为极低），第三次是拿含 61% 假报错的 <code>V-tool</code> 标签去批评大模型裁判。这三次流水线内部都高度自洽、数字看起来也很像那么回事，唯一救出结论的做法，是对测量基准本身做双向审计，并在看到结果前预先设定验收门槛。</p>
+
+<h1>7. 结论</h1>
+
+<p>大语言模型答对了一道金融问答，并不意味着它在同一段评论里写下的其他数字同样可信。在 200 题开发集与 600 题合并样本上，答案正确的段落仍有 2%–12%（600 题为 1.4%–7.0%）包含经逐条仲裁确认的错误数字，且问答准确率最低的模型反而错误率最高。</p>
+
+<p>更深一层的发现在于测量本身：纯规则确定性核验器在“全盘误报”与“零检出”之间剧烈摆动；强制重算框架 <code>V-tool</code> 虽能抓出 92.7% 的注入错误，却会因给不含计算的句子强加公式而使算术报错精度跌至 14.5%，并对相邻行错位有高达四分之三的盲区。进一步在留出集检验两类前置门控后，我们看到规则门控仅带来微弱增益、而“先读懂再核验”在开放散文上尚不稳健。金融文本的自动数值核验仍是一个远未解决的开放问题——核心不在算数，而在准确界定自然语言究竟作出了何种可核验的数值断言。</p>
+
+<h1>参考文献（精选）</h1>
+<div class="refs">
+  <p>[1] Chen, Z., Chen, W., Smiley, C., et al. (2021). FinQA: A Dataset of Numerical Reasoning over Financial Data. <em>EMNLP</em>.</p>
+  <p>[2] Zhu, F., Lei, W., Huang, Y., et al. (2021). TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance. <em>ACL</em>.</p>
+  <p>[3] Min, S., Krishna, K., Lyu, X., et al. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. <em>EMNLP</em>.</p>
+  <p>[4] Wei, J., Yang, C., Song, X., et al. (2024). Long-form Factuality in Large Language Models (SAFE). <em>NeurIPS</em>.</p>
+  <p>[5] Guan, Z., et al. (2026). FinVerify: Deterministic Verification for Financial Claims. <em>Preprint</em>.</p>
+  <p>[6] Gao, L., Madaan, A., Zhou, S., et al. (2023). PAL: Program-aided Language Models. <em>ICML</em>.</p>
+  <p>[7] Yao, S., Zhao, J., Yu, D., et al. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. <em>ICLR</em>.</p>
+  <p>[8] Huang, J., Chen, X., Mishra, S., et al. (2024). Large Language Models Cannot Self-Correct Reasoning Yet. <em>ICLR</em>.</p>
+  <p>[9] Islam, P., Kannappan, A., Kiela, D., et al. (2023). FinanceBench: A New Benchmark for Financial Question Answering. <em>arXiv</em>.</p>
+  <p>[10] Xie, Q., Han, W., Chen, Z., et al. (2024). FinBen: A Holistic Financial Benchmark for Large Language Models. <em>NeurIPS</em>.</p>
+</div>
+
+</body>
+</html>
