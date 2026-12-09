@@ -78,16 +78,45 @@ def _lookup_cell(table, row_label: str, col_header: str) -> float | None:
     return None
 
 
+def _as_float(x: Any) -> float | None:
+    """Coerce model/claim values; reject list/dict (common LLM slip)."""
+    if x is None or isinstance(x, bool):
+        return None
+    if isinstance(x, (int, float)):
+        return float(x)
+    if isinstance(x, (list, tuple)):
+        for y in x:
+            v = _as_float(y)
+            if v is not None:
+                return v
+        return None
+    if isinstance(x, dict):
+        for k in ("value", "claim_value", "num", "amount"):
+            if k in x:
+                v = _as_float(x[k])
+                if v is not None:
+                    return v
+        return None
+    try:
+        v, _, _ = parse_number(str(x))
+        return float(v) if v is not None else None
+    except Exception:
+        return None
+
+
 def _ceq(a: float, b: float, nd: int | None = None) -> bool:
-    if math.isclose(a, b, rel_tol=0.01, abs_tol=1e-6):
+    a2, b2 = _as_float(a), _as_float(b)
+    if a2 is None or b2 is None:
+        return False
+    if math.isclose(a2, b2, rel_tol=0.01, abs_tol=1e-6):
         return True
     if nd is not None:
-        return round(a, nd) == round(b, nd)
+        return round(a2, nd) == round(b2, nd)
     try:
-        s = str(b)
+        s = str(b2)
         if "." in s:
             n = min(len(s.split(".")[-1]), 4)
-            return round(a, n) == round(b, n)
+            return round(a2, n) == round(b2, n)
     except Exception:
         pass
     return False
@@ -169,13 +198,13 @@ def evaluate_reading(reading: dict, table, claim: dict, claim_text: str) -> dict
     focus_spec = reading.get("focus") or {}
     base_v = _lookup_cell(table, base_spec.get("row_label") or "", base_spec.get("col_header") or "")
     focus_v = _lookup_cell(table, focus_spec.get("row_label") or "", focus_spec.get("col_header") or "")
-    claim_v = reading.get("claim_value")
+    claim_v = _as_float(reading.get("claim_value"))
     if claim_v is None:
-        claim_v = _claim_value(claim)
+        claim_v = _as_float(_claim_value(claim))
     # sometimes claim text number
     if claim_v is None:
         cv, _, _ = parse_number(claim_text)
-        claim_v = cv
+        claim_v = _as_float(cv)
 
     direction = (reading.get("direction") or "").lower()
     qtype = (reading.get("quantity_type") or "").lower()

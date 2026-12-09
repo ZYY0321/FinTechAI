@@ -57,11 +57,25 @@ def process_para(r: dict) -> dict:
         if c.get("extract_failed") or c.get("label") == "extract_failed":
             verified.append({**c, "label_vtool": c.get("label"), "label_v2a": c.get("label"), "label_v2b": c.get("label")})
             continue
-        vt = vtool_verify_claim(c, table, pre, post, commentary)
-        v2a_r = v2a.redecide_from_stored_verify(c, vt, table=table)
-        v2b_r = v2_verify_claim(
-            c, table, pre, post, commentary=commentary, fallback_label=vt.get("label")
-        )
+        try:
+            vt = vtool_verify_claim(c, table, pre, post, commentary)
+            v2a_r = v2a.redecide_from_stored_verify(c, vt, table=table)
+            v2b_r = v2_verify_claim(
+                c, table, pre, post, commentary=commentary, fallback_label=vt.get("label")
+            )
+        except Exception as e:  # noqa: BLE001
+            lab = c.get("label") or "unverifiable_extract"
+            verified.append(
+                {
+                    **c,
+                    "label_vtool": lab,
+                    "label_v2a": lab,
+                    "label_v2b": lab,
+                    "verify3_error": str(e),
+                    "label": lab,
+                }
+            )
+            continue
         verified.append(
             {
                 **c,
