@@ -49,7 +49,7 @@ tf = textbox(s, 1.0, 3.15, 11.6, 1.0)
 add_run(tf.paragraphs[0], "Measuring Numerical Faithfulness in LLM-Written Financial Commentary",
         size=26, color=INK, font=HEAD)
 tf = textbox(s, 1.0, 4.75, 11.3, 1.2)
-add_run(tf.paragraphs[0], "张荞泋 · 梅子健 · 葛东林 · 陆晓天 · 陈智凯", size=20, color=INK)
+add_run(tf.paragraphs[0], "张荧滢 · 梅子健 · 葛东林 · 陆晓天 · 陈智凯", size=20, color=INK)
 p = tf.add_paragraph()
 p.space_before = Pt(8)
 add_run(p, "Group N · FinTech and Artificial Intelligence · December 2026", size=17, color=MUTED)
@@ -390,7 +390,7 @@ for i, r_ in enumerate(refs):
 # ================================================================ 19 division of work
 s = slide(19, "Division of work")
 rows = [["Member", "Speaks", "Workstream for the written report"],
-        ["张荞泋", "1–2", "Study design; verifier and audits; paper"],
+        ["张荧滢", "1–2", "Study design; verifier and audits; paper"],
         ["梅子健", "3–5", "Related work; error taxonomy and examples"],
         ["葛东林", "6–8", "Data and generation; extraction quality"],
         ["陆晓天", "9–12", "Verifier comparison; injection benchmark"],
