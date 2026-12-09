@@ -390,14 +390,14 @@ for i, r_ in enumerate(refs):
 # ================================================================ 19 division of work
 s = slide(19, "Division of work")
 rows = [["Member", "Speaks", "Workstream for the written report"],
-        ["张荞泋", "1–2, 17", "Study design; verifier and audits; paper"],
+        ["张荞泋", "1–2", "Study design; verifier and audits; paper"],
         ["梅子健", "3–5", "Related work; error taxonomy and examples"],
         ["葛东林", "6–8", "Data and generation; extraction quality"],
         ["陆晓天", "9–12", "Verifier comparison; injection benchmark"],
-        ["陈智凯", "13–16", "Checkability gate; held-out evaluation"]]
+        ["陈智凯", "13–17", "Checkability gate; held-out evaluation"]]
 table(s, L, 1.7, W, rows, [2.4, 2.0, 7.733], size=19,
       row_h=[0.7, 0.62, 0.62, 0.62, 0.62, 0.62])
-caption(s, L, 5.55, W, "Slide numbers refer to this deck. 张荞泋 opens, closes and leads questions.", h=0.4)
+caption(s, L, 5.55, W, "Slide numbers refer to this deck. Each member hands off in order; 陈智凯 closes on slide 17.", h=0.4)
 
 prs.save(OUT)
 print("saved", OUT, "slides:", len(prs.slides))
