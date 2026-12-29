@@ -1,6 +1,21 @@
+# Secrets and local environment
 .env
-agent/
-文档/
-回复/data/
+
+# Raw benchmark datasets (re-downloadable; exact split IDs *_ids.json are tracked)
+experiments/data/*
+!experiments/data/*_ids.json
+
+# Python & OS artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+.DS_Store
+
+# LaTeX intermediate files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

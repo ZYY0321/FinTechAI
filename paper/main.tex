@@ -1,5 +1,6 @@
 \documentclass{article}
 
+\PassOptionsToPackage{numbers, compress}{natbib}
 \usepackage[preprint]{neurips_2026}
 
 \usepackage[utf8]{inputenc}
@@ -14,15 +15,14 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{multirow}
-\usepackage{natbib}
-
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \title{Right Answer, Wrong Numbers:\\
 Measuring Numerical Faithfulness in LLM-Written Financial Commentary}
 
 \author{%
-  Author 1 \And Author 2 \And Author 3 \And Author 4
+  Yingying Zhang \quad Zijian Mei \quad Donglin Ge \quad Xiaotian Lu \quad Zhikai Chen \\
+  Fudan University \\
+  \texttt{FinTech and Artificial Intelligence Course Project}
 }
 
 \begin{document}
@@ -30,14 +30,14 @@ Measuring Numerical Faithfulness in LLM-Written Financial Commentary}
 \maketitle
 
 \begin{abstract}
-Large language models are increasingly used to draft financial commentary, such as earnings summaries and analyst notes, where a single wrong number can mislead a reader. Two evaluation practices dominate in this setting. Financial QA benchmarks score only the final answer to a question, and factuality metrics ask an LLM judge whether each statement is supported by the source. We argue that both practices underestimate numerical errors. We generate analyst-style paragraphs for 200 FinQA reports with three models, decompose each paragraph into atomic numerical claims, and verify every claim by recomputing it from the source table, which also assigns each failure to an error type (arithmetic, scale or unit, period, entity, or unsupported). Every error we report was individually adjudicated. We find that between 2\% and 12\% of paragraphs whose final answer is correct still contain at least one confirmed wrong number, and that the writer with the lowest answer accuracy is the one whose prose carries the most of them. We also report what it cost to measure this reliably. A deterministic verifier of the kind usually recommended was wrong on all 100 adjudicated disputes and, once repaired, detected none of 300 injected errors; requiring a model to locate the cells and write the formula while leaving the comparison to code detects 92.7\% of them, but its arithmetic flags are correct only 14.5\% of the time, because it supplies a computation for sentences that contain none. Numerical faithfulness in financial writing should be measured claim by claim and by recomputation rather than by answer accuracy alone, and the decisive judgement is not performing the arithmetic but deciding whether a sentence makes a checkable claim at all.
+Large language models are increasingly used to draft financial commentary, such as earnings summaries and analyst notes, where a single wrong number can mislead a reader. Two evaluation practices dominate in this setting. Financial QA benchmarks score only the final answer to a question, and factuality metrics ask an LLM judge whether each statement is supported by the source. We argue that both practices underestimate numerical errors. We generate analyst-style paragraphs with three models across 600 FinQA reports (200 development and 400 held-out, 1,800 paragraphs) and 200 cross-dataset TAT-QA reports (600 paragraphs), decompose each paragraph into atomic numerical claims, and verify every claim by recomputing it from the source table, assigning each failure to an error type (arithmetic, scale or unit, period, entity, or unsupported). Every reported error was individually adjudicated (116 confirmed errors across all 2,400 paragraphs). On the 200-example FinQA development split, between 2.2\% and 11.6\% of paragraphs whose final answer is correct still contain at least one confirmed wrong number; on the combined FinQA-600 benchmark, the rate is 1.4\% to 7.0\%, and in both splits the writer with the lowest answer accuracy is the one whose prose carries the most numerical errors. We also report what it cost to measure this reliably. A deterministic verifier of the kind usually recommended was wrong on all 100 adjudicated disputes and, once repaired, detected none of 300 injected errors; requiring a model to locate the cells and write the formula while leaving the comparison to code (\textsc{V-tool}) detects 92.7\% of injected errors, but its arithmetic flags are correct only 14.5\% of the time on the development set (26.8\% on held-out FinQA-400 and 15.6\% on TAT-QA-200), because it supplies a computation for sentences that contain none. Pre-verification gates developed to curb over-flagging yield only modest or negative gains out-of-sample (+1.9 and +1.0 percentage points for a frozen rule gate; $-$3.4 and +2.2 points for interpret-then-verify). Numerical faithfulness in financial writing should be measured claim by claim and by recomputation rather than by answer accuracy alone, and the decisive judgement is not performing the arithmetic but deciding whether a sentence makes a checkable claim at all.
 \end{abstract}
 
 \section{Introduction}
 
 Financial text is unusually dense in numbers. A two-paragraph earnings summary may cite revenue, margins, year-over-year growth and segment figures, and each of these must agree with the filing it is drawn from. As LLMs move from answering isolated questions to writing such summaries, whether they get the numbers right becomes central to their use in finance, because analysts, auditors and retail investors tend to trust a fluent paragraph more than they should.
 
-Two evaluation practices are commonly used to answer that question, and each has a blind spot. The first is question answering over financial reports, as in FinQA~\cite{chen2021finqa} and TAT-QA~\cite{zhu2021tatqa}: the model answers one question and the answer is compared with a gold value. This checks one number per example, whereas a model writing a paragraph states several additional figures as context, and a correct final answer gives no guarantee that those figures are correct. One of our confirmed cases illustrates this. Asked how the additions charged to expense in Republic Services' allowance for doubtful accounts changed between 2011 and 2012, claude-opus-5-5 answers $41.4\%$, which is correct and is scored correct. The same paragraph then states that the allowance balance was ``itself down from \$50.9 million at the beginning of 2010'; the table gives \$55.2 million as the 2010 beginning balance, and \$50.9 million as the 2011 one. The figure is real, it reads naturally, and it is attached to the wrong year. The second practice, borrowed from work on long-form factuality~\cite{min2023factscore}, decomposes text into atomic statements and asks an LLM judge whether each one is supported by the source. This works well for statements that can be checked by looking, such as a name or a date, but many financial claims are derived: a growth rate, a margin or a change in basis points has to be recomputed from two or more cells before it can be checked, and a judge that reads the table without recomputing is likely to accept a plausible but wrong value.
+Two evaluation practices are commonly used to answer that question, and each has a blind spot. The first is question answering over financial reports, as in FinQA~\cite{chen2021finqa} and TAT-QA~\cite{zhu2021tatqa}: the model answers one question and the answer is compared with a gold value. This checks one number per example, whereas a model writing a paragraph states several additional figures as context, and a correct final answer gives no guarantee that those figures are correct. One of our confirmed cases illustrates this. Asked how the additions charged to expense in Republic Services' allowance for doubtful accounts changed between 2011 and 2012, claude-opus-5-5 answers $41.4\%$, which is correct and is scored correct. The same paragraph then states that the allowance balance was ``itself down from \$50.9 million at the beginning of 2010''; the table gives \$55.2 million as the 2010 beginning balance, and \$50.9 million as the 2011 one. The figure is real, it reads naturally, and it is attached to the wrong year. The second practice, borrowed from work on long-form factuality~\cite{min2023factscore}, decomposes text into atomic statements and asks an LLM judge whether each one is supported by the source. This works well for statements that can be checked by looking, such as a name or a date, but many financial claims are derived: a growth rate, a margin or a change in basis points has to be recomputed from two or more cells before it can be checked, and a judge that reads the table without recomputing is likely to accept a plausible but wrong value.
 
 We therefore build a claim-level evaluation that verifies by recomputation. A writer model produces a short analyst-style paragraph for each FinQA report excerpt; an extractor decomposes the paragraph into atomic numerical claims, recording their period, line item and scale and, for derived quantities, the operation and operands; and a deterministic verifier checks each claim against the source table. Because the verifier recomputes derived values, it can say not only that a claim is wrong but also why: the arithmetic is wrong, the scale is off by a factor of a thousand, or the value belongs to a different year or line item.
 
@@ -50,9 +50,9 @@ With this verifier as a reference, we ask three questions:
 
 Our contributions are as follows.
 \begin{itemize}
-  \item We show that answer-level accuracy hides a substantial share of numerical errors: across three writers, 2--12\% of answer-correct paragraphs contain at least one adjudication-confirmed wrong number, and the ranking by this measure is not the ranking by answer accuracy.
-  \item We document two opposite failures of automatic verification on this task. A deterministic verifier was wrong on 100 of 100 adjudicated disputes and, once repaired, detected none of 300 injected errors. Enforced recomputation detects 92.7\% of injected errors, but its arithmetic flags are correct only 14.5\% of the time, against 90\% for its other labels.
-  \item We show that the decisive judgement is not arithmetic but classification: of the incorrect arithmetic flags, 16 of 53 concern sentences containing no computation at all, and a further 23 differ from the verifier only in convention. We also measure a blind spot shared by both verifiers --- swapping one operand for the adjacent row's value is detected 25\% of the time, against 80\% when the stated value itself is replaced --- so our reported rates are lower bounds.
+  \item We show that answer-level accuracy hides a substantial share of numerical errors: across three writers, 2.2--11.6\% of answer-correct paragraphs on the FinQA-200 development set --- and 1.4--7.0\% across the full 600-example FinQA benchmark (1,800 paragraphs) --- contain at least one adjudication-confirmed wrong number, and the ranking by this measure is not the ranking by answer accuracy.
+  \item We document two opposite failures of automatic verification on this task. A deterministic verifier was wrong on 100 of 100 adjudicated disputes and, once repaired, detected none of 300 injected errors. Enforced recomputation detects 92.7\% of injected errors, but its arithmetic flags are correct only 14.5\% of the time on the development set (against 90\% for its other labels), and only 26.8\% and 15.6\% on held-out FinQA-400 and TAT-QA-200.
+  \item We show that the decisive judgement is not arithmetic but classification: of the incorrect arithmetic flags, 16 of 53 concern sentences containing no computation at all, and a further 23 differ from the verifier only in convention. Freezing two checkability gates before held-out evaluation reveals that neither generalises strongly out-of-sample, and neither repairs a blind spot shared by both verifiers --- swapping one operand for the adjacent row's value is detected 25\% of the time, against 80\% when the stated value itself is replaced --- so our reported rates are lower bounds.
 \end{itemize}
 
 \section{Related Work}
@@ -276,25 +276,81 @@ Its one lost error is the clearest statement of its failure mode. A writer state
 
 \subsection{Held-out evaluation}
 \label{sec:heldout}
-\todo{PENDING E2: 400 further FinQA examples and 200 TAT-QA examples, rules frozen beforehand, every flag adjudicated. Main table recomputed; gate on versus off; whether the inversion between answer accuracy and faithfulness persists.}
+
+To test whether the accuracy--faithfulness inversion holds at larger scale and whether our frozen gates generalise beyond the 92 development flags, we evaluate on two non-overlapping held-out sets: \textbf{FinQA-400} (400 unseen FinQA test examples drawn with seed 43; 1,200 paragraphs across the three writers, merging with the 200 development examples into \textbf{FinQA-600} with 1,800 paragraphs) and \textbf{TAT-QA-200} (200 TAT-QA examples drawn with seed 42; 600 paragraphs covering 89 span, 86 arithmetic, 19 multi-span, and 6 count questions). Both the rule gate (\texttt{v2a}) and interpret-then-verify (\texttt{v2b}) were frozen before any held-out paragraph was verified, and every hard flag emitted by \textsc{V-tool} was individually adjudicated under the same blind protocol (\texttt{gpt-6-sol} with Python, without verifier rationale): all 174 flags on FinQA-400 (67 confirmed errors, 107 false flags; 103 confirmed across FinQA-600) and all 79 flags on TAT-QA-200 (13 confirmed errors, 66 false flags), bringing the study total to \textbf{116 confirmed errors} across 2,400 paragraphs.
+
+\begin{table}[h]
+\caption{Held-out and combined numerical faithfulness results across FinQA-600 (200 dev + 400 held-out), FinQA-400 held-out alone, and cross-dataset TAT-QA-200. All metrics follow Table~\ref{tab:main}, with 1,000-resample bootstrap 95\% confidence intervals.}
+\label{tab:heldout_main}
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccc}
+\toprule
+Dataset & Writer & Ans.\ acc. & $P_{\text{conf}}$ & 95\% CI & Faulty/Corr. & $P_{\text{raw}}$ \\
+\midrule
+\multirow{3}{*}{FinQA-600}
+  & gpt-6-astra     & 0.492 & 0.020 & [0.007, 0.037] & 6 / 295  & 0.098 \\
+  & gpt-6-sol       & 0.462 & 0.014 & [0.004, 0.032] & 4 / 277  & 0.043 \\
+  & claude-opus-5-5 & 0.333 & \textbf{0.070} & [0.035, 0.110] & 14 / 200 & 0.220 \\
+\midrule
+\multirow{3}{*}{FinQA-400}
+  & gpt-6-astra     & 0.490 & 0.015 & [0.000, 0.036] & 3 / 196  & 0.092 \\
+  & gpt-6-sol       & 0.465 & 0.011 & [0.000, 0.027] & 2 / 186  & 0.048 \\
+  & claude-opus-5-5 & 0.328 & \textbf{0.046} & [0.015, 0.084] & 6 / 131  & 0.229 \\
+\midrule
+\multirow{3}{*}{TAT-QA-200}
+  & gpt-6-astra     & 0.260 & 0.000 & [0.000, 0.000] & 0 / 52   & 0.077 \\
+  & gpt-6-sol       & 0.330 & 0.015 & [0.000, 0.045] & 1 / 66   & 0.045 \\
+  & claude-opus-5-5 & 0.155 & 0.032 & [0.000, 0.097] & 1 / 31   & 0.194 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:heldout_main} confirms the main finding on FinQA-600: \texttt{claude-opus-5-5} still achieves the lowest answer accuracy ($0.333$) and the highest confirmed paragraph error rate ($P_{\text{conf}} = 0.070$, 95\% CI $[0.035, 0.110]$, 14/200 answer-correct paragraphs), separating cleanly from \texttt{gpt-6-astra} ($0.020$, $[0.007, 0.037]$) and \texttt{gpt-6-sol} ($0.014$, $[0.004, 0.032]$), which remain indistinguishable from one another. On TAT-QA-200, answer accuracy is lower across all writers and only two answer-correct paragraphs carry confirmed errors (0/52, 1/66, 1/31), so confidence intervals overlap and no writer ranking can be claimed; the point estimates nevertheless move in the same direction, and un-adjudicated $P_{\text{raw}}$ remains severely inflated ($4.5\%$--$19.4\%$ versus $0.0\%$--$3.2\%$). Across adjudicated error types, FinQA-400 confirmed errors (67 total) are dominated by scale/unit mismatches (35), followed by unsupported values (11), period errors (11), arithmetic errors (9), and entity errors (1); TAT-QA-200 confirmed errors (13 total) are primarily period errors (7), with 2 entity, 2 arithmetic, 1 scale/unit, and 1 unsupported error.
+
+\begin{table}[h]
+\caption{Frozen gate evaluation on held-out FinQA-400 (174 \textsc{V-tool} flags, 67 confirmed) and TAT-QA-200 (79 flags, 13 confirmed). Neither gate reproduces its development-set precision gain without losing genuine errors.}
+\label{tab:heldout_gate}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+Dataset & Verifier & Flags & Retention & Precision & Arith.\ (conf.) & Arith.\ prec. \\
+\midrule
+\multirow{3}{*}{FinQA-400}
+  & \textsc{V-tool} (baseline)       & 174 & 67/67 (100.0\%) & 0.385 & 127 (34) & 0.268 \\
+  & \quad + rule gate (\texttt{v2a}) & 156 & 63/67 (94.0\%)  & \textbf{0.404} & 110 (30) & \textbf{0.273} \\
+  & \quad + interpret (\texttt{v2b}) & 148 & 52/67 (77.6\%)  & 0.351 & 101 (19) & 0.188 \\
+\midrule
+\multirow{3}{*}{TAT-QA-200}
+  & \textsc{V-tool} (baseline)       & 79  & 13/13 (100.0\%) & 0.165 & 77 (12)  & 0.156 \\
+  & \quad + rule gate (\texttt{v2a}) & 63  & 11/13 (84.6\%)  & 0.175 & 62 (11)  & \textbf{0.177} \\
+  & \quad + interpret (\texttt{v2b}) & 59  & 11/13 (84.6\%)  & \textbf{0.186} & 57 (10)  & 0.175 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:heldout_gate} reports an honest negative result for both frozen gates out-of-sample. First, the rule gate's $+7.1$ percentage-point precision gain on the development set ($39.1\% \to 46.2\%$) shrinks to $+1.9$ points on FinQA-400 ($38.5\% \to 40.4\%$) and $+1.0$ point on TAT-QA-200 ($16.5\% \to 17.5\%$), while discarding $4/67$ and $2/13$ genuine errors --- evidence of overfitting to the 92 development flags. Second, interpret-then-verify is unstable as a post-hoc filter: on FinQA-400 it reduces both precision ($38.5\% \to 35.1\%$) and retention ($52/67 = 77.6\%$), and on TAT-QA-200 it improves precision by only $+2.2$ points while dropping $2/13$ errors. Moreover, when run standalone across all claims on FinQA-400 without \textsc{V-tool} pre-filtering, \texttt{v2b} emits 4,936 hard flags ($\approx 36\%$ of all claims), making it unsuitable as a standalone verifier. Finally, moving across datasets to TAT-QA-200 intensifies \textsc{V-tool}'s arithmetic over-flagging: 77 of 79 flags are labelled arithmetic with only $15.6\%$ precision ($16.5\%$ overall), reinforcing our central methodological conclusion that un-adjudicated automatic verifier flags cannot be reported directly.
 \subsection{Remedies not evaluated}
 We did not reach the tool and revision conditions described in Section~\ref{sec:remedies}. Establishing a verifier we were willing to trust consumed the available time, and we prefer to report that than to evaluate remedies with an instrument whose error rate we had not yet established. The conditions are implemented and the generation runs are complete; what is missing is verification we would stand behind.
 
 \section{Discussion and Limitations}
-Several limits bound what we have shown. All evidence comes from one dataset of US filings and from paragraphs of 120--180 words rather than full reports. We check numerical claims only, not qualitative characterisations such as describing growth as strong. Extraction sits upstream of verification, so a claim the extractor mangles is one we cannot judge; abstentions run at roughly one claim in ten and are reported alongside every rate.
+Several limits bound what we have shown. Our evidence comes from two financial QA benchmarks (FinQA and TAT-QA) and from paragraphs of 120--180 words rather than full multi-page filings or equity research reports. We check numerical claims only, not qualitative characterisations such as describing growth as strong. Extraction sits upstream of verification, so a claim the extractor mangles is one we cannot judge; abstentions run at roughly one claim in ten and are reported alongside every rate.
 
-The most serious limit is statistical. After adjudication only 36 confirmed errors remain across 600 paragraphs, and the per-writer counts are 2, 3 and 8. We therefore claim a difference only between claude-opus-5-5 and the other two writers, and treat the ordering among the remaining pair as undetermined. A larger sample would be the single most valuable extension of this work, and nothing in the pipeline prevents it: the cost was adjudication, not generation.
+Statistical power remains uneven across datasets. Expanding from 200 to 600 FinQA examples increased our confirmed error count from 36 to 103 (116 including TAT-QA-200) and narrowed the FinQA-600 confidence intervals enough to separate \texttt{claude-opus-5-5} ($7.0\%$, $[3.5, 11.0]$) from \texttt{gpt-6-astra} ($2.0\%$, $[0.7, 3.7]$) and \texttt{gpt-6-sol} ($1.4\%$, $[0.4, 3.2]$), while leaving the latter two statistically indistinguishable. On TAT-QA-200, however, only two answer-correct paragraphs carry confirmed errors, so cross-dataset writer comparisons remain underpowered.
 
-Finally, our adjudicator is itself a language model with a Python interpreter, not a human expert. We mitigated this by never letting a model adjudicate its own verdicts, by withholding the verifier's reasoning from the adjudicator, and by auditing in both directions; we did not eliminate it. A set of claims reserved for manual checking is intended to bound this residual and is not yet complete.
+Finally, our adjudicator is itself a language model with a Python interpreter, not a human expert. We mitigated this by never letting a model adjudicate its own verdicts, by withholding the verifier's reasoning from the adjudicator, and by auditing in both directions; we did not eliminate it. Human spot-checking of confirmed errors remains a natural next step to bound residual adjudicator noise.
 
-A methodological point deserves recording, because it produced every retraction in this paper. Three times a quantity was nearly reported that would have been an artefact of an unvalidated reference: the deterministic verifier's flags, which yielded 52--75\% of answer-correct paragraphs faulty; the assumption that a wrong final answer implies a false claim, which yielded a verifier recall of 1.2\%; and the enforced-recomputation flags, which yielded judge recall of 30--41\%. In each case the pipeline was internally consistent and the numbers were plausible. What exposed them was auditing the reference itself, in both directions, and committing to acceptance thresholds before seeing the outcome.
+A methodological point deserves recording, because it produced every retraction in this paper. Three times a quantity was nearly reported that would have been an artefact of an unvalidated reference: the deterministic verifier's flags, which yielded 52--75\% of answer-correct paragraphs faulty; the assumption that a wrong final answer implies a false claim, which yielded a verifier recall of 1.2\%; and the enforced-recomputation flags, which yielded judge recall of 30--41\%. In each case the pipeline was internally consistent and the numbers were plausible. What exposed them was auditing the reference itself, in both directions, and committing to acceptance thresholds and frozen held-out evaluations before seeing the outcome.
 
 \section{Conclusion}
-A language model that answers a financial question correctly may still write a paragraph containing a number that does not follow from the source, and the writer that scores worst on the question is not the one that writes most carefully. On 200 FinQA examples per writer, between 2\% and 12\% of answer-correct paragraphs contain an adjudication-confirmed numerical error, and the ranking by this measure is not the ranking by answer accuracy.
+A language model that answers a financial question correctly may still write a paragraph containing a number that does not follow from the source, and the writer that scores worst on the question is not the one that writes most carefully. Across 600 FinQA examples per writer (1,800 paragraphs), between 1.4\% and 7.0\% of answer-correct paragraphs contain an adjudication-confirmed numerical error (2.2\% to 11.6\% on the 200-example development split), and the ranking by this measure is inverted relative to answer accuracy; on 200 cross-dataset TAT-QA examples, absolute error counts on answer-correct paragraphs are small (0.0\%--3.2\%) while raw un-adjudicated flags remain severely inflated (4.5\%--19.4\%).
 
-Measuring this is harder than it appears. A deterministic verifier of the kind usually recommended was wrong on every one of 100 adjudicated disputes and, once its faults were repaired, detected none of 300 injected errors. Requiring a model to locate the cells and write the formula, and leaving the comparison to code, recovers 92.7\% of injected errors --- but flags arithmetic errors that are genuine only 14.5\% of the time, because it supplies a computation for sentences that contain none, and detects a substituted neighbouring row only a quarter of the time.
+Measuring this reliably is harder than it appears. A deterministic verifier of the kind usually recommended was wrong on every one of 100 adjudicated disputes and, once its faults were repaired, detected none of 300 injected errors. Requiring a model to locate the cells and write the formula while leaving the comparison to code (\textsc{V-tool}) recovers 92.7\% of injected errors --- but flags arithmetic errors that are genuine only 14.5\% of the time on the development set (26.8\% on held-out FinQA-400 and 15.6\% on TAT-QA-200), because it supplies a computation for sentences that contain none, and detects a substituted neighbouring row only a quarter of the time. Freezing two pre-verification gates prior to held-out testing confirms that neither simple convention rules nor interpret-then-verify reliably solves this out-of-sample.
 
-Both failures point the same way. The difficult judgement in verifying financial prose is not performing the arithmetic but deciding whether a sentence makes a checkable numerical assertion at all, and neither approach makes that judgement explicitly. We would expect a verifier that decides this first, and abstains when the answer is no, to be the more useful next step.
+All of these findings point the same way. The difficult judgement in verifying financial prose is not performing the arithmetic but deciding what checkable claim, if any, a sentence makes --- and any automatic verifier used to score financial writing must itself be audited bidirectionally before its numbers are trusted.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
